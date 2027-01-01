@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.angular/
+bin/
+obj/
+.vs/
+backend/data/save/
+appsettings.Local.json
+__pycache__/
+choix-voix.html
+# Modeles 3D originaux (80 Mo) : le jeu utilise ceux de frontend/public/models
+frontend/asset3D/

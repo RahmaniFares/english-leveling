@@ -1,0 +1,6 @@
+[
+  { "id": "potion", "name": "Potion de soin", "description": "Rend 1 PV pendant un combat.", "price": 40, "icon": "potion", "lootWeight": 4 },
+  { "id": "scroll", "name": "Parchemin d'indice", "description": "Donne un indice supplémentaire pendant un combat.", "price": 30, "icon": "scroll", "lootWeight": 4 },
+  { "id": "elixir", "name": "Élixir d'XP", "description": "Double l'XP du prochain portail.", "price": 120, "icon": "elixir", "lootWeight": 2 },
+  { "id": "shield", "name": "Sceau de série", "description": "Protège ta série si tu manques un jour. S'utilise tout seul.", "price": 150, "icon": "shield", "lootWeight": 1 }
+]

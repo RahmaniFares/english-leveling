@@ -1,0 +1,11 @@
+{
+  "name": "L'entraînement du mage des mots",
+  "reward": { "xp": 120, "gold": 60, "statPoints": 3, "randomItem": true },
+  "goals": [
+    { "id": "en-fr", "name": "Anglais → Français", "target": 15 },
+    { "id": "fr-en", "name": "Français → Anglais", "target": 15 },
+    { "id": "conjugation", "name": "Conjugaison", "target": 10 },
+    { "id": "gates", "name": "Portails terminés", "target": 2 },
+    { "id": "training", "name": "Cours ou exercice TOEIC", "target": 1 }
+  ]
+}

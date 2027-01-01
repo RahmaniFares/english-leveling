@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.angular
+**/bin
+**/obj
+**/appsettings.Local.json
+backend/data/save
+backend/tests
+frontend/asset3D
+tools
+choix-voix.html
+.git

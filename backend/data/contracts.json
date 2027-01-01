@@ -1,0 +1,16 @@
+[
+  {"id": "pairs-4", "name": "Réussis 4 séries de paires", "metric": "pairs", "target": 4, "chest": "common", "mode": "pairs"},
+  {"id": "letters-8", "name": "Reforme 8 verbes en lettres mêlées", "metric": "letters", "target": 8, "chest": "common", "mode": "letters"},
+  {"id": "order-8", "name": "Remets 8 phrases dans l'ordre", "metric": "order", "target": 8, "chest": "common", "mode": "order"},
+  {"id": "tense-8", "name": "Reconnais le temps de 8 phrases", "metric": "tense", "target": 8, "chest": "common", "mode": "tense"},
+  {"id": "proof-8", "name": "Trouve 8 phrases correctes", "metric": "proof", "target": 8, "chest": "common", "mode": "proof"},
+  {"id": "rush-12", "name": "Marque 12 points dans une course", "metric": "rush", "target": 12, "chest": "common", "mode": "rush"},
+  {"id": "rush-20", "name": "Marque 20 points dans une course", "metric": "rush", "target": 20, "chest": "rare", "mode": "rush"},
+  {"id": "tower-10", "name": "Atteins l'étage 10 de la tour", "metric": "tower", "target": 10, "chest": "common", "mode": "tower"},
+  {"id": "tower-20", "name": "Atteins l'étage 20 de la tour", "metric": "tower", "target": 20, "chest": "rare", "mode": "tower"},
+  {"id": "combo-10", "name": "Atteins un combo de 10", "metric": "combo", "target": 10, "chest": "rare", "mode": "arcade"},
+  {"id": "perfect-1", "name": "Termine un portail sans erreur", "metric": "perfect", "target": 1, "chest": "rare", "mode": "mixed"},
+  {"id": "golden-2", "name": "Réussis 2 questions dorées", "metric": "golden", "target": 2, "chest": "common", "mode": "arcade"},
+  {"id": "due-10", "name": "Révise 10 verbes au bon moment", "metric": "due", "target": 10, "chest": "rare", "mode": "review"},
+  {"id": "correct-30", "name": "Donne 30 bonnes réponses", "metric": "correct", "target": 30, "chest": "common", "mode": "arcade"}
+]
