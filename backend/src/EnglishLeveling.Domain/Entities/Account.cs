@@ -20,10 +20,11 @@ public sealed class RefreshToken
     public DateTimeOffset? RevokedAt { get; set; }
 }
 
-/// <summary>Progression d'un compte : le même contenu que player.json.</summary>
+/// <summary>Progression d'un compte dans une langue : le même contenu que player.json.</summary>
 public sealed class PlayerSave
 {
     public Guid UserId { get; init; }
+    public required string Language { get; init; }
     public required string Data { get; set; }
     public DateTimeOffset UpdatedAt { get; set; }
     public DateOnly? LastCopyOn { get; set; }
@@ -33,6 +34,7 @@ public sealed class PlayerSave
 public sealed class PlayerCopy
 {
     public Guid UserId { get; init; }
+    public required string Language { get; init; }
     public required string Label { get; init; }
     public required string Data { get; set; }
 }

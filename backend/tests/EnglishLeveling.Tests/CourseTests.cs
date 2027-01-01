@@ -37,7 +37,7 @@ public sealed class CourseTests : IDisposable
         foreach (var unit in units)
         {
             Assert.True(unit.Words.Count > 0 || unit.Groups.Count > 0, unit.Id);
-            Assert.Equal(unit.Words.Count, unit.Words.Select(w => w.Fr).Distinct().Count());
+            Assert.Equal(unit.Words.Count, unit.Words.Select(w => w.Meaning).Distinct().Count());
             foreach (var group in unit.Groups)
             {
                 Assert.Equal(group.Part is 3 or 4, group.Audio.Count > 0);

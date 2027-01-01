@@ -8,8 +8,9 @@ public sealed class PlayerSaveConfiguration : IEntityTypeConfiguration<PlayerSav
 {
     public void Configure(EntityTypeBuilder<PlayerSave> builder)
     {
-        builder.HasKey(s => s.UserId);
-        builder.HasOne<User>().WithOne().HasForeignKey<PlayerSave>(s => s.UserId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasKey(s => new { s.UserId, s.Language });
+        builder.HasOne<User>().WithMany().HasForeignKey(s => s.UserId).OnDelete(DeleteBehavior.Cascade);
+        builder.Property(s => s.Language).HasMaxLength(2);
         // « json » garde le texte tel quel ; « jsonb » changerait l'ordre des clés.
         builder.Property(s => s.Data).HasColumnType("json");
     }

@@ -1,3 +1,4 @@
+using EnglishLeveling.Domain;
 using EnglishLeveling.Domain.Entities;
 
 namespace EnglishLeveling.Application.Interfaces.Repositories;
@@ -17,6 +18,9 @@ public interface IGameDataRepository
     IReadOnlyList<Contract> Contracts { get; }
 }
 
+public sealed record SavedPlayer(string Language, Player Player, DateTimeOffset SavedAt);
+
+/// <summary>Progression du joueur, séparée pour chaque langue (voir <see cref="Learning"/>).</summary>
 public interface IPlayerRepository
 {
     /// <summary>
@@ -24,6 +28,9 @@ public interface IPlayerRepository
     /// Rien n'est sauvegardé si l'action lève une exception.
     /// </summary>
     Task<T> UpdateAsync<T>(Func<Player, T> action, CancellationToken ct = default);
+
+    /// <summary>Progression du joueur dans chaque langue commencée.</summary>
+    Task<IReadOnlyList<SavedPlayer>> GetAllAsync(CancellationToken ct = default);
 
     /// <summary>Archive la sauvegarde actuelle et repart de zéro.</summary>
     Task ResetAsync(CancellationToken ct = default);

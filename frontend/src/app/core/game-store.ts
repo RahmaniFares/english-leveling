@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { Api, errorMessage, isConnectionError, isStatus } from './api';
 import { AudioFx } from './audio';
+import { keyOf } from './lang';
 import { GameEvent, Player, QuizState, RankId, StartRequest, Training } from './models';
 
 /** État partagé : joueur, combat en cours, messages du Système. */
@@ -21,7 +22,7 @@ export class GameStore {
   /** File d'attente des grandes animations (ombre, niveau, rang...). */
   readonly events = signal<GameEvent[]>([]);
   readonly questOpen = signal(false);
-  /** Cours TOEIC affiché en dernier. */
+  /** Cours affiché en dernier. */
   readonly courseRank = signal<RankId | null>(null);
 
   /** Combat ou entraînement interrompu (page rechargée, application fermée), à proposer sur l'accueil. */
@@ -73,13 +74,13 @@ export class GameStore {
   }
 
   async startBattle(choice: StartRequest): Promise<boolean> {
-    const request = { ...choice, audio: this.audio.hasEnglish() };
+    const request = { ...choice, audio: this.audio.canHear() };
     try {
       const state = await this.api.start(request);
       this.minutesPlayed();
       this.battle.set(state);
       this.request.set(request);
-      localStorage.setItem('battle', state.sessionId);
+      localStorage.setItem(keyOf('battle'), state.sessionId);
       await this.router.navigateByUrl('/battle');
       return true;
     } catch (error) {
@@ -93,7 +94,7 @@ export class GameStore {
     const state = await this.stored('battle', (id) => this.api.resume(id));
     if (!state) return false;
     this.battle.set(state);
-    this.request.set({ mode: state.mode, rank: state.rank, tenseId: state.tenseId, audio: this.audio.hasEnglish() });
+    this.request.set({ mode: state.mode, rank: state.rank, tenseId: state.tenseId, audio: this.audio.canHear() });
     return true;
   }
 
@@ -113,12 +114,12 @@ export class GameStore {
 
   /** Session dont l'identifiant est gardé sur l'appareil. Oubliée si le serveur ne la connaît plus. */
   private async stored<T>(key: 'battle' | 'training', load: (id: string) => Promise<T>): Promise<T | null> {
-    const id = localStorage.getItem(key);
+    const id = localStorage.getItem(keyOf(key));
     if (!id) return null;
     try {
       return await load(id);
     } catch (error) {
-      if (!isConnectionError(error)) localStorage.removeItem(key);
+      if (!isConnectionError(error)) localStorage.removeItem(keyOf(key));
       return null;
     }
   }

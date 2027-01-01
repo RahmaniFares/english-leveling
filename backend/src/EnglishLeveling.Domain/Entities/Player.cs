@@ -87,6 +87,7 @@ public sealed class SkillRecord
 /// <summary>
 /// Phrases réussies et phrases à refaire pour un temps, par verbe. Chaque nombre additionne les formes concernées :
 /// 1 affirmation, 2 négation, 4 question, 8 affirmation avec he / she (présent simple).
+/// En français, au présent : 8 affirmation avec nous / vous, 16 avec ils / elles.
 /// </summary>
 public sealed class DrillRecord
 {

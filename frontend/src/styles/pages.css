@@ -167,3 +167,11 @@ app-drill-gauge.full .bar i { background: linear-gradient(90deg, #b98a35, #ffe3a
 .login { min-height: 100dvh; display: grid; place-items: center; padding: 24px }
 .login form { width: min(100%, 420px) } .login app-logo { font-size: 2.4rem; justify-self: center } .login h1 { text-align: center }
 .login-error { min-height: 1.4em; color: #ffb3c7 }
+
+/* Langue apprise */
+.login .language-choice { margin-block: 4px } .login .language-choice button { font-size: 0.82rem }
+.language > span:nth-of-type(1) { flex: 1 } .languages .muted { margin-top: 10px }
+.welcome-copy .language-choice { max-width: 420px }
+.password { display: flex; gap: 8px } .password .field { flex: 1; min-width: 0 }
+.accents { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center }
+.accents .chip { min-width: 40px; justify-content: center; font-size: 1.1rem }

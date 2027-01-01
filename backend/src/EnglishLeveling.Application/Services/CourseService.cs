@@ -5,10 +5,11 @@ using EnglishLeveling.Application.Interfaces.Repositories;
 using EnglishLeveling.Application.Interfaces.Services;
 using EnglishLeveling.Application.Quizzes;
 using EnglishLeveling.Domain.Entities;
+using static EnglishLeveling.Domain.Learning;
 
 namespace EnglishLeveling.Application.Services;
 
-/// <summary>Parcours TOEIC : leçons, entraînements au format de l'examen, tests blancs et révision des erreurs.</summary>
+/// <summary>Parcours TOEIC ou TCF : leçons, entraînements au format de l'examen, tests blancs et révision des erreurs.</summary>
 public sealed class CourseService(
     IPlayerRepository players, ITrainingSessionRepository sessions, IGameDataRepository data, Progression progression, Random random) : ICourseService
 {
@@ -24,9 +25,10 @@ public sealed class CourseService(
     private const int SimulationsKept = 30;
     /// <summary>Test de niveau : bonnes réponses, sur quatre, pour passer au rang suivant.</summary>
     private const int PlacementPass = 3;
-    // Rythme de l'examen : 75 minutes pour 100 questions de lecture ; à l'écoute, le temps de l'enregistrement et de la réponse.
-    private const int ReadingSeconds = 45;
-    private const int ListeningSeconds = 35;
+    // Rythme de l'examen. TOEIC : 75 minutes pour 100 questions de lecture ; à l'écoute, le temps de l'enregistrement et de la réponse.
+    // TCF : 60 minutes pour 47 questions de structures et de lecture, 25 minutes pour 29 questions d'écoute.
+    private static int ReadingSeconds => IsFrench ? 75 : 45;
+    private static int ListeningSeconds => IsFrench ? 50 : 35;
 
     public Task<CoursesDto> GetCoursesAsync(CancellationToken ct) => players.UpdateAsync(p => new CoursesDto(
         data.Courses.Select(c => new CourseDto(c.Rank, c.Title, c.Cefr, c.Target, c.Intro, c.Units.Count(u => IsDone(p, u.Id)),
@@ -79,8 +81,8 @@ public sealed class CourseService(
     public TrainingFeedbackDto Answer(Guid sessionId, TrainingAnswerRequest request)
     {
         var session = Find(sessionId);
-        var question = session.Questions.FirstOrDefault(q => q.Index == request.Index) ?? throw new NotFoundException("Question inconnue.");
-        if (request.Choice >= question.Choices.Count) throw new NotFoundException("Choix inconnu.");
+        var question = session.Questions.FirstOrDefault(q => q.Index == request.Index) ?? throw new NotFoundException(T("Question inconnue.", "Unknown question."));
+        if (request.Choice >= question.Choices.Count) throw new NotFoundException(T("Choix inconnu.", "Unknown choice."));
         lock (session)
         {
             // Au test blanc, comme sur la vraie feuille de réponses, on peut changer d'avis.
@@ -88,7 +90,7 @@ public sealed class CourseService(
             {
                 session.Answers[request.Index] = request.Choice;
             }
-            else if (!session.Answers.TryAdd(request.Index, request.Choice)) throw new ConflictException("Cette question a déjà reçu une réponse.");
+            else if (!session.Answers.TryAdd(request.Index, request.Choice)) throw new ConflictException(T("Cette question a déjà reçu une réponse.", "This question has already been answered."));
             return Correct(session, question);
         }
     }
@@ -182,12 +184,12 @@ public sealed class CourseService(
         var fresh = data.Courses.SkipWhile(c => c.Rank != suggested).Concat(data.Courses.TakeWhile(c => c.Rank != suggested))
             .SelectMany(c => c.Units).SelectMany(u => u.Words.Select((_, i) => $"{u.Id}:w:{i}")).Where(k => !p.Words.ContainsKey(k));
         var keys = DueWords(p).Concat(fresh).Take(WordsPerDay).ToArray();
-        if (keys.Length == 0) throw new ConflictException("Tous les mots sont à jour : reviens demain.");
+        if (keys.Length == 0) throw new ConflictException(T("Tous les mots sont à jour : reviens demain.", "All your words are up to date: come back tomorrow."));
         random.Shuffle(keys);
-        var questions = keys.Select((k, index) => FindWord(k) is { } w ? WordQuestion(w.Unit, w.Index, index) : throw new NotFoundException("Mot inconnu.")).ToList();
+        var questions = keys.Select((k, index) => FindWord(k) is { } w ? WordQuestion(w.Unit, w.Index, index) : throw new NotFoundException(T("Mot inconnu.", "Unknown word."))).ToList();
         return new TrainingSession
         {
-            UnitId = Words, Kind = UnitKinds.Vocabulary, Title = "Mots du jour", Rank = data.Ranks.First(r => r.Id == suggested),
+            UnitId = Words, Kind = UnitKinds.Vocabulary, Title = T("Mots du jour", "Today's words"), Rank = data.Ranks.First(r => r.Id == suggested),
             Groups = [new TrainingGroup(0, [], null, questions)]
         };
     }
@@ -206,10 +208,10 @@ public sealed class CourseService(
                     new TrainingGroup(0, [], null, [WordQuestion(unit, random.Next(unit.Words.Count), index++)])
                 };
             })).ToList();
-        return new TrainingSession { UnitId = Placement, Kind = UnitKinds.Exam, Title = "Test de niveau", Rank = data.Ranks[0], Groups = groups };
+        return new TrainingSession { UnitId = Placement, Kind = UnitKinds.Exam, Title = T("Test de niveau", "Placement test"), Rank = data.Ranks[0], Groups = groups };
     }
 
-    /// <summary>Un quart d'examen, avec les proportions du vrai TOEIC, tiré au hasard dans tous les rangs.</summary>
+    /// <summary>Un quart d'examen, avec les mêmes épreuves que le TOEIC ou le TCF, tiré au hasard dans tous les rangs.</summary>
     private TrainingSession CreateSimulation(Player p)
     {
         var index = 0;
@@ -221,7 +223,7 @@ public sealed class CourseService(
         ];
         return new TrainingSession
         {
-            UnitId = Simulation, Kind = UnitKinds.Exam, Title = "Simulation TOEIC", Rank = data.Ranks.First(r => r.Id == p.Rank), Groups = groups
+            UnitId = Simulation, Kind = UnitKinds.Exam, Title = T("Simulation TOEIC", "TCF simulation"), Rank = data.Ranks.First(r => r.Id == p.Rank), Groups = groups
         };
     }
 
@@ -288,8 +290,8 @@ public sealed class CourseService(
                     groups.Add(Build(group, keys, keys.Select(k => group.Questions[int.Parse(k.Split(':')[2])]), ref index));
             }
         }
-        if (last is null) throw new ConflictException("Aucune erreur à réviser pour l'instant.");
-        return new TrainingSession { UnitId = Review, Kind = Review, Title = "Révision de tes erreurs", Rank = RankOf(last), Groups = groups };
+        if (last is null) throw new ConflictException(T("Aucune erreur à réviser pour l'instant.", "No mistakes to review for now."));
+        return new TrainingSession { UnitId = Review, Kind = Review, Title = T("Révision de tes erreurs", "Review of your mistakes"), Rank = RankOf(last), Groups = groups };
     }
 
     private TrainingGroup Build(ExerciseGroup group, IEnumerable<string> keys, IEnumerable<Exercise> exercises, ref int index)
@@ -306,11 +308,11 @@ public sealed class CourseService(
     private TrainingQuestion WordQuestion(CourseUnit unit, int i, int index)
     {
         var word = unit.Words[i];
-        var toFrench = random.Next(2) == 0;
+        var toMeaning = random.Next(2) == 0;
         var others = Sample(Enumerable.Range(0, unit.Words.Count).Where(x => x != i), 3).Select(x => unit.Words[x]);
-        var (choices, right) = Shuffle(others.Prepend(word).Select(w => toFrench ? w.Fr : w.En).ToList());
-        return new TrainingQuestion(index, $"{unit.Id}:w:{i}", 0, toFrench ? word.En : word.Fr, choices, right,
-            $"{word.En} = {word.Fr}. Exemple : {word.Example}");
+        var (choices, right) = Shuffle(others.Prepend(word).Select(w => toMeaning ? w.Meaning : w.Text).ToList());
+        return new TrainingQuestion(index, $"{unit.Id}:w:{i}", 0, toMeaning ? word.Text : word.Meaning, choices, right,
+            T($"{word.Text} = {word.Meaning}. Exemple : {word.Example}", $"{word.Text} = {word.Meaning}. Example: {word.Example}"));
     }
 
     private (List<string> Choices, int Right) Shuffle(List<string> choices)
@@ -342,8 +344,8 @@ public sealed class CourseService(
     private static bool IsDone(Player p, string unitId) => Best(p, unitId) >= PassPercent;
     private static int QuestionCount(CourseUnit u) => u.Words.Count > 0 ? Math.Min(WordsPerSession, u.Words.Count) : u.Groups.Sum(g => g.Questions.Count);
     private Rank RankOf(Course course) => data.Ranks.First(r => r.Id == course.Rank);
-    private TrainingSession Find(Guid id) => sessions.Find(id) ?? throw new NotFoundException("Cet entraînement est terminé ou a expiré.");
-    private (Course Course, CourseUnit Unit) Require(string id) => FindUnit(id) ?? throw new NotFoundException("Cours inconnu.");
+    private TrainingSession Find(Guid id) => sessions.Find(id) ?? throw new NotFoundException(T("Cet entraînement est terminé ou a expiré.", "This training is over or has expired."));
+    private (Course Course, CourseUnit Unit) Require(string id) => FindUnit(id) ?? throw new NotFoundException(T("Cours inconnu.", "Unknown course."));
 
     private (Course Course, CourseUnit Unit)? FindUnit(string id)
     {

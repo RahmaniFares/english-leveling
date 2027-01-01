@@ -1,13 +1,14 @@
 using EnglishLeveling.Application.Exceptions;
 using EnglishLeveling.Application.Interfaces.Repositories;
 using EnglishLeveling.Application.Interfaces.Security;
+using EnglishLeveling.Domain;
 using EnglishLeveling.Domain.Entities;
 using EnglishLeveling.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace EnglishLeveling.Infrastructure.Repositories;
 
-/// <summary>Progression du compte connecté, en base. La ligne est verrouillée pendant l'action.</summary>
+/// <summary>Progression du compte connecté dans la langue en cours, en base. La ligne est verrouillée pendant l'action.</summary>
 public sealed class DbPlayerRepository(AppDbContext db, ICurrentUser current, TimeProvider clock) : IPlayerRepository
 {
     private const int CopiesKept = 7;
@@ -37,7 +38,7 @@ public sealed class DbPlayerRepository(AppDbContext db, ICurrentUser current, Ti
     {
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
         var save = await LockAsync(ct);
-        await SetCopyAsync(save.UserId, ResetLabel, save.Data);
+        await SetCopyAsync(save, ResetLabel);
         save.Data = JsonStore.Serialize(new Player());
         save.UpdatedAt = clock.GetUtcNow();
         await db.SaveChangesAsync(CancellationToken.None);
@@ -47,28 +48,47 @@ public sealed class DbPlayerRepository(AppDbContext db, ICurrentUser current, Ti
     private async Task<PlayerSave> LockAsync(CancellationToken ct)
     {
         db.ChangeTracker.Clear();
+        var (id, language) = (current.Id, Learning.Current);
+        if (await ReadAsync() is { } save) return save;
+        // Première fois dans cette langue. « ON CONFLICT » : deux requêtes peuvent arriver ensemble.
+        await db.Database.ExecuteSqlAsync($"""
+            INSERT INTO app.player_saves (user_id, language, data, updated_at)
+            SELECT id, {language}, {JsonStore.Serialize(new Player())}::json, {clock.GetUtcNow()} FROM app.users WHERE id = {id}
+            ON CONFLICT DO NOTHING
+            """, ct);
+        return await ReadAsync() ?? throw new UnauthorizedException(Learning.T("Ce compte n'existe plus.", "This account no longer exists."));
+
+        async Task<PlayerSave?> ReadAsync() => (await db.PlayerSaves
+            .FromSql($"SELECT * FROM app.player_saves WHERE user_id = {id} AND language = {language} FOR UPDATE").ToListAsync(ct)).SingleOrDefault();
+    }
+
+    public async Task<IReadOnlyList<SavedPlayer>> GetAllAsync(CancellationToken ct = default)
+    {
         var id = current.Id;
-        var rows = await db.PlayerSaves.FromSql($"SELECT * FROM app.player_saves WHERE user_id = {id} FOR UPDATE").ToListAsync(ct);
-        return rows.SingleOrDefault() ?? throw new UnauthorizedException("Ce compte n'existe plus.");
+        var saves = await db.PlayerSaves.AsNoTracking().Where(s => s.UserId == id).ToListAsync(ct);
+        return saves.Select(s => new SavedPlayer(s.Language, JsonStore.Deserialize<Player>(s.Data)!, s.UpdatedAt)).ToList();
     }
 
     /// <summary>Garde l'état du début de chaque journée de jeu, pendant sept jours de jeu.</summary>
     private async Task CopyOfDayAsync(PlayerSave save, DateOnly today)
     {
         var label = today.ToString("yyyy-MM-dd");
-        var labels = await db.PlayerCopies.Where(c => c.UserId == save.UserId && c.Label != ResetLabel).Select(c => c.Label).ToListAsync();
+        var labels = await CopiesOf(save).Where(c => c.Label != ResetLabel).Select(c => c.Label).ToListAsync();
         if (!labels.Contains(label))
         {
-            db.PlayerCopies.Add(new PlayerCopy { UserId = save.UserId, Label = label, Data = save.Data });
+            db.PlayerCopies.Add(new PlayerCopy { UserId = save.UserId, Language = save.Language, Label = label, Data = save.Data });
             var old = labels.Append(label).Order(StringComparer.Ordinal).SkipLast(CopiesKept).ToList();
-            if (old.Count > 0) await db.PlayerCopies.Where(c => c.UserId == save.UserId && old.Contains(c.Label)).ExecuteDeleteAsync();
+            if (old.Count > 0) await CopiesOf(save).Where(c => old.Contains(c.Label)).ExecuteDeleteAsync();
         }
         save.LastCopyOn = today;
     }
 
-    private async Task SetCopyAsync(Guid userId, string label, string data)
+    private async Task SetCopyAsync(PlayerSave save, string label)
     {
-        if (await db.PlayerCopies.FindAsync(userId, label) is { } copy) copy.Data = data;
-        else db.PlayerCopies.Add(new PlayerCopy { UserId = userId, Label = label, Data = data });
+        if (await db.PlayerCopies.FindAsync(save.UserId, save.Language, label) is { } copy) copy.Data = save.Data;
+        else db.PlayerCopies.Add(new PlayerCopy { UserId = save.UserId, Language = save.Language, Label = label, Data = save.Data });
     }
+
+    private IQueryable<PlayerCopy> CopiesOf(PlayerSave save) =>
+        db.PlayerCopies.Where(c => c.UserId == save.UserId && c.Language == save.Language);
 }

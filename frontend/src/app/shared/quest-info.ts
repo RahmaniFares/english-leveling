@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signa
 import { GameStore } from '../core/game-store';
 import { Icon } from './icon';
 import { Modal } from './modal';
+import { tr } from '../core/lang';
 
 @Component({
   selector: 'app-quest-info',
@@ -9,14 +10,14 @@ import { Modal } from './modal';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <dialog appModal class="window frame" aria-labelledby="quest-title" (close)="close()" (click)="backdrop($event)">
-      <button class="window-close" type="button" aria-label="Fermer" (click)="close()"><app-icon name="close" /></button>
+      <button class="window-close" type="button" [attr.aria-label]="tr('Fermer', 'Close')" (click)="close()"><app-icon name="close" /></button>
       <header class="window-head">
         <span class="window-icon frame"><app-icon name="info" /></span>
-        <h2 id="quest-title" class="frame display">Infos de quête</h2>
+        <h2 id="quest-title" class="frame display">{{ tr('Infos de quête', 'Quest info') }}</h2>
       </header>
       @if (quest(); as q) {
-        <p class="window-text">[Quête quotidienne : <strong>{{ q.name }}</strong> {{ q.completed ? 'est accompli.' : 'est arrivé.' }}]</p>
-        <h3 class="goal-title display">Objectif</h3>
+        <p class="window-text">[{{ tr('Quête quotidienne :', 'Daily quest:') }} <strong>{{ q.name }}</strong> {{ q.completed ? tr('est accompli.', 'is complete.') : tr('est arrivé.', 'has arrived.') }}]</p>
+        <h3 class="goal-title display">{{ tr('Objectif', 'Goal') }}</h3>
         <ul class="goal-list">
           @for (goal of q.goals; track goal.id) {
             <li [class.done]="goal.progress >= goal.target">
@@ -26,16 +27,17 @@ import { Modal } from './modal';
             </li>
           }
         </ul>
-        <p class="window-reward">Récompense : +{{ q.rewardXp }} XP, +{{ q.rewardGold }} or, +{{ q.rewardStatPoints }} points, 1 objet, 1 coffre de mana</p>
+        <p class="window-reward">{{ tr('Récompense :', 'Reward:') }} +{{ q.rewardXp }} XP, +{{ q.rewardGold }} {{ tr('or', 'gold') }}, +{{ q.rewardStatPoints }} points, {{ tr('1 objet, 1 coffre de mana', '1 item, 1 mana chest') }}</p>
         @if (!q.completed) {
-          <p class="window-text warn">ATTENTION : si la quête n'est pas terminée avant minuit, ta série retombe à zéro.</p>
-          <p class="countdown" aria-label="Temps restant">{{ clock() }}</p>
+          <p class="window-text warn">{{ tr("ATTENTION : si la quête n'est pas terminée avant minuit, ta série retombe à zéro.", "WARNING: if the quest is not finished before midnight, your streak goes back to zero.") }}</p>
+          <p class="countdown" [attr.aria-label]="tr('Temps restant', 'Time left')">{{ clock() }}</p>
         }
       }
     </dialog>
   `,
 })
 export class QuestInfo {
+  protected readonly tr = tr;
   private readonly store = inject(GameStore);
   protected readonly quest = computed(() => this.store.player()?.quest);
   private readonly openedAt = Date.now();

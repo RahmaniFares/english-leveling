@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input } from '@angular/core';
 import { AudioFx } from '../core/audio';
 import { GameStore } from '../core/game-store';
+import { tr } from '../core/lang';
 import { GameEvent } from '../core/models';
 import { Icon } from './icon';
 import { Modal } from './modal';
@@ -24,19 +25,19 @@ import { Cue, Model3d } from '../three/model3d';
             <app-model3d class="arise-soldier" model="soldier" [rank]="e.rank!" [cue]="arise"><app-soldier [rank]="e.rank!" /></app-model3d>
             <div class="arise-name">
               <strong class="display">{{ e.title }}</strong>
-              <span>Cette ombre rejoint ton armée</span>
-              <small>{{ e.detail }}, ombre n° {{ e.value }}</small>
+              <span>{{ tr('Cette ombre rejoint ton armée', 'This shadow joins your army') }}</span>
+              <small>{{ e.detail }}, {{ tr('ombre n°', 'shadow no.') }} {{ e.value }}</small>
             </div>
           }
           @case ('level-up') {
             <div class="rays" aria-hidden="true"></div>
-            <p class="kicker">Niveau supérieur</p>
+            <p class="kicker">{{ tr('Niveau supérieur', 'Level up') }}</p>
             <strong class="big-number display">{{ e.value }}</strong>
             <p>{{ e.detail }}</p>
           }
           @case ('rank-up') {
             <div class="rays" aria-hidden="true"></div>
-            <p class="kicker">Réévaluation terminée</p>
+            <p class="kicker">{{ tr('Réévaluation terminée', 'Reassessment complete') }}</p>
             <strong class="rank-seal display">{{ e.rank }}</strong>
             <h2 class="display">{{ e.title }}</h2>
             <p>{{ e.detail }}</p>
@@ -45,20 +46,21 @@ import { Cue, Model3d } from '../three/model3d';
             <section class="window frame inline">
               <header class="window-head">
                 <span class="window-icon frame"><app-icon [name]="e.type === 'quest' ? 'check' : e.type === 'contract' ? 'scroll' : e.type === 'drill' ? 'book' : 'shield'" /></span>
-                <h2 class="frame display">{{ e.type === 'quest' ? 'Quête accomplie' : e.type === 'contract' ? 'Contrat rempli' : e.type === 'drill' ? 'Temps maîtrisé' : 'Titre obtenu' }}</h2>
+                <h2 class="frame display">{{ e.type === 'quest' ? tr('Quête accomplie', 'Quest complete') : e.type === 'contract' ? tr('Contrat rempli', 'Contract complete') : e.type === 'drill' ? tr('Temps maîtrisé', 'Tense mastered') : tr('Titre obtenu', 'Title earned') }}</h2>
               </header>
               <p class="window-text"><strong>{{ e.title }}</strong></p>
               <p class="window-reward">{{ e.detail }}</p>
-              @if (e.type === 'quest') { <p class="countdown">Série : {{ e.value }} jour{{ e.value > 1 ? 's' : '' }}</p> }
+              @if (e.type === 'quest') { <p class="countdown">{{ tr('Série :', 'Streak:') }} {{ e.value }} {{ tr('jour', 'day') }}{{ e.value > 1 ? 's' : '' }}</p> }
             </section>
           }
         }
-        <button class="btn announce-next" type="button" (click)="$event.stopPropagation(); next()">Continuer</button>
+        <button class="btn announce-next" type="button" (click)="$event.stopPropagation(); next()">{{ tr('Continuer', 'Continue') }}</button>
       </dialog>
     }
   `,
 })
 export class Overlay {
+  protected readonly tr = tr;
   readonly event = input.required<GameEvent>();
   private readonly store = inject(GameStore);
   private readonly audio = inject(AudioFx);

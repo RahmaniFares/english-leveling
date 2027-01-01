@@ -1,0 +1,36 @@
+{
+  "name": "Training of the Word Mage",
+  "reward": {
+    "xp": 120,
+    "gold": 60,
+    "statPoints": 3,
+    "randomItem": true
+  },
+  "goals": [
+    {
+      "id": "en-fr",
+      "name": "French → English",
+      "target": 15
+    },
+    {
+      "id": "fr-en",
+      "name": "English → French",
+      "target": 15
+    },
+    {
+      "id": "conjugation",
+      "name": "Conjugation",
+      "target": 10
+    },
+    {
+      "id": "gates",
+      "name": "Gates finished",
+      "target": 2
+    },
+    {
+      "id": "training",
+      "name": "TCF lesson or exercise",
+      "target": 1
+    }
+  ]
+}

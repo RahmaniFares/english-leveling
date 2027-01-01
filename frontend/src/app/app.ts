@@ -8,6 +8,7 @@ import { Aura } from './shared/aura';
 import { Icon, Logo } from './shared/icon';
 import { Overlay } from './shared/overlay';
 import { QuestInfo } from './shared/quest-info';
+import { FRENCH, tr } from './core/lang';
 
 @Component({
   selector: 'app-root',
@@ -18,20 +19,20 @@ import { QuestInfo } from './shared/quest-info';
     @if (store.offline()) {
       <main class="offline">
         <app-logo />
-        <h1>Connexion perdue</h1>
-        <p>Le serveur du Système ne répond pas. En ligne, il met parfois une minute à se réveiller ; sur ton PC, vérifie qu'il est lancé.</p>
-        <button class="btn" type="button" (click)="retry()">Réessayer</button>
+        <h1>{{ tr('Connexion perdue', 'Connection lost') }}</h1>
+        <p>{{ tr("Le serveur du Système ne répond pas. En ligne, il met parfois une minute à se réveiller ; sur ton PC, vérifie qu'il est lancé.", "The System's server is not answering. Online, it sometimes needs a minute to wake up; on your own PC, check that it is running.") }}</p>
+        <button class="btn" type="button" (click)="retry()">{{ tr('Réessayer', 'Try again') }}</button>
       </main>
     } @else {
       <div class="shell" [class.with-nav]="showNav()">
         @if (showNav()) {
-          <nav class="nav frame" aria-label="Navigation principale">
-            <a class="brand" routerLink="/home"><app-logo /><span class="display">English<br />Leveling</span></a>
+          <nav class="nav frame" [attr.aria-label]="tr('Navigation principale', 'Main navigation')">
+            <a class="brand" routerLink="/home"><app-logo /><span class="display">{{ french ? 'French' : 'English' }}<br />Leveling</span></a>
             @for (link of links; track link.path) {
               <a class="nav-link" [class.desktop]="link.desktop" [routerLink]="link.path" routerLinkActive="active" ariaCurrentWhenActive="page">
                 <app-icon [name]="link.icon" /><span>{{ link.label }}</span>
-                @if (link.path === '/gifts' && (store.player()?.giftReady || store.player()?.chests)) { <i class="dot"><span class="sr-only">, récompenses à prendre</span></i> }
-                @if (link.path === '/profile' && store.player()?.statPoints) { <i class="dot"><span class="sr-only">, points à répartir</span></i> }
+                @if (link.path === '/gifts' && (store.player()?.giftReady || store.player()?.chests)) { <i class="dot"><span class="sr-only">{{ tr(', récompenses à prendre', ', rewards to claim') }}</span></i> }
+                @if (link.path === '/profile' && store.player()?.statPoints) { <i class="dot"><span class="sr-only">{{ tr(', points à répartir', ', points to spend') }}</span></i> }
               </a>
             }
           </nav>
@@ -47,6 +48,7 @@ import { QuestInfo } from './shared/quest-info';
   `,
 })
 export class App {
+  protected readonly tr = tr;
   protected readonly store = inject(GameStore);
   private readonly router = inject(Router);
   private readonly url = toSignal(
@@ -54,15 +56,16 @@ export class App {
     { initialValue: '/' },
   );
   protected readonly showNav = computed(() => this.url() !== '/' && !/^\/(battle|training|login)/.test(this.url()));
+  protected readonly french = FRENCH;
   protected readonly links = [
-    { path: '/home', label: 'Quêtes', icon: 'home', desktop: false },
-    { path: '/gates', label: 'Portails', icon: 'gate', desktop: false },
-    { path: '/courses', label: 'Cours', icon: 'scroll', desktop: false },
-    { path: '/shadows', label: 'Ombres', icon: 'shadow', desktop: false },
+    { path: '/home', label: tr('Quêtes', 'Quests'), icon: 'home', desktop: false },
+    { path: '/gates', label: tr('Portails', 'Gates'), icon: 'gate', desktop: false },
+    { path: '/courses', label: tr('Cours', 'Courses'), icon: 'scroll', desktop: false },
+    { path: '/shadows', label: tr('Ombres', 'Shadows'), icon: 'shadow', desktop: false },
     { path: '/codex', label: 'Grimoire', icon: 'book', desktop: false },
-    { path: '/gifts', label: 'Récompenses', icon: 'gift', desktop: true },
-    { path: '/shop', label: 'Boutique', icon: 'shop', desktop: true },
-    { path: '/profile', label: 'Statut', icon: 'user', desktop: false },
+    { path: '/gifts', label: tr('Récompenses', 'Rewards'), icon: 'gift', desktop: true },
+    { path: '/shop', label: tr('Boutique', 'Shop'), icon: 'shop', desktop: true },
+    { path: '/profile', label: tr('Statut', 'Status'), icon: 'user', desktop: false },
   ];
 
   constructor() {

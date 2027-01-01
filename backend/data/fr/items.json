@@ -1,0 +1,6 @@
+[
+  {"id": "potion", "name": "Healing potion", "description": "Restores 1 HP during a fight.", "price": 40, "icon": "potion", "lootWeight": 4},
+  {"id": "scroll", "name": "Hint scroll", "description": "Gives one extra hint during a fight.", "price": 30, "icon": "scroll", "lootWeight": 4},
+  {"id": "elixir", "name": "XP elixir", "description": "Doubles the XP of your next gate.", "price": 120, "icon": "elixir", "lootWeight": 2},
+  {"id": "shield", "name": "Streak Seal", "description": "Protects your streak if you miss a day. Used automatically.", "price": 150, "icon": "shield", "lootWeight": 1}
+]

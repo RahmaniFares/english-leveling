@@ -13,7 +13,7 @@ public sealed record AnswerRequest(int Index, List<string> Answers, bool TimedOu
 public sealed record GateDto(
     string Rank, string Label, string GateName, bool Unlocked, int Questions, int Seconds, int Xp, int Gold, int VerbCount,
     string BossName, int BossHp, int BossLevel, bool BossAvailable, bool BossDefeated, IReadOnlyList<GateTenseDto> Tenses);
-public sealed record GateTenseDto(string Id, string Name, string NameFr);
+public sealed record GateTenseDto(string Id, string Name, string LocalName);
 
 public sealed record QuizStateDto(
     Guid SessionId, string Mode, string Rank, string GateName, int Hp, int MaxHp, int Total, int BossHp, int BossMaxHp,
@@ -22,12 +22,12 @@ public sealed record QuizStateDto(
 
 /// <param name="Scene">Mime : l'action animée à montrer.</param>
 public sealed record QuestionDto(
-    int Index, string Type, string Input, string Prompt, string Instruction, string? TenseName, string? TenseNameFr,
+    int Index, string Type, string Input, string Prompt, string Instruction, string? TenseName, string? TenseLocalName,
     string? Form, string? Subject, string? Formula, IReadOnlyList<string> Choices, int Seconds, int Mastery, string? Speech,
     IReadOnlyList<string> Left, bool Golden, string? Scene);
 
 public sealed record AnswerResultDto(
-    bool Correct, string? Note, IReadOnlyList<string> Expected, string Verb, string French, string Example, TenseExampleDto? TenseExample, ExplanationDto? Explanation,
+    bool Correct, string? Note, IReadOnlyList<string> Expected, string Verb, string Meaning, string Example, TenseExampleDto? TenseExample, ExplanationDto? Explanation,
     int XpGained, int Combo, bool Critical, int Damage, int Hp, int BossHp, int Mastery,
     IReadOnlyList<GameEventDto> Events, QuestionDto? Next, QuizResultDto? Result, DrillDto? Drill = null);
 

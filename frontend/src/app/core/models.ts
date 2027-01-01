@@ -1,7 +1,12 @@
+import { tr, type Learning } from './lang';
 export type RankId = 'E' | 'D' | 'C' | 'B' | 'A' | 'S';
 export type Mode = 'en-fr' | 'fr-en' | 'mixed' | 'conjugation' | 'irregular' | 'dictation' | 'review' | 'boss'
   | 'truth' | 'listen' | 'pairs' | 'letters' | 'order' | 'tense' | 'proof' | 'mime' | 'arcade' | 'rush' | 'tower' | 'drill';
 
+/** Une langue et ce qui y a été gagné. */
+export interface Language {
+  id: Learning; started: boolean; name: string; level: number; rank: RankId; totalXp: number; streak: number; lastPlayed: string | null;
+}
 export interface Goal { id: string; name: string; progress: number; target: number }
 export interface Quest {
   name: string; goals: Goal[]; completed: boolean; secondsLeft: number;
@@ -24,12 +29,12 @@ export interface Player {
 export interface Gate {
   rank: RankId; label: string; gateName: string; unlocked: boolean; questions: number; seconds: number; xp: number; gold: number;
   verbCount: number; bossName: string; bossHp: number; bossLevel: number; bossAvailable: boolean; bossDefeated: boolean;
-  tenses: { id: string; name: string; nameFr: string }[];
+  tenses: { id: string; name: string; localName: string }[];
 }
 export interface StartRequest { mode: Mode; rank: RankId; tenseId: string | null; audio?: boolean }
 export interface Question {
   index: number; type: Mode; input: 'choice' | 'text' | 'forms' | 'order' | 'letters' | 'pairs'; prompt: string; instruction: string;
-  tenseName: string | null; tenseNameFr: string | null; form: VerbForm | null;
+  tenseName: string | null; tenseLocalName: string | null; form: VerbForm | null;
   subject: string | null; formula: string | null; choices: string[]; seconds: number; mastery: number;
   /** Phrase à lire à voix haute (dictée). */
   speech: string | null;
@@ -61,7 +66,7 @@ export interface QuizResult {
   chests: ChestId[]; record: boolean;
 }
 export interface AnswerResult {
-  correct: boolean; note: string | null; expected: string[]; verb: string; french: string; example: string;
+  correct: boolean; note: string | null; expected: string[]; verb: string; meaning: string; example: string;
   tenseExample: { before: string; verb: string; after: string; tense: string; tenseFr: string } | null;
   explanation: { mistake: string | null; rules: string[] } | null;
   xpGained: number; combo: number; critical: boolean; damage: number; hp: number; bossHp: number; mastery: number;
@@ -77,29 +82,29 @@ export interface Gifts {
 export interface ChestInfo { id: ChestId; name: string; rank: RankId; owned: number; price: number; contents: string; odds: Record<Rarity, number> }
 export interface Contract { id: string; name: string; progress: number; target: number; done: boolean; chest: ChestId; mode: Mode }
 export interface Reward { label: string; chest: ChestId | null }
-export interface Card { id: string; rarity: Rarity; english: string | null; french: string | null; example: string | null; mastery: number; due: boolean }
+export interface Card { id: string; rarity: Rarity; text: string | null; meaning: string | null; example: string | null; mastery: number; due: boolean }
 export interface OpenedChest { name: string; rank: RankId; gold: number; items: string[]; card: Card; isNew: boolean; refund: number; events: GameEvent[] }
-export interface CardChallenge { cardId: string; rarity: Rarity; english: string; choices: string[]; left: number }
+export interface CardChallenge { cardId: string; rarity: Rarity; text: string; choices: string[]; left: number }
 export interface CardAnswer { correct: boolean; card: Card; xp: number; left: number; events: GameEvent[] }
 
 export const CHESTS: Record<ChestId, { name: string; rank: RankId }> = {
-  common: { name: "Coffre d'ombre", rank: 'E' }, rare: { name: 'Coffre de mana', rank: 'B' }, epic: { name: 'Coffre du Monarque', rank: 'S' },
+  common: { name: tr("Coffre d'ombre", 'Shadow chest'), rank: 'E' }, rare: { name: tr('Coffre de mana', 'Mana chest'), rank: 'B' }, epic: { name: tr('Coffre du Monarque', "Monarch's chest"), rank: 'S' },
 };
 export const RARITIES: { id: Rarity; name: string }[] = [
-  { id: 'legendary', name: 'Légendaires' }, { id: 'epic', name: 'Épiques' }, { id: 'rare', name: 'Rares' }, { id: 'common', name: 'Communes' },
+  { id: 'legendary', name: tr('Légendaires', 'Legendary') }, { id: 'epic', name: tr('Épiques', 'Epic') }, { id: 'rare', name: tr('Rares', 'Rare') }, { id: 'common', name: tr('Communes', 'Common') },
 ];
 export interface Hint { text: string; removedChoices: string[]; hintsLeft: number }
 export interface ShopItem { id: string; name: string; description: string; price: number; icon: string; owned: number }
 export interface Verb {
-  id: string; rank: RankId; base: string; past: string; participle: string; gerund: string; irregular: boolean; french: string[];
+  id: string; rank: RankId; base: string; past: string; participle: string; gerund: string; irregular: boolean; meanings: string[];
   example: string; mastery: number; correct: number; wrong: number; extracted: boolean; soldier: string;
 }
 export interface VerbTable {
   id: string; base: string; stative: boolean;
-  tenses: { name: string; nameFr: string; lines: string[]; negative: string; question: string }[];
+  tenses: { name: string; localName: string; lines: string[]; negative: string; question: string }[];
 }
 export interface Tense {
-  id: string; rank: RankId; name: string; nameFr: string; formula: string; usage: string; example: string; exampleFr: string; tip: string; drill: Drill;
+  id: string; rank: RankId; name: string; localName: string; formula: string; usage: string; example: string; exampleMeaning: string; tip: string; drill: Drill;
 }
 
 export type UnitKind = 'strategy' | 'grammar' | 'vocabulary' | 'listening' | 'reading' | 'exam';
@@ -110,8 +115,8 @@ export interface Courses {
   simulations: { date: string; listening: number; reading: number }[];
 }
 export interface Lesson extends UnitSummary {
-  rank: RankId; points: { title: string; text: string; examples: { en: string; fr: string }[] }[]; trap: string | null;
-  words: { en: string; fr: string; example: string }[]; nextId: string | null;
+  rank: RankId; points: { title: string; text: string; examples: { text: string; meaning: string }[] }[]; trap: string | null;
+  words: { text: string; meaning: string; example: string }[]; nextId: string | null;
 }
 export interface AudioLine { voice: 'W' | 'W2' | 'M'; text: string }
 export interface TrainingQuestion { index: number; prompt: string; choices: string[] }
@@ -132,13 +137,13 @@ export interface TrainingResult {
 }
 
 export const UNIT_KINDS: Record<UnitKind, { label: string; icon: string }> = {
-  strategy: { label: 'Méthode', icon: 'info' }, grammar: { label: 'Grammaire', icon: 'book' }, vocabulary: { label: 'Vocabulaire', icon: 'scroll' },
-  listening: { label: 'Écoute', icon: 'sound' }, reading: { label: 'Lecture', icon: 'search' }, exam: { label: 'Test blanc', icon: 'swords' },
+  strategy: { label: tr('Méthode', 'Strategy'), icon: 'info' }, grammar: { label: tr('Grammaire', 'Grammar'), icon: 'book' }, vocabulary: { label: tr('Vocabulaire', 'Vocabulary'), icon: 'scroll' },
+  listening: { label: tr('Écoute', 'Listening'), icon: 'sound' }, reading: { label: tr('Lecture', 'Reading'), icon: 'search' }, exam: { label: tr('Test blanc', 'Mock test'), icon: 'swords' },
 };
 /** 0 : exercices de vocabulaire, hors format de l'examen. */
-export const TOEIC_PARTS: Record<number, string> = {
-  0: 'Vocabulaire', 2: 'questions-réponses', 3: 'conversation', 4: 'annonce ou message', 5: 'phrases à compléter', 6: 'texte à compléter', 7: 'lecture',
+export const PARTS: Record<number, string> = {
+  0: tr('Vocabulaire', 'Vocabulary'), 2: tr('questions-réponses', 'Questions and replies'), 3: tr('conversation', 'Conversation'), 4: tr('annonce ou message', 'Announcement or message'), 5: tr('phrases à compléter', 'Sentences to complete'), 6: tr('texte à compléter', 'Text to complete'), 7: tr('lecture', 'Reading'),
 };
 
-export const FORMS: Record<VerbForm, string> = { affirmative: 'Affirmation', negative: 'Négation', interrogative: 'Question' };
+export const FORMS: Record<VerbForm, string> = { affirmative: tr('Affirmation', 'Affirmative'), negative: tr('Négation', 'Negative'), interrogative: 'Question' };
 export const RANKS: RankId[] = ['E', 'D', 'C', 'B', 'A', 'S'];

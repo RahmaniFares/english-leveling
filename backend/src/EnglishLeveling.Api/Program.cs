@@ -45,6 +45,7 @@ if (database is not null)
     await scope.ServiceProvider.GetRequiredService<DatabaseSetup>().RunAsync(app.Configuration["Account:Email"], app.Configuration["Account:Password"]);
 }
 
+app.UseLearning();
 app.UseExceptionHandler();
 app.UseResponseCompression();
 app.UseSameSiteOnly();

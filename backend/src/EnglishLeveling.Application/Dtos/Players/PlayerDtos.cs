@@ -20,3 +20,6 @@ public sealed record SkillDto(string Id, string? TenseId, string Name, int Corre
 public sealed record DayXpDto(string Date, int Xp);
 public sealed record AchievementDto(
     string Id, string Name, string Description, string Title, int Gold, int Progress, int Threshold, bool Unlocked);
+
+/// <param name="Started">Faux tant que le joueur n'a pas choisi son nom dans cette langue.</param>
+public sealed record LanguageDto(string Id, bool Started, string Name, int Level, string Rank, int TotalXp, int Streak, DateTimeOffset? LastPlayed);

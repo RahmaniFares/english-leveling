@@ -89,7 +89,7 @@ public sealed class LanguageTests(LanguageTests.SharedWorld shared) : IClassFixt
     [InlineData("eat", "", false, false)]
     public void Checks_french(string verb, string given, bool ok, bool hasNote)
     {
-        var result = AnswerChecker.CheckFrench(given, Verb(verb).French, _world.Data.Verbs.SelectMany(v => v.French));
+        var result = AnswerChecker.CheckFrench(given, Verb(verb).Meanings, _world.Data.Verbs.SelectMany(v => v.Meanings));
         Assert.Equal((ok, hasNote), (result.Correct, result.Note is not null));
     }
 

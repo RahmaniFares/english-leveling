@@ -1,18 +1,23 @@
 import { Injectable, computed, signal } from '@angular/core';
+import { FRENCH, tr } from './lang';
 import { AudioLine } from './models';
 
 type Sound = 'tap' | 'hit' | 'critical' | 'miss' | 'level' | 'arise' | 'win' | 'lose' | 'gate' | 'gold' | 'chest';
 
 /** Voix fantaisie d'Apple, inutilisables pour apprendre. */
 const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley/i;
-const MALE = /\b(male|david|mark|george|ryan|guy|james|daniel|alex|christopher|eric|william|thomas)\b/i;
+const MALE = /\b(male|david|mark|george|ryan|guy|james|daniel|alex|christopher|eric|william|thomas|paul|henri|claude|nicolas|mathieu|antoine|jean|remy|alain|maurice|jerome|yves|lucien|fabrice|gerard)\b/i;
 /** Voix du système les moins robotiques : elles passent en premier. */
 const NATURAL = /natural|neural|premium|enhanced|google/i;
 const NORMAL_RATE = 0.95;
-const RATES = [{ value: 0.75, name: 'lente' }, { value: NORMAL_RATE, name: 'normale' }, { value: 1.1, name: 'rapide' }];
+const RATES = [{ value: 0.75, id: 'lente', name: tr('lente', 'slow') }, { value: NORMAL_RATE, id: 'normale', name: tr('normale', 'normal') }, { value: 1.1, id: 'rapide', name: tr('rapide', 'fast') }];
 
 /** À changer quand les voix sont réenregistrées, pour que le navigateur oublie les anciennes. */
 const VOICE_SET = 'kokoro1';
+const CLIPS = tr('/voice', '/voice/fr');
+/** Accents acceptés parmi les voix de l'appareil. */
+const ACCENTS = FRENCH ? /^fr[-_](FR|CA|BE|CH)/ : /^en[-_](US|GB|AU|CA)/;
+const DEFAULT_ACCENT = tr('en-US', 'fr-FR');
 
 /** Nom du fichier enregistré pour un texte (empreinte cyrb53, la même que dans tools/voices.py). */
 function clipKey(text: string): string {
@@ -27,7 +32,7 @@ function clipKey(text: string): string {
   return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
 }
 
-/** Effets sonores synthétisés (aucun fichier audio) et prononciation anglaise du navigateur. */
+/** Effets sonores synthétisés (aucun fichier audio) et prononciation par le navigateur. */
 @Injectable({ providedIn: 'root' })
 export class AudioFx {
   readonly enabled = signal(localStorage.getItem('sound') !== 'off');
@@ -35,10 +40,10 @@ export class AudioFx {
   /** Phrases enregistrées avec une voix naturelle (dossier « voice ») ; les autres sont lues par le navigateur. */
   private readonly clips = signal<Record<string, Set<string>>>({});
   private readonly player = new Audio();
-  /** Voix anglaises installées. Le navigateur les charge en différé : la première lecture arriverait sinon sans elles. */
+  /** Voix installées dans la langue apprise. Le navigateur les charge en différé : la première lecture arriverait sinon sans elles. */
   private readonly voices = signal<SpeechSynthesisVoice[]>([]);
-  readonly hasEnglish = computed(() => this.voices().length > 0 || Object.keys(this.clips()).length > 0);
-  private readonly rateIndex = signal(Math.max(0, RATES.findIndex((r) => r.name === (localStorage.getItem('speechRate') ?? 'normale'))));
+  readonly canHear = computed(() => this.voices().length > 0 || Object.keys(this.clips()).length > 0);
+  private readonly rateIndex = signal(Math.max(0, RATES.findIndex((r) => r.id === (localStorage.getItem('speechRate') ?? 'normale'))));
   readonly rate = computed(() => RATES[this.rateIndex()]);
   private context?: AudioContext;
   /** Identifie la lecture en cours : une lecture remplacée ne doit plus rien signaler. */
@@ -47,7 +52,7 @@ export class AudioFx {
   private queue: SpeechSynthesisUtterance[] = [];
 
   constructor() {
-    fetch('/voice/index.json', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((voices: Record<string, string[]>) =>
+    fetch(`${CLIPS}/index.json`, { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : {})).then((voices: Record<string, string[]>) =>
       this.clips.set(Object.fromEntries(Object.entries(voices).map(([voice, keys]) => [voice, new Set(keys)])))).catch(() => {});
     // Au-delà de cinq secondes, le système traite un extrait comme de la musique et certains logiciels le mettent en pause :
     // le dialogue resterait bloqué au milieu. Le jeu a ses propres boutons, il ignore ces ordres.
@@ -55,7 +60,7 @@ export class AudioFx {
       try { navigator.mediaSession?.setActionHandler(action, () => {}); } catch { /* ordre inconnu de ce navigateur */ }
     }
     if (!this.canSpeak) return;
-    const load = () => this.voices.set(speechSynthesis.getVoices().filter((v) => /^en[-_](US|GB|AU|CA)/.test(v.lang) && !NOVELTY.test(v.name))
+    const load = () => this.voices.set(speechSynthesis.getVoices().filter((v) => ACCENTS.test(v.lang) && !NOVELTY.test(v.name))
       .sort((a, b) => Number(NATURAL.test(b.name)) - Number(NATURAL.test(a.name))));
     load();
     speechSynthesis.addEventListener?.('voiceschanged', load);
@@ -70,7 +75,7 @@ export class AudioFx {
   /** Lente, normale, rapide, puis de nouveau lente. */
   nextRate(): void {
     this.rateIndex.update((i) => (i + 1) % RATES.length);
-    localStorage.setItem('speechRate', this.rate().name);
+    localStorage.setItem('speechRate', this.rate().id);
   }
 
   /** @param vary change de voix à chaque fois, pour s'habituer aux différents accents. */
@@ -81,7 +86,7 @@ export class AudioFx {
     if (recorded.length) {
       const reading = this.reading;
       const voice = recorded[vary ? Math.floor(Math.random() * recorded.length) : 0];
-      this.playClip(`/voice/${voice}/${key}.mp3`, this.rate().value / NORMAL_RATE).catch(() => { if (reading === this.reading) this.synthesize(text, vary); });
+      this.playClip(`${CLIPS}/${voice}/${key}.mp3`, this.rate().value / NORMAL_RATE).catch(() => { if (reading === this.reading) this.synthesize(text, vary); });
     } else this.synthesize(text, vary);
   }
 
@@ -98,7 +103,7 @@ export class AudioFx {
     const voices = natural.length ? natural : this.voices();
     const voice = voices[vary ? Math.floor(Math.random() * voices.length) : 0];
     if (voice) utterance.voice = voice;
-    utterance.lang = voice?.lang ?? 'en-US';
+    utterance.lang = voice?.lang ?? DEFAULT_ACCENT;
     utterance.rate = this.rate().value;
     this.queue = [utterance];
     speechSynthesis.speak(utterance);
@@ -116,7 +121,7 @@ export class AudioFx {
   speakLines(lines: AudioLine[], exam: boolean, done: (ok: boolean) => void): void {
     this.stop();
     const reading = this.reading;
-    const urls = lines.map(({ voice, text }) => this.clips()[voice]?.has(clipKey(text)) ? `/voice/${voice}/${clipKey(text)}.mp3` : null);
+    const urls = lines.map(({ voice, text }) => this.clips()[voice]?.has(clipKey(text)) ? `${CLIPS}/${voice}/${clipKey(text)}.mp3` : null);
     if (urls.length && urls.every((url) => url)) {
       const next = (i: number): void => {
         if (reading !== this.reading) return;
@@ -133,15 +138,15 @@ export class AudioFx {
       this.stop();
       done(ok);
     };
-    const english = this.voices();
-    const male = english.filter((v) => MALE.test(v.name));
-    const female = english.filter((v) => !male.includes(v));
+    const installed = this.voices();
+    const male = installed.filter((v) => MALE.test(v.name));
+    const female = installed.filter((v) => !male.includes(v));
     const cast = { W: female[0], W2: female[1] ?? female[0], M: male[0] };
     // Phrase par phrase : Chrome coupe les longues lectures au bout de quinze secondes.
     this.queue = lines.flatMap(({ voice, text }) => (text.match(/.+?(?:[.!?…]+(?=\s|$)|$)/gs) ?? [text]).filter((s) => s.trim()).map((sentence) => {
       const utterance = new SpeechSynthesisUtterance(sentence.trim());
-      const chosen = cast[voice] ?? english[0];
-      utterance.lang = chosen?.lang ?? 'en-US';
+      const chosen = cast[voice] ?? installed[0];
+      utterance.lang = chosen?.lang ?? DEFAULT_ACCENT;
       if (chosen) utterance.voice = chosen;
       // Une seule voix installée : la hauteur distingue quand même les personnages.
       utterance.pitch = voice === 'M' && !male.length ? 0.7 : voice === 'W2' && !female[1] ? 1.3 : 1;

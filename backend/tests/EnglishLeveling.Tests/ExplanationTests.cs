@@ -15,7 +15,7 @@ public sealed class ExplanationTests(LanguageTests.SharedWorld shared) : IClassF
         {
             QuizModes.Irregular => [verb.Past, verb.Participle],
             QuizModes.Conjugation => [Conjugator.Conjugate(verb, tenseId, subject, form)],
-            QuizModes.EnFr => [verb.French],
+            QuizModes.EnFr => [verb.Meanings],
             _ => [[verb.Base]]
         };
         return new Question(0, type, InputKinds.Text, verb, "", "", accepted, [], 0, tense, subject, form);

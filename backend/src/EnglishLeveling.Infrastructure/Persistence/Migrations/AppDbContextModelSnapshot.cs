@@ -29,6 +29,11 @@ namespace EnglishLeveling.Infrastructure.Persistence.Migrations
                         .HasColumnType("uuid")
                         .HasColumnName("user_id");
 
+                    b.Property<string>("Language")
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)")
+                        .HasColumnName("language");
+
                     b.Property<string>("Label")
                         .HasMaxLength(20)
                         .HasColumnType("character varying(20)")
@@ -39,7 +44,7 @@ namespace EnglishLeveling.Infrastructure.Persistence.Migrations
                         .HasColumnType("json")
                         .HasColumnName("data");
 
-                    b.HasKey("UserId", "Label")
+                    b.HasKey("UserId", "Language", "Label")
                         .HasName("pk_player_copies");
 
                     b.ToTable("player_copies", "app");
@@ -50,6 +55,11 @@ namespace EnglishLeveling.Infrastructure.Persistence.Migrations
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid")
                         .HasColumnName("user_id");
+
+                    b.Property<string>("Language")
+                        .HasMaxLength(2)
+                        .HasColumnType("character varying(2)")
+                        .HasColumnName("language");
 
                     b.Property<string>("Data")
                         .IsRequired()
@@ -64,7 +74,7 @@ namespace EnglishLeveling.Infrastructure.Persistence.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
-                    b.HasKey("UserId")
+                    b.HasKey("UserId", "Language")
                         .HasName("pk_player_saves");
 
                     b.ToTable("player_saves", "app");
@@ -154,8 +164,8 @@ namespace EnglishLeveling.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("EnglishLeveling.Domain.Entities.PlayerSave", b =>
                 {
                     b.HasOne("EnglishLeveling.Domain.Entities.User", null)
-                        .WithOne()
-                        .HasForeignKey("EnglishLeveling.Domain.Entities.PlayerSave", "UserId")
+                        .WithMany()
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_player_saves_users_user_id");

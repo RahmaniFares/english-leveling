@@ -4,6 +4,7 @@ using EnglishLeveling.Application.Exceptions;
 using EnglishLeveling.Application.Interfaces.Repositories;
 using EnglishLeveling.Application.Quizzes;
 using EnglishLeveling.Domain.Entities;
+using static EnglishLeveling.Domain.Learning;
 
 namespace EnglishLeveling.Application.Services;
 
@@ -66,7 +67,7 @@ public sealed partial class QuestionFactory(IGameDataRepository data, Progressio
         if (tense is { Continuous: true }) pool = pool.Where(v => !v.Stative && (type == QuizModes.Conjugation || !v.Punctual));
         if (type == QuizModes.Mime) pool = pool.Where(v => v.Mime is not null);
         if (type == QuizModes.Order) pool = pool.Where(v => v.Example.Split(' ').Length >= 4);
-        if (type == QuizModes.Letters) pool = pool.Where(v => v.Base.Distinct().Count() >= 3);
+        if (type == QuizModes.Letters) pool = pool.Where(v => v.Base.Distinct().Count() >= 3 && !v.Pronominal);
         // « be » a ses propres accords ; « read » a trois formes identiques et ne laisse pas assez de fautes à proposer.
         if (type == QuizModes.Proof) pool = pool.Where(v => v.Base != "be" && v.Participle[0] != v.Base);
 
@@ -99,18 +100,18 @@ public sealed partial class QuestionFactory(IGameDataRepository data, Progressio
     private Question EnglishToFrench(Verb verb, Rank rank, int index, double seconds, bool quick)
     {
         var choice = quick || random.NextDouble() < rank.ChoiceRatio;
-        return new Question(index, QuizModes.EnFr, choice ? InputKinds.Choice : InputKinds.Text, verb, "to " + verb.Base,
-            "Traduis en français", [verb.French], choice ? Choices(verb, v => v.French[0]) : [], Scale(seconds, choice ? 1 : 1.3));
+        return new Question(index, QuizModes.EnFr, choice ? InputKinds.Choice : InputKinds.Text, verb, Conjugator.Citation(verb),
+            T("Traduis en français", "Translate into English"), [verb.Meanings], choice ? Choices(verb, v => v.Meanings[0]) : [], Scale(seconds, choice ? 1 : 1.3));
     }
 
     private Question FrenchToEnglish(Verb verb, Rank rank, int index, double seconds, bool quick)
     {
         var choice = quick || random.NextDouble() < rank.ChoiceRatio;
-        var prompt = verb.French[0];
+        var prompt = verb.Meanings[0];
         // « parler » peut se dire speak ou talk : tous les verbes qui portent cette traduction sont acceptés.
-        var accepted = data.Verbs.Where(v => v != verb && v.French.Contains(prompt)).Select(v => v.Base).Prepend(verb.Base).ToList();
+        var accepted = data.Verbs.Where(v => v != verb && v.Meanings.Contains(prompt)).Select(v => v.Base).Prepend(verb.Base).ToList();
         return new Question(index, QuizModes.FrEn, choice ? InputKinds.Choice : InputKinds.Text, verb, prompt,
-            "Traduis en anglais", [accepted], choice ? Choices(verb, v => v.Base) : [], Scale(seconds, choice ? 1 : 1.3));
+            T("Traduis en anglais", "Translate into French"), [accepted], choice ? Choices(verb, v => v.Base) : [], Scale(seconds, choice ? 1 : 1.3));
     }
 
     /// <summary>Une image a souvent plusieurs bonnes réponses : les verbes proches sont acceptés, et jamais proposés comme pièges.</summary>
@@ -118,27 +119,30 @@ public sealed partial class QuestionFactory(IGameDataRepository data, Progressio
     {
         var choice = random.NextDouble() < rank.ChoiceRatio;
         List<string> accepted = [verb.Base, .. verb.Mime!];
-        return new Question(index, QuizModes.Mime, choice ? InputKinds.Choice : InputKinds.Text, verb, "Que se passe-t-il ?",
-            choice ? "Regarde l'action et choisis le verbe" : "Regarde l'action et écris le verbe en anglais", [accepted],
+        return new Question(index, QuizModes.Mime, choice ? InputKinds.Choice : InputKinds.Text, verb, T("Que se passe-t-il ?", "What is happening?"),
+            choice ? T("Regarde l'action et choisis le verbe", "Watch the action and choose the verb")
+                : T("Regarde l'action et écris le verbe en anglais", "Watch the action and write the verb in French"), [accepted],
             choice ? Choices(verb, v => v.Base, accepted) : [], Scale(seconds, choice ? 1.3 : 1.8));
     }
 
     private static Question ThreeForms(Verb verb, int index, double seconds) =>
-        new(index, QuizModes.Irregular, InputKinds.Forms, verb, "to " + verb.Base, "Donne le prétérit et le participe passé",
+        new(index, QuizModes.Irregular, InputKinds.Forms, verb, Conjugator.Citation(verb),
+            T("Donne le prétérit et le participe passé", "Give the present with “je” and the past participle"),
             [verb.Past, verb.Participle], [], Scale(seconds, 2));
 
     /// <summary>La phrase d'exemple est lue à voix haute ; il faut écrire la forme du verbe qu'on entend.</summary>
     private static Question Dictation(Verb verb, int index, double seconds)
     {
         var (gap, accepted) = Gap(verb);
-        return new Question(index, QuizModes.Dictation, InputKinds.Text, verb, gap, "Écoute et écris le verbe manquant",
+        return new Question(index, QuizModes.Dictation, InputKinds.Text, verb, gap, T("Écoute et écris le verbe manquant", "Listen and write the missing verb"),
             [accepted], [], Scale(seconds, 2)) { Speech = verb.Example };
     }
 
     /// <summary>« He gave me a book. » devient « He ___ me a book. », avec les formes acceptées dans le trou.</summary>
     public static (string Gap, List<string> Accepted) Gap(Verb verb)
     {
-        List<List<string>> forms = [[verb.Base], [verb.ThirdPerson], verb.Past, verb.Participle, verb.Gerund];
+        // En français, chaque forme compte seule : « mange » et « manges » se prononcent pareil mais ne se remplacent pas.
+        List<List<string>> forms = [[verb.Base], [verb.ThirdPerson], verb.Past, verb.Participle, verb.Gerund, .. verb.Forms?.All().Select(f => new List<string> { f }) ?? []];
         var word = Words().Matches(verb.Example).Select(m => m.Value).First(w => forms.Any(f => f.Contains(w.ToLowerInvariant())));
         var heard = word.ToLowerInvariant();
         // La forme entendue d'abord, puis ses variantes d'orthographe (dreamed / dreamt).
@@ -150,13 +154,13 @@ public sealed partial class QuestionFactory(IGameDataRepository data, Progressio
     private Question Conjugation(Verb verb, Tense tense, Rank rank, int index, double seconds)
     {
         var subject = Pick(Conjugator.Subjects);
-        var form = Pick(rank.Forms.ToArray());
-        return new Question(index, QuizModes.Conjugation, InputKinds.Text, verb, "to " + verb.Base, "Conjugue le verbe",
+        var form = Pick(rank.Forms.Where(f => Conjugator.Supports(tense.Id, f)).ToArray());
+        return new Question(index, QuizModes.Conjugation, InputKinds.Text, verb, Conjugator.Citation(verb), T("Conjugue le verbe", "Conjugate the verb"),
             [Conjugator.Conjugate(verb, tense.Id, subject, form)], [], Scale(seconds, 1.8), tense, subject, form,
             rank.ShowFormula ? tense.Formula : null);
     }
 
-    public Tense FindTense(string? id) => data.Tenses.FirstOrDefault(t => t.Id == id) ?? throw new NotFoundException("Temps inconnu.");
+    public Tense FindTense(string? id) => data.Tenses.FirstOrDefault(t => t.Id == id) ?? throw new NotFoundException(T("Temps inconnu.", "Unknown tense."));
 
     /// <summary>
     /// Une phrase pas encore réussie : souvent une de celles ratées, sinon une nouvelle, en commençant par les verbes les plus simples.
@@ -177,21 +181,21 @@ public sealed partial class QuestionFactory(IGameDataRepository data, Progressio
             ? missed : fresh.GroupBy(c => c.Verb.Rank).MinBy(g => RankIndex(g.Key))!.ToList();
         var pick = Pick(pool.ToArray());
         var subject = Pick(pick.Subjects);
-        return new Question(index, QuizModes.Conjugation, InputKinds.Text, pick.Verb, "to " + pick.Verb.Base, "Conjugue le verbe",
+        return new Question(index, QuizModes.Conjugation, InputKinds.Text, pick.Verb, Conjugator.Citation(pick.Verb), T("Conjugue le verbe", "Conjugate the verb"),
             [Conjugator.Conjugate(pick.Verb, tense.Id, subject, pick.Form)], [], 0, tense, subject, pick.Form, tense.Formula) { Case = pick };
     }
 
     private Question TrueOrFalse(Verb verb, int index, double seconds)
     {
         var right = random.Next(2) == 0;
-        var shown = right ? verb.French[0] : Choices(verb, v => v.French[0]).First(c => c != verb.French[0]);
-        return new Question(index, QuizModes.Truth, InputKinds.Choice, verb, $"{verb.Base} = {shown}", "Vrai ou faux ?",
-            [[right ? "Vrai" : "Faux"]], ["Vrai", "Faux"], Scale(seconds, 0.6));
+        var shown = right ? verb.Meanings[0] : Choices(verb, v => v.Meanings[0]).First(c => c != verb.Meanings[0]);
+        return new Question(index, QuizModes.Truth, InputKinds.Choice, verb, $"{verb.Base} = {shown}", T("Vrai ou faux ?", "True or false?"),
+            [[right ? T("Vrai", "True") : T("Faux", "False")]], [T("Vrai", "True"), T("Faux", "False")], Scale(seconds, 0.6));
     }
 
     private Question Listen(Verb verb, int index, double seconds) =>
-        new(index, QuizModes.Listen, InputKinds.Choice, verb, "Quel est ce verbe ?", "Écoute et choisis le sens",
-            [verb.French], Choices(verb, v => v.French[0]), Scale(seconds, 1)) { Speech = "to " + verb.Base };
+        new(index, QuizModes.Listen, InputKinds.Choice, verb, T("Quel est ce verbe ?", "What is this verb?"), T("Écoute et choisis le sens", "Listen and choose the meaning"),
+            [verb.Meanings], Choices(verb, v => v.Meanings[0]), Scale(seconds, 1)) { Speech = Conjugator.Citation(verb) };
 
     /// <summary>Quatre verbes à relier à leur sens. Aucun ne partage une traduction avec un autre.</summary>
     private Question Pairs(Player player, Verb verb, List<Verb> pool, Rank rank, int learning, int index, double seconds)
@@ -207,17 +211,17 @@ public sealed partial class QuestionFactory(IGameDataRepository data, Progressio
             }
         var verbs = group.ToArray();
         random.Shuffle(verbs);
-        return new Question(index, QuizModes.Pairs, InputKinds.Pairs, verb, "Relie les paires", "Touche un verbe, puis son sens",
-            verbs.Select(v => new List<string> { v.French[0] }).ToList(), Shuffled(verbs.Select(v => v.French[0])), Scale(seconds, 2.2)) { Group = verbs };
+        return new Question(index, QuizModes.Pairs, InputKinds.Pairs, verb, T("Relie les paires", "Match the pairs"), T("Touche un verbe, puis son sens", "Tap a verb, then its meaning"),
+            verbs.Select(v => new List<string> { v.Meanings[0] }).ToList(), Shuffled(verbs.Select(v => v.Meanings[0])), Scale(seconds, 2.2)) { Group = verbs };
     }
 
     private Question Letters(Verb verb, int index, double seconds) =>
-        new(index, QuizModes.Letters, InputKinds.Letters, verb, verb.French[0], "Remets les lettres dans l'ordre",
+        new(index, QuizModes.Letters, InputKinds.Letters, verb, verb.Meanings[0], T("Remets les lettres dans l'ordre", "Put the letters in order"),
             [[verb.Base]], Shuffled(verb.Base.Select(c => c.ToString())), Scale(seconds, 1.5));
 
     private Question WordOrder(Verb verb, int index, double seconds) =>
-        new(index, QuizModes.Order, InputKinds.Order, verb, $"{verb.Base} : {verb.French[0]}", "Remets la phrase dans l'ordre",
-            [[verb.Example]], Shuffled(verb.Example.Split(' ')), Scale(seconds, 2));
+        new(index, QuizModes.Order, InputKinds.Order, verb, $"{verb.Base} : {verb.Meanings[0]}", T("Remets la phrase dans l'ordre", "Put the sentence in order"),
+            [[verb.Example]], Shuffled(WordTiles().Split(verb.Example)), Scale(seconds, 2));
 
     private Question SpotTense(Verb verb, Tense tense, Rank rank, int index, double seconds)
     {
@@ -227,7 +231,7 @@ public sealed partial class QuestionFactory(IGameDataRepository data, Progressio
             .Where(t => t != tense && !Affirmative(verb, t, subject).Contains(example.Verb)).ToList();
         var near = others.Take(Math.Max(3, TensesUpTo(rank.Id).Count - 1)).ToArray();
         random.Shuffle(near);
-        return new Question(index, QuizModes.Tense, InputKinds.Choice, verb, example.Before + example.Verb + example.After, "À quel temps est cette phrase ?",
+        return new Question(index, QuizModes.Tense, InputKinds.Choice, verb, example.Before + example.Verb + example.After, T("À quel temps est cette phrase ?", "Which tense is this sentence in?"),
             [[tense.Name]], Shuffled(near.Take(3).Select(t => t.Name).Append(tense.Name)), Scale(seconds, 1.3), tense);
     }
 
@@ -237,14 +241,15 @@ public sealed partial class QuestionFactory(IGameDataRepository data, Progressio
         var (example, subject) = Sentence(verb, tense);
         var wrong = Mistakes(verb, tense, subject).ToArray();
         random.Shuffle(wrong);
-        string Full(string group) => example.Before + group + example.After;
-        return new Question(index, QuizModes.Proof, InputKinds.Choice, verb, "Quelle phrase est correcte ?", $"{tense.Name} ({tense.NameFr})",
+        string Full(string group) => Conjugator.Attach(example.Before, group) + example.After;
+        return new Question(index, QuizModes.Proof, InputKinds.Choice, verb, T("Quelle phrase est correcte ?", "Which sentence is correct?"), $"{tense.Name} ({tense.LocalName})",
             [[Full(example.Verb)]], Shuffled(wrong.Take(3).Select(Full).Append(Full(example.Verb))), Scale(seconds, 1.8), tense);
     }
 
     /// <summary>Groupes verbaux faux à coup sûr : aucun n'est correct pour ce sujet, à aucun temps.</summary>
     public List<string> Mistakes(Verb verb, Tense tense, string subject)
     {
+        if (IsFrench) return FrenchMistakes(verb, tense, subject);
         var right = Affirmative(verb, tense, subject)[0];
         var cut = right.LastIndexOf(' ') + 1;
         var auxiliary = right[..cut];
@@ -256,12 +261,24 @@ public sealed partial class QuestionFactory(IGameDataRepository data, Progressio
             .Where(g => !valid.Contains(g)).Distinct().ToList();
     }
 
+    /// <summary>Mauvais accord, mauvais auxiliaire, infinitif à la place du participe.</summary>
+    private List<string> FrenchMistakes(Verb verb, Tense tense, string subject)
+    {
+        var infinitive = FrenchConjugator.Infinitive(verb);
+        List<Verb> altered = !FrenchConjugator.IsCompound(tense.Id) ? []
+            : verb.Pronominal ? [verb with { Participle = [infinitive] }]
+            : [verb with { Participle = [infinitive] }, verb with { Etre = !verb.Etre }];
+        var valid = data.Tenses.SelectMany(t => Affirmative(verb, t, subject)).ToHashSet();
+        return Conjugator.Subjects.Select(s => Affirmative(verb, tense, s)[0]).Concat(altered.Select(v => Affirmative(v, tense, subject)[0]))
+            .Where(g => !valid.Contains(g)).Distinct().ToList();
+    }
+
     private static List<string> Affirmative(Verb verb, Tense tense, string subject) =>
-        Conjugator.Conjugate(verb, tense.Id, subject, VerbForms.Affirmative).Select(s => s[(subject.Length + 1)..]).ToList();
+        Conjugator.Conjugate(verb, tense.Id, subject, VerbForms.Affirmative).Select(s => Conjugator.WithoutSubject(s, subject)).ToList();
 
     private (TenseExampleDto Example, string Subject) Sentence(Verb verb, Tense tense)
     {
-        var subject = verb.Actor is null ? Pick(Conjugator.Subjects) : "it";
+        var subject = verb.Actor is null ? Pick(Conjugator.Subjects) : Conjugator.ActorSubject;
         return (ExampleMaker.Create(verb, tense, subject), subject);
     }
 
@@ -313,5 +330,7 @@ public sealed partial class QuestionFactory(IGameDataRepository data, Progressio
     private T Pick<T>(params T[] options) => options[random.Next(options.Length)];
     private static int Scale(double seconds, double factor) => (int)Math.Round(seconds * factor);
 
+    /// <summary>Le français met une espace avant « ? » : le signe reste avec son mot.</summary>
+    [GeneratedRegex(@" (?![?!:;])")] private static partial Regex WordTiles();
     [GeneratedRegex(@"\p{L}+")] private static partial Regex Words();
 }

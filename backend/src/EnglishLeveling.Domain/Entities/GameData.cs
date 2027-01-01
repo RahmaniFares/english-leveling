@@ -1,8 +1,8 @@
 namespace EnglishLeveling.Domain.Entities;
 
 public sealed record Tense(
-    string Id, string Rank, string Name, string NameFr, bool Continuous,
-    string Formula, string Usage, string Example, string ExampleFr, string Tip);
+    string Id, string Rank, string Name, string LocalName, bool Continuous,
+    string Formula, string Usage, string Example, string ExampleMeaning, string Tip);
 
 public sealed record Rank(
     string Id, string Label, string GateName, int ExamLevel, int Xp, int Gold, int Questions, int Seconds,

@@ -13,6 +13,9 @@ public static class PlayerEndpoints
         group.MapGet("/", async (IPlayerService service, CancellationToken ct) => Results.Ok(await service.GetAsync(ct)))
             .Produces<PlayerDto>().WithName("GetPlayer");
 
+        app.MapGet("/api/languages", async (IPlayerService service, CancellationToken ct) => Results.Ok(await service.GetLanguagesAsync(ct)))
+            .WithTags("Player").Produces<IReadOnlyList<LanguageDto>>().WithName("GetLanguages");
+
         group.MapPost("/awaken", async (AwakenRequest request, IPlayerService service, CancellationToken ct) =>
                 Results.Ok(await service.AwakenAsync(request.Name, ct)))
             .AddEndpointFilter<ValidationFilter<AwakenRequest>>()

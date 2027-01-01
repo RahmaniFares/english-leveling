@@ -1,4 +1,5 @@
 using EnglishLeveling.Application.Dtos.Codex;
+using EnglishLeveling.Domain;
 using EnglishLeveling.Domain.Entities;
 
 namespace EnglishLeveling.Application.Services;
@@ -13,11 +14,27 @@ public sealed record DrillCase(Verb Verb, string Form, int Bit, string[] Subject
 /// </summary>
 public static class TenseDrill
 {
-    private const int Affirmative = 1, Negative = 2, Interrogative = 4, ThirdPerson = 8;
+    private const int Affirmative = 1, Negative = 2, Interrogative = 4, ThirdPerson = 8, Plural = 8, ThirdPlural = 16;
     private static readonly string[][] Agreements = [["he", "she"], ["I"], ["you", "we", "they"]];
+    private static readonly string[][] FrenchPeople = [["je"], ["nous"], ["il", "elle"], ["tu"], ["ils", "elles"], ["vous"]];
 
     public static List<DrillCase> Cases(Tense tense, IReadOnlyList<Verb> verbs) => verbs
-        .SelectMany((v, i) => tense.Continuous && v.Stative ? [] : CasesOf(v, i, tense)).ToList();
+        .SelectMany((v, i) => tense.Continuous && v.Stative ? [] : Learning.IsFrench ? FrenchCasesOf(v, i, tense) : CasesOf(v, i, tense)).ToList();
+
+    private static IEnumerable<DrillCase> FrenchCasesOf(Verb verb, int i, Tense tense)
+    {
+        // Au présent, le radical change souvent selon la personne (je viens, nous venons, ils viennent) : trois phrases à savoir.
+        if (tense.Id == "present")
+        {
+            yield return new DrillCase(verb, VerbForms.Affirmative, Affirmative, ["je", "tu", "il", "elle"]);
+            yield return new DrillCase(verb, VerbForms.Affirmative, Plural, ["nous", "vous"]);
+            yield return new DrillCase(verb, VerbForms.Affirmative, ThirdPlural, ["ils", "elles"]);
+        }
+        else yield return new DrillCase(verb, VerbForms.Affirmative, Affirmative, FrenchPeople[i % 6]);
+        yield return new DrillCase(verb, VerbForms.Negative, Negative, FrenchPeople[(i + 2) % 6]);
+        if (Conjugator.Supports(tense.Id, VerbForms.Interrogative))
+            yield return new DrillCase(verb, VerbForms.Interrogative, Interrogative, FrenchPeople[(i + 4) % 6]);
+    }
 
     private static IEnumerable<DrillCase> CasesOf(Verb verb, int i, Tense tense)
     {

@@ -4,6 +4,7 @@ using EnglishLeveling.Application.Interfaces.Repositories;
 using EnglishLeveling.Application.Interfaces.Security;
 using EnglishLeveling.Application.Interfaces.Services;
 using EnglishLeveling.Domain.Entities;
+using static EnglishLeveling.Domain.Learning;
 
 namespace EnglishLeveling.Application.Services;
 
@@ -15,12 +16,20 @@ public sealed class AuthService(
     private static readonly TimeSpan Grace = TimeSpan.FromMinutes(1);
     private static string? _decoy;
 
+    public async Task<TokensDto> RegisterAsync(RegisterRequest request, CancellationToken ct)
+    {
+        var user = new User { Email = EmailOf(request.Email), PasswordHash = hasher.Hash(request.Password), CreatedAt = clock.GetUtcNow() };
+        if (!await users.TryAddAsync(user, ct))
+            throw new ConflictException(T("Cette adresse a déjà un compte. Connecte-toi.", "This address already has an account. Log in instead."));
+        return await IssueAsync(user, ct);
+    }
+
     public async Task<TokensDto> LoginAsync(LoginRequest request, CancellationToken ct)
     {
-        var user = await users.FindByEmailAsync(request.Email.Trim().ToLowerInvariant(), ct);
+        var user = await users.FindByEmailAsync(EmailOf(request.Email), ct);
         // Même temps de calcul que le compte existe ou non, pour ne pas révéler les adresses connues.
         var valid = hasher.Verify(request.Password, user?.PasswordHash ?? (_decoy ??= hasher.Hash("decoy")));
-        if (user is null || !valid) throw new UnauthorizedException("Email ou mot de passe incorrect.");
+        if (user is null || !valid) throw new UnauthorizedException(T("Email ou mot de passe incorrect.", "Wrong email or password."));
         await refreshTokens.DeleteExpiredAsync(user.Id, clock.GetUtcNow(), ct);
         return await IssueAsync(user, ct);
     }
@@ -59,7 +68,7 @@ public sealed class AuthService(
     {
         var user = await MeAsync(ct);
         // 409 et non 401 : la connexion reste valable, seul l'ancien mot de passe est faux.
-        if (!hasher.Verify(request.CurrentPassword, user.PasswordHash)) throw new ConflictException("Mot de passe actuel incorrect.");
+        if (!hasher.Verify(request.CurrentPassword, user.PasswordHash)) throw new ConflictException(T("Mot de passe actuel incorrect.", "Your current password is wrong."));
         user.PasswordHash = hasher.Hash(request.NewPassword);
         await refreshTokens.RevokeAllAsync(user.Id, clock.GetUtcNow() - Grace - TimeSpan.FromSeconds(1), ct);
         return await IssueAsync(user, ct);
@@ -75,5 +84,6 @@ public sealed class AuthService(
         return new TokensDto(tokens.CreateAccessToken(user), token);
     }
 
-    private static UnauthorizedException Expired() => new("Ta session a expiré : reconnecte-toi.");
+    private static UnauthorizedException Expired() => new(T("Ta session a expiré : reconnecte-toi.", "Your session has expired: log in again."));
+    private static string EmailOf(string typed) => typed.Trim().ToLowerInvariant();
 }

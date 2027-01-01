@@ -21,7 +21,7 @@ public sealed record OpenedChestDto(
     string Name, string Rank, int Gold, IReadOnlyList<string> Items, CardDto Card, bool IsNew, int Refund, IReadOnlyList<GameEventDto> Events);
 
 /// <param name="English">Null tant que la carte n'est pas obtenue, comme le sens et l'exemple.</param>
-public sealed record CardDto(string Id, string Rarity, string? English, string? French, string? Example, int Mastery, bool Due);
+public sealed record CardDto(string Id, string Rarity, string? Text, string? Meaning, string? Example, int Mastery, bool Due);
 
 public sealed record CardChallengeDto(string CardId, string Rarity, string English, IReadOnlyList<string> Choices, int Left);
 public sealed record CardAnswerRequest(string CardId, string Answer);

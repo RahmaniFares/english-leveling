@@ -1,4 +1,5 @@
 using EnglishLeveling.Application.Interfaces.Security;
+using EnglishLeveling.Domain;
 using EnglishLeveling.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
@@ -14,7 +15,7 @@ public sealed class DatabaseSetup(AppDbContext db, JsonStore store, IPasswordHas
         if (await db.Users.AnyAsync(ct)) return;
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrEmpty(password))
         {
-            logger.LogWarning("La base ne contient aucun compte. Lance d'abord le jeu sur ton PC avec Account:Email et Account:Password.");
+            logger.LogInformation("La base ne contient aucun compte : le premier se crée depuis l'écran de connexion.");
             return;
         }
 
@@ -22,9 +23,9 @@ public sealed class DatabaseSetup(AppDbContext db, JsonStore store, IPasswordHas
         var file = store.PathOf("save/player.json");
         var found = File.Exists(file);
         db.Users.Add(user);
-        db.PlayerSaves.Add(new PlayerSave { UserId = user.Id, Data = found ? await ReadAsync(file, ct) : JsonStore.Serialize(new Player()), UpdatedAt = clock.GetUtcNow() });
+        db.PlayerSaves.Add(new PlayerSave { UserId = user.Id, Language = Learning.English, Data = found ? await ReadAsync(file, ct) : JsonStore.Serialize(new Player()), UpdatedAt = clock.GetUtcNow() });
         foreach (var copy in Directory.Exists(store.PathOf("save/copies")) ? Directory.GetFiles(store.PathOf("save/copies"), "player-*.json") : [])
-            db.PlayerCopies.Add(new PlayerCopy { UserId = user.Id, Label = Path.GetFileNameWithoutExtension(copy)["player-".Length..], Data = await ReadAsync(copy, ct) });
+            db.PlayerCopies.Add(new PlayerCopy { UserId = user.Id, Language = Learning.English, Label = Path.GetFileNameWithoutExtension(copy)["player-".Length..], Data = await ReadAsync(copy, ct) });
         // Un seul enregistrement : le compte et sa progression arrivent ensemble, ou pas du tout.
         await db.SaveChangesAsync(ct);
         logger.LogInformation(found ? "Compte créé, progression de player.json transférée." : "Compte créé, sans progression : player.json est absent.");

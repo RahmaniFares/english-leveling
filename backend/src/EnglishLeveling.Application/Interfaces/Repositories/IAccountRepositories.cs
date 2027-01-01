@@ -4,6 +4,8 @@ namespace EnglishLeveling.Application.Interfaces.Repositories;
 
 public interface IUserRepository
 {
+    /// <summary>Faux si l'adresse est déjà prise, même par une inscription simultanée.</summary>
+    Task<bool> TryAddAsync(User user, CancellationToken ct);
     Task<User?> FindAsync(Guid id, CancellationToken ct);
     Task<User?> FindByEmailAsync(string email, CancellationToken ct);
 }

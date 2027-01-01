@@ -1,0 +1,5 @@
+[
+  {"id": "common", "name": "Shadow chest", "rank": "E", "price": 150, "goldMin": 30, "goldMax": 70, "items": 1, "odds": {"common": 74, "rare": 21, "epic": 4, "legendary": 1}},
+  {"id": "rare", "name": "Mana chest", "rank": "B", "price": 400, "goldMin": 80, "goldMax": 160, "items": 1, "odds": {"common": 30, "rare": 50, "epic": 17, "legendary": 3}},
+  {"id": "epic", "name": "Monarch's chest", "rank": "S", "price": 900, "goldMin": 200, "goldMax": 350, "items": 2, "odds": {"common": 0, "rare": 45, "epic": 43, "legendary": 12}}
+]

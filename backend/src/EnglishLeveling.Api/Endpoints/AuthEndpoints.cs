@@ -11,6 +11,11 @@ public static class AuthEndpoints
     {
         var group = app.MapGroup("/api/auth").WithTags("Auth");
 
+        group.MapPost("/register", async (RegisterRequest request, IAuthService service, CancellationToken ct) =>
+                Results.Ok(await service.RegisterAsync(request, ct)))
+            .AddEndpointFilter<ValidationFilter<RegisterRequest>>().RequireRateLimiting(AuthExtensions.RegisterLimit)
+            .Produces<TokensDto>().ProducesValidationProblem().ProducesProblem(409).ProducesProblem(429).WithName("Register");
+
         group.MapPost("/login", async (LoginRequest request, IAuthService service, CancellationToken ct) =>
                 Results.Ok(await service.LoginAsync(request, ct)))
             .AddEndpointFilter<ValidationFilter<LoginRequest>>().RequireRateLimiting(AuthExtensions.LoginLimit)

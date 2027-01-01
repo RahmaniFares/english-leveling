@@ -71,7 +71,7 @@ public sealed class ArcadeTests : IDisposable
         {
             Assert.Equal(4, q.Group.Count);
             Assert.Equal(4, q.Choices.Distinct().Count());
-            foreach (var v in q.Group) Assert.Single(q.Choices, c => v.French.Contains(c));
+            foreach (var v in q.Group) Assert.Single(q.Choices, c => v.Meanings.Contains(c));
         }
     }
 
@@ -285,16 +285,16 @@ public sealed class ArcadeTests : IDisposable
     [Fact]
     public async Task Cards_hide_until_found_and_are_reviewed_over_time()
     {
-        Assert.All(await _world.Gifts.GetCardsAsync(Ct), c => Assert.Null(c.English));
+        Assert.All(await _world.Gifts.GetCardsAsync(Ct), c => Assert.Null(c.Text));
         await Assert.ThrowsAsync<ConflictException>(() => _world.Gifts.GetChallengeAsync(null, Ct));
         var card = (await _world.Gifts.OpenChestAsync("rare", Ct)).Card;
 
         var ask = await _world.Gifts.GetChallengeAsync(null, Ct);
         Assert.Equal((card.Id, 4), (ask.CardId, ask.Choices.Distinct().Count()));
         Assert.False((await _world.Gifts.AnswerChallengeAsync(new(card.Id, "zzz"), Ct)).Correct);
-        var good = await _world.Gifts.AnswerChallengeAsync(new(card.Id, card.French!), Ct);
+        var good = await _world.Gifts.AnswerChallengeAsync(new(card.Id, card.Meaning!), Ct);
         Assert.Equal((true, 15, 0), (good.Correct, good.Xp, good.Left));
-        await Assert.ThrowsAsync<ConflictException>(() => _world.Gifts.AnswerChallengeAsync(new(card.Id, card.French!), Ct));
+        await Assert.ThrowsAsync<ConflictException>(() => _world.Gifts.AnswerChallengeAsync(new(card.Id, card.Meaning!), Ct));
         _world.Clock.Now = _world.Clock.Now.AddDays(1);
         Assert.Equal(1, (await _world.Gifts.GetAsync(Ct)).DueCards);
     }

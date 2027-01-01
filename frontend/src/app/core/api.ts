@@ -1,7 +1,8 @@
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { AnswerResult, Card, CardAnswer, CardChallenge, ChestId, Courses, GameEvent, Gifts, OpenedChest, QuizResult, Reward, Gate, Hint, Lesson, Player, QuizState, ShopItem, StartRequest, Tense, Training, TrainingFeedback, TrainingResult, Verb, VerbTable } from './models';
+import { tr } from './lang';
+import { AnswerResult, Card, CardAnswer, CardChallenge, ChestId, Courses, GameEvent, Gifts, OpenedChest, QuizResult, Reward, Gate, Hint, Language, Lesson, Player, QuizState, ShopItem, StartRequest, Tense, Training, TrainingFeedback, TrainingResult, Verb, VerbTable } from './models';
 
 @Injectable({ providedIn: 'root' })
 export class Api {
@@ -13,6 +14,8 @@ export class Api {
   equipTitle = (title: string) => this.post<Player>('player/title', { title });
   dismissNotice = () => this.post<Player>('player/notice/dismiss');
   reset = () => this.post<Player>('player/reset');
+
+  languages = () => this.get<Language[]>('languages');
 
   gates = () => this.get<Gate[]>('gates');
   start = (request: StartRequest) => this.post<QuizState>('quiz/start', request);
@@ -58,8 +61,10 @@ export const isStatus = (error: unknown, status: number) => error instanceof Htt
 
 export function errorMessage(error: unknown): string {
   if (error instanceof HttpErrorResponse) {
-    if (isConnectionError(error)) return 'Serveur injoignable. Réessaie dans un instant.';
-    return error.error?.title ?? 'Une erreur est survenue.';
+    if (isConnectionError(error)) return tr('Serveur injoignable. Réessaie dans un instant.', 'Server unreachable. Try again in a moment.');
+    // Formulaire refusé : la première raison dit quoi corriger.
+    const reasons = Object.values<string[]>(error.error?.errors ?? {});
+    return reasons[0]?.[0] ?? error.error?.title ?? tr('Une erreur est survenue.', 'Something went wrong.');
   }
-  return 'Une erreur est survenue.';
+  return tr('Une erreur est survenue.', 'Something went wrong.');
 }

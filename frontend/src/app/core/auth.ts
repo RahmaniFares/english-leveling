@@ -2,6 +2,7 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, from, switchMap, throwError } from 'rxjs';
+import { LEARNING, type Learning } from './lang';
 
 interface Tokens { accessToken: string; refreshToken: string }
 
@@ -16,6 +17,7 @@ export class Auth {
   accessToken = () => this.tokens()?.accessToken;
 
   login = (email: string, password: string) => this.request('login', { email, password });
+  register = (email: string, password: string) => this.request('register', { email, password });
   changePassword = (currentPassword: string, newPassword: string) => this.request('change-password', { currentPassword, newPassword });
 
   async logout(): Promise<void> {
@@ -50,7 +52,7 @@ export class Auth {
 
   private async request(path: string, body: object): Promise<void> {
     let response = await this.send(path, body);
-    if (response.status === 401 && path !== 'login' && (await this.refresh())) response = await this.send(path, body);
+    if (response.status === 401 && !['login', 'register'].includes(path) && (await this.refresh())) response = await this.send(path, body);
     if (!response.ok) throw await failure(response);
     this.keep(await response.json());
   }
@@ -60,7 +62,7 @@ export class Auth {
     try {
       return await fetch(`/api/auth/${path}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...(token && { Authorization: `Bearer ${token}` }) },
+        headers: { 'Content-Type': 'application/json', 'X-Learning': LEARNING, ...(token && { Authorization: `Bearer ${token}` }) },
         body: JSON.stringify(body),
       });
     } catch {
@@ -90,12 +92,12 @@ export class Auth {
 const failure = async (response: Response) =>
   new HttpErrorResponse({ status: response.status, error: await response.json().catch(() => null) });
 
-/** Ajoute le jeton ; s'il a expiré, le renouvelle et rejoue la requête. */
+/** Ajoute la langue apprise et le jeton ; s'il a expiré, le renouvelle et rejoue la requête. */
 export const withAccount: HttpInterceptorFn = (request, next) => {
   const auth = inject(Auth);
   const signed = () => {
     const token = auth.accessToken();
-    return token ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : request;
+    return request.clone({ setHeaders: { 'X-Learning': LEARNING, ...(token && { Authorization: `Bearer ${token}` }) } });
   };
   return next(signed()).pipe(
     catchError((error: HttpErrorResponse) => {

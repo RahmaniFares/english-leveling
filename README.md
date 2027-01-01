@@ -1,6 +1,6 @@
 # English Leveling
 
-Jeu pour apprendre les verbes et la conjugaison anglaise et préparer le TOEIC : portails, boss, XP, rangs E à S, armée des ombres, cours et tests blancs.
+Jeu pour apprendre les verbes et la conjugaison : l'anglais avec le TOEIC, ou le français avec le TCF. Portails, boss, XP, rangs E à S, armée des ombres, cours et tests blancs.
 
 ## Lancer
 
@@ -14,6 +14,15 @@ Il faut le SDK .NET 8 et Node 22. Swagger : `/swagger`. État du serveur : `/hea
 Développement du front avec rechargement : lancer le backend, puis `npm start` dans `frontend/` (http://localhost:4200).
 
 Sans base en ligne, le mode `mobile` ouvre le jeu, sans mot de passe, à tous les appareils du réseau : à éviter sur un Wi-Fi public.
+
+## Deux langues à apprendre
+
+Le choix se fait à l'accueil, à la connexion ou dans Statut. Chaque langue a sa propre partie : niveau, XP, or, ombres, quêtes et cours.
+
+- L'interface et les explications sont dans l'autre langue : en français pour apprendre l'anglais, en anglais pour apprendre le français.
+- Le navigateur envoie la langue apprise dans l'en-tête `X-Learning` (`en` ou `fr`). Côté serveur, `Learning.T(français, anglais)` choisit le texte ; côté interface, c'est `tr(français, anglais)` (`core/lang.ts`).
+- Dans le code, le mode `en-fr` veut dire « comprendre » et `fr-en` « produire », quelle que soit la langue.
+- `FrenchConjugator` forme les 14 temps français à partir des tables de `data/fr/verbs.json`.
 
 ## Compte et sauvegarde en ligne
 
@@ -29,13 +38,16 @@ Réglages du PC dans `backend/src/EnglishLeveling.Api/appsettings.Local.json` (j
 
 - Les tables (schéma `app`) se créent et se mettent à jour au démarrage. Nouvelle migration, depuis `backend/`, avec `dotnet-ef` 8 : `dotnet ef migrations add <Nom> -p src/EnglishLeveling.Infrastructure -s src/EnglishLeveling.Api -o Persistence/Migrations`.
 - Tables : `users`, `refresh_tokens`, `player_saves` (progression), `player_copies` (sept jours de copies, et « reset » avant une remise à zéro).
-- Il n'y a pas d'inscription : un seul compte. Le mot de passe se change dans Statut → Réglages.
+- Une ligne de `player_saves` par compte et par langue. Les parties d'avant l'arrivée du français sont en `en`.
+- Chacun peut créer un compte depuis la page de connexion (mot de passe de 8 caractères au minimum). Il se change dans Statut → Réglages. L'application n'envoie pas d'emails : ni confirmation d'adresse, ni mot de passe oublié.
 
 ## Mettre en ligne (Render)
 
 `render.yaml` et `Dockerfile` décrivent un seul service qui sert le jeu et l'API. Dans Render : New → Blueprint → choisir le dépôt, puis coller l'adresse de la base dans `ConnectionStrings__Default`. Le dépôt doit rester privé (voir Crédits).
 
 ## Données (`backend/data/`)
+
+Les fichiers à la racine servent pour l'anglais ; `fr/` contient les mêmes pour le français (212 verbes, 14 temps, 56 cartes, parcours TCF de 102 unités, 449 questions et 360 mots).
 
 | Fichier | Contenu |
 |---|---|
@@ -48,10 +60,10 @@ Réglages du PC dans `backend/src/EnglishLeveling.Api/appsettings.Local.json` (j
 | `cards.json` | 56 expressions anglaises à collectionner, par rareté |
 | `chests.json` | Coffres : prix, contenu et chances de chaque rareté (affichées dans le jeu) |
 | `contracts.json` | Contrats du jour (trois tirés chaque jour) |
-| `save/player.json` | Ta progression, sans base en ligne (créé au premier lancement) |
+| `save/player.json`, `save/fr/player.json` | Ta progression, sans base en ligne (créés au premier lancement) |
 | `save/copies/` | Copie automatique de la sauvegarde, une par jour de jeu, sept au maximum |
 
-Les fichiers sont relus automatiquement après modification. Pour accepter une autre traduction, ajoute-la dans `french` ; la première de la liste est celle qui s'affiche.
+Les fichiers sont relus automatiquement après modification. Pour accepter une autre traduction, ajoute-la dans `meanings` ; la première de la liste est celle qui s'affiche.
 
 ## Exercices, épreuves et récompenses
 
@@ -71,6 +83,7 @@ Chaque rang a un cours de 17 unités : méthode, grammaire, vocabulaire, écoute
 - Les questions sont originales, au format de l'examen, et ne viennent pas d'ETS. La partie 1 (photos) n'est pas couverte.
 - L'écoute utilise des voix enregistrées (`frontend/public/voice/`) : une Américaine, un Britannique et une Britannique, créées avec Kokoro. Une phrase non enregistrée est lue par la voix anglaise du navigateur. Sans voix, le texte s'affiche.
 - Après avoir ajouté des verbes, des cartes ou des cours, `python tools/voices.py <dossier du modèle>` enregistre les nouvelles phrases (installation expliquée en tête du fichier).
+- Le parcours de français suit le [TCF](https://www.france-education-international.fr/test/tcf-tout-public) : mêmes unités, quatre choix par question, sauf trois dans les échanges courts. Ses phrases n'ont pas encore de voix enregistrées : le navigateur les lit. L'interface les prendra dans `frontend/public/voice/fr/` quand elles existeront.
 - Les scores visés (`target`) s'appuient sur la correspondance TOEIC / CECRL publiée par ETS.
 
 - **Test de niveau** : 24 questions, quatre par rang. Il conseille le premier cours où tu as moins de 3 réponses justes sur 4.

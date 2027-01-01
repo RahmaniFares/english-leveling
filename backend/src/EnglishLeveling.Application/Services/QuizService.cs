@@ -7,6 +7,7 @@ using EnglishLeveling.Application.Interfaces.Services;
 using EnglishLeveling.Application.Mappings;
 using EnglishLeveling.Application.Quizzes;
 using EnglishLeveling.Domain.Entities;
+using static EnglishLeveling.Domain.Learning;
 
 namespace EnglishLeveling.Application.Services;
 
@@ -33,25 +34,25 @@ public sealed partial class QuizService(
             return new GateDto(r.Id, r.Label, r.GateName, unlocked, r.Questions, r.Seconds, r.Xp, r.Gold,
                 data.Verbs.Count(v => v.Rank == r.Id), r.BossName, r.BossHp, r.ExamLevel,
                 unlocked && p.Level >= r.ExamLevel, p.DefeatedBosses.Contains(r.Id),
-                questions.TensesUpTo(r.Id).Select(t => new GateTenseDto(t.Id, t.Name, t.NameFr)).ToList());
+                questions.TensesUpTo(r.Id).Select(t => new GateTenseDto(t.Id, t.Name, t.LocalName)).ToList());
         }).ToList(), ct);
 
     public Task<QuizStateDto> StartAsync(StartQuizRequest request, CancellationToken ct) => players.UpdateAsync(p =>
     {
         progression.RollDay(p);
-        var rank = data.Ranks.FirstOrDefault(r => r.Id == request.Rank) ?? throw new NotFoundException("Rang inconnu.");
+        var rank = data.Ranks.FirstOrDefault(r => r.Id == request.Rank) ?? throw new NotFoundException(T("Rang inconnu.", "Unknown rank."));
         // Le Grimoire est ouvert à tous : un temps d'un rang supérieur se travaille aussi, avec les gains du rang du joueur.
         if (request.Mode == QuizModes.Drill)
             rank = data.Ranks[Math.Min(questions.RankIndex(questions.FindTense(request.TenseId).Rank), questions.RankIndex(p.Rank))];
-        if (questions.RankIndex(rank.Id) > questions.RankIndex(p.Rank)) throw new ConflictException("Ce portail est encore scellé.");
+        if (questions.RankIndex(rank.Id) > questions.RankIndex(p.Rank)) throw new ConflictException(T("Ce portail est encore scellé.", "This gate is still sealed."));
         if (request.Mode == QuizModes.Boss && p.Level < rank.ExamLevel)
-            throw new ConflictException($"Atteins le niveau {rank.ExamLevel} pour affronter ce boss.");
+            throw new ConflictException(T($"Atteins le niveau {rank.ExamLevel} pour affronter ce boss.", $"Reach level {rank.ExamLevel} to face this boss."));
 
         var total = rank.Questions;
         if (request.Mode == QuizModes.Review)
         {
             total = Math.Min(ReviewLength, questions.DueVerbs(p).Count);
-            if (total == 0) throw new ConflictException("Rien à réviser pour l'instant : reviens demain.");
+            if (total == 0) throw new ConflictException(T("Rien à réviser pour l'instant : reviens demain.", "Nothing to review for now: come back tomorrow."));
         }
 
         if (request.Mode == QuizModes.Drill)
@@ -83,14 +84,14 @@ public sealed partial class QuizService(
     {
         var s = Find(sessionId);
         var q = s.Current;
-        if (request.Index != q.Index) throw new ConflictException("Cette question a déjà reçu une réponse.");
+        if (request.Index != q.Index) throw new ConflictException(T("Cette question a déjà reçu une réponse.", "This question has already been answered."));
         progression.RollDay(p);
 
         var events = new List<GameEventDto>();
         var chests = new Dictionary<string, int>(p.Chests);
         if (TimeIsUp(s, request)) return RanOut(p, s, q, events, chests);
 
-        var check = request.TimedOut ? new CheckResult(false, "Temps écoulé") : Check(q, request.Answers);
+        var check = request.TimedOut ? new CheckResult(false, T("Temps écoulé", "Time's up")) : Check(q, request.Answers);
         var mastery = Mastery(p, q.Verb);
         // Seul un verbe déjà vu dont la date de révision est arrivée compte pour le contrat « révision ».
         var due = mastery.Correct + mastery.Wrong > 0 && mastery.IsDue(progression.Today);
@@ -159,8 +160,8 @@ public sealed partial class QuizService(
         result = WithChests(p, s, chests, result);
 
         return new AnswerResultDto(check.Correct, check.Note, q.Accepted.Select((_, i) => ExpectedField(q, i)).ToList(), q.Verb.Base,
-            string.Join(", ", q.Verb.French), q.Verb.Example,
-            !check.Correct ? null : q.Case is null ? ExampleMaker.Create(q.Verb, data.Tenses, random) : ExampleMaker.Create(q.Verb, q.Tense!, q.Verb.Actor is null ? q.Subject! : "it"),
+            string.Join(", ", q.Verb.Meanings), q.Verb.Example,
+            !check.Correct ? null : q.Case is null ? ExampleMaker.Create(q.Verb, data.Tenses, random) : ExampleMaker.Create(q.Verb, q.Tense!, q.Verb.Actor is null ? q.Subject! : Conjugator.ActorSubject),
             check.Correct ? null : new MistakeExplainer(data).Explain(q, request.TimedOut ? [] : request.Answers),
             xp, s.Combo, critical, damage, s.Hp, s.BossHp, mastery.Score, events, next, result, DrillOf(p, s));
     }, ct);
@@ -168,10 +169,10 @@ public sealed partial class QuizService(
     public Task<HintDto> UseHintAsync(Guid sessionId, CancellationToken ct) => players.UpdateAsync(p =>
     {
         var s = Find(sessionId);
-        if (s.IsDrill) throw new ConflictException("Pas d'indice à l'entraînement : la phrase doit venir de toi.");
+        if (s.IsDrill) throw new ConflictException(T("Pas d'indice à l'entraînement : la phrase doit venir de toi.", "No hints in training: the sentence has to come from you."));
         if (s.Hints > 0) s.Hints--;
         else if (Owned(p, "scroll") > 0) p.Inventory["scroll"]--;
-        else throw new ConflictException("Plus aucun indice.");
+        else throw new ConflictException(T("Plus aucun indice.", "No hints left."));
 
         var q = s.Current;
         if (q.Input == InputKinds.Choice)
@@ -179,7 +180,7 @@ public sealed partial class QuizService(
             if (q.Type == QuizModes.Truth) return new HintDto(q.Verb.Example, [], TotalHints(s, p));
             var wrong = q.Choices.Where(c => !q.Accepted[0].Contains(c)).ToArray();
             random.Shuffle(wrong);
-            return new HintDto("Deux mauvaises réponses éliminées", wrong.Take(2).ToList(), TotalHints(s, p));
+            return new HintDto(T("Deux mauvaises réponses éliminées", "Two wrong answers removed"), wrong.Take(2).ToList(), TotalHints(s, p));
         }
         if (q.Type == QuizModes.Pairs) return new HintDto($"{q.Group[0].Base} = {q.Accepted[0][0]}", [], TotalHints(s, p));
         return new HintDto(string.Join("  /  ", q.Accepted.Select(a => Mask(a[0]))), [], TotalHints(s, p));
@@ -188,8 +189,8 @@ public sealed partial class QuizService(
     public Task<PotionDto> UsePotionAsync(Guid sessionId, CancellationToken ct) => players.UpdateAsync(p =>
     {
         var s = Find(sessionId);
-        if (s.Hp >= s.MaxHp) throw new ConflictException("Tes PV sont déjà au maximum.");
-        if (Owned(p, "potion") == 0) throw new ConflictException("Tu n'as plus de potion.");
+        if (s.Hp >= s.MaxHp) throw new ConflictException(T("Tes PV sont déjà au maximum.", "Your HP is already full."));
+        if (Owned(p, "potion") == 0) throw new ConflictException(T("Tu n'as plus de potion.", "You have no potions left."));
         p.Inventory["potion"]--;
         s.Hp++;
         return new PotionDto(s.Hp, Owned(p, "potion"));
@@ -199,7 +200,7 @@ public sealed partial class QuizService(
     public Task<RetreatDto> RetreatAsync(Guid sessionId, CancellationToken ct) => players.UpdateAsync(p =>
     {
         var s = Find(sessionId);
-        if (!s.IsEndless) throw new ConflictException("Ce combat doit être mené jusqu'au bout.");
+        if (!s.IsEndless) throw new ConflictException(T("Ce combat doit être mené jusqu'au bout.", "This fight must be fought to the end."));
         progression.RollDay(p);
         var events = new List<GameEventDto>();
         var chests = new Dictionary<string, int>(p.Chests);
@@ -288,7 +289,7 @@ public sealed partial class QuizService(
         var result = Finish(p, s, false, events);
         sessions.Remove(s.Id);
         progression.CheckAchievements(p, events);
-        return new AnswerResultDto(false, "Temps écoulé", [], q.Verb.Base, string.Join(", ", q.Verb.French), q.Verb.Example, null, null,
+        return new AnswerResultDto(false, T("Temps écoulé", "Time's up"), [], q.Verb.Base, string.Join(", ", q.Verb.Meanings), q.Verb.Example, null, null,
             0, 0, false, 0, s.Hp, 0, 0, events, null, WithChests(p, s, chests, result));
     }
 
@@ -332,7 +333,7 @@ public sealed partial class QuizService(
         if (done == total)
         {
             Progression.GiveChest(p, Chests.Epic);
-            events.Add(new GameEventDto("drill", q.Tense!.Name, $"{total} phrases écrites sans faute, +1 {data.Chests.First(c => c.Id == Chests.Epic).Name}"));
+            events.Add(new GameEventDto("drill", q.Tense!.Name, T($"{total} phrases écrites sans faute, +1 {data.Chests.First(c => c.Id == Chests.Epic).Name}", $"{total} sentences written without a mistake, +1 {data.Chests.First(c => c.Id == Chests.Epic).Name}")));
         }
         else if (done * 4 / total > (done - 1) * 4 / total) Progression.GiveChest(p, Chests.Common);
     }
@@ -355,7 +356,7 @@ public sealed partial class QuizService(
         var next = questions.RankIndex(rank.Id) + 1;
         if (rank.Id != p.Rank || next >= data.Ranks.Count) return;
         p.Rank = data.Ranks[next].Id;
-        events.Add(new GameEventDto("rank-up", $"Rang {p.Rank}", $"Le portail « {data.Ranks[next].GateName} » est ouvert", p.Rank));
+        events.Add(new GameEventDto("rank-up", T($"Rang {p.Rank}", $"Rank {p.Rank}"), T($"Le portail « {data.Ranks[next].GateName} » est ouvert", $"The “{data.Ranks[next].GateName}” gate is open"), p.Rank));
     }
 
     private CheckResult Check(Question q, List<string> answers)
@@ -367,17 +368,28 @@ public sealed partial class QuizService(
             QuizModes.Pairs => new CheckResult(q.Accepted.Zip(answers).All(pair => pair.First.Contains(pair.Second))),
             QuizModes.Order => new CheckResult(AnswerChecker.Clean(answers[0]) == AnswerChecker.Clean(q.Accepted[0][0])),
             QuizModes.Mime => CheckMime(q, answers[0]),
-            QuizModes.EnFr => AnswerChecker.CheckFrench(answers[0], q.Accepted[0], data.Verbs.SelectMany(v => v.French)),
+            QuizModes.EnFr => AnswerChecker.CheckMeaning(answers[0], q.Accepted[0], data.Verbs.SelectMany(v => v.Meanings)),
+            QuizModes.FrEn or QuizModes.Letters => CheckWord(q, answers[0]),
             QuizModes.Conjugation => AnswerChecker.CheckConjugation(answers[0], q.Accepted[0], q.Subject!, q.Form!),
-            _ => new CheckResult(q.Accepted.Zip(answers).All(pair => AnswerChecker.CheckEnglish(pair.Second, pair.First).Correct))
+            _ => CheckForms(q, answers)
         };
     }
 
-    private static CheckResult CheckMime(Question q, string answer)
+    private CheckResult CheckWord(Question q, string answer) =>
+        AnswerChecker.CheckWord(answer, q.Accepted[0], data.Verbs.Select(v => v.Base).Except(q.Accepted[0]));
+
+    private static CheckResult CheckForms(Question q, List<string> answers)
     {
-        if (!AnswerChecker.CheckEnglish(answer, q.Accepted[0]).Correct) return new CheckResult(false);
-        return new CheckResult(true, AnswerChecker.CheckEnglish(answer, [q.Verb.Base]).Correct ? null
-            : $"« {AnswerChecker.NormalizeEnglish(answer)} » convient aussi. Le verbe à retenir ici : {q.Verb.Base}.");
+        var results = q.Accepted.Zip(answers).Select(pair => AnswerChecker.CheckForm(pair.Second, pair.First)).ToList();
+        return results.All(r => r.Correct) ? new CheckResult(true, results.Find(r => r.Note is not null)?.Note) : new CheckResult(false);
+    }
+
+    private CheckResult CheckMime(Question q, string answer)
+    {
+        var check = CheckWord(q, answer);
+        if (!check.Correct || AnswerChecker.CheckWord(answer, [q.Verb.Base], q.Accepted[0].Skip(1)) is { Correct: true }) return check;
+        var given = answer.Trim();
+        return new CheckResult(true, T($"« {given} » convient aussi. Le verbe à retenir ici : {q.Verb.Base}.", $"“{given}” works too. The verb to remember here: {q.Verb.Base}."));
     }
 
     private static int AnswerXp(Player p, QuizSession s, Question q)
@@ -400,11 +412,11 @@ public sealed partial class QuizService(
         s.IsEndless, s.EndsAt is { } end ? Math.Max(1, (int)Math.Ceiling((end - progression.Now).TotalSeconds)) : 0,
         s.IsEndless ? p.Count(s.Mode + "Best") : 0, s.CorrectCount, DrillOf(p, s));
 
-    private QuizSession Find(Guid id) => sessions.Find(id) ?? throw new NotFoundException("Ce combat est terminé ou a expiré.");
+    private QuizSession Find(Guid id) => sessions.Find(id) ?? throw new NotFoundException(T("Ce combat est terminé ou a expiré.", "This fight is over or has expired."));
     private static int Owned(Player p, string item) => p.Inventory.GetValueOrDefault(item);
     private static int TotalHints(QuizSession s, Player p) => s.Hints + Owned(p, "scroll");
 
-    private static string PromptText(Question q) => q.Type == QuizModes.Mime ? $"Mime : {q.Verb.French[0]}" : q.Type == QuizModes.Proof ? $"{q.Verb.Base} · {q.Tense!.Name}" : q.Type != QuizModes.Conjugation ? q.Prompt : $"{q.Prompt} · {q.Tense!.Name} · {q.Subject}";
+    private static string PromptText(Question q) => q.Type == QuizModes.Mime ? $"Mime : {q.Verb.Meanings[0]}" : q.Type == QuizModes.Proof ? $"{q.Verb.Base} · {q.Tense!.Name}" : q.Type != QuizModes.Conjugation ? q.Prompt : $"{q.Prompt} · {q.Tense!.Name} · {q.Subject}";
     private static string ExpectedText(Question q) => string.Join(" / ", q.Accepted.Select((_, i) => ExpectedField(q, i)));
 
     private static string GivenText(Question q, List<string> answers) => q.Type == QuizModes.Pairs

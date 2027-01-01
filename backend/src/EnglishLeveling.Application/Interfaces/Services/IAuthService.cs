@@ -4,6 +4,7 @@ namespace EnglishLeveling.Application.Interfaces.Services;
 
 public interface IAuthService
 {
+    Task<TokensDto> RegisterAsync(RegisterRequest request, CancellationToken ct);
     Task<TokensDto> LoginAsync(LoginRequest request, CancellationToken ct);
     Task<TokensDto> RefreshAsync(string refreshToken, CancellationToken ct);
     Task LogoutAsync(string refreshToken, CancellationToken ct);

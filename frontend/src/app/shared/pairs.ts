@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { LEARNING, tr } from '../core/lang';
 
 /** Quatre verbes à relier à leur sens. Toucher une paire formée la défait ; la dernière paire envoie la réponse. */
 @Component({
@@ -6,14 +7,14 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="pairs">
-      <div class="stack" role="group" aria-label="Verbes">
+      <div class="stack" role="group" [attr.aria-label]="tr('Verbes', 'Verbs')">
         @for (word of left(); track word; let i = $index) {
-          <button class="card frame" type="button" lang="en" [disabled]="busy() || !!expected()" [attr.aria-pressed]="active() === i" [class]="tone(i)" (click)="pickLeft(i)">
+          <button class="card frame" type="button" [attr.lang]="target" [disabled]="busy() || !!expected()" [attr.aria-pressed]="active() === i" [class]="tone(i)" (click)="pickLeft(i)">
             <span>{{ word }}</span>@if (links()[i] !== null) { <b>{{ i + 1 }}</b> }
           </button>
         }
       </div>
-      <div class="stack" role="group" aria-label="Sens">
+      <div class="stack" role="group" [attr.aria-label]="tr('Sens', 'Meanings')">
         @for (word of right(); track word) {
           <button class="card frame" type="button" [disabled]="busy() || !!expected()" [class]="owner(word) >= 0 ? tone(owner(word)) : ''" (click)="pickRight(word)">
             <span>{{ word }}</span>@if (owner(word) >= 0) { <b>{{ owner(word) + 1 }}</b> }
@@ -24,6 +25,8 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
   `,
 })
 export class Pairs {
+  protected readonly tr = tr;
+  protected readonly target = LEARNING;
   readonly left = input.required<string[]>();
   readonly right = input.required<string[]>();
   readonly busy = input(false);

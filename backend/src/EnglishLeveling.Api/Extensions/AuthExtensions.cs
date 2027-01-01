@@ -4,6 +4,7 @@ using EnglishLeveling.Application.Interfaces.Security;
 using EnglishLeveling.Application.Interfaces.Services;
 using EnglishLeveling.Application.Services;
 using EnglishLeveling.Infrastructure.Security;
+using static EnglishLeveling.Domain.Learning;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
@@ -13,6 +14,7 @@ namespace EnglishLeveling.Api.Extensions;
 public static class AuthExtensions
 {
     public const string LoginLimit = "login";
+    public const string RegisterLimit = "register";
 
     public static void AddAccounts(this IServiceCollection services, JwtOptions jwt)
     {
@@ -32,15 +34,16 @@ public static class AuthExtensions
         services.AddRateLimiter(o =>
         {
             // Limite commune à tous : derrière l'hébergeur, l'adresse du visiteur peut être falsifiée.
-            o.AddFixedWindowLimiter(LoginLimit, l => (l.PermitLimit, l.Window, l.QueueLimit) = (10, TimeSpan.FromMinutes(1), 0));
+            o.AddFixedWindowLimiter(LoginLimit, l => (l.PermitLimit, l.Window, l.QueueLimit) = (30, TimeSpan.FromMinutes(1), 0));
+            o.AddFixedWindowLimiter(RegisterLimit, l => (l.PermitLimit, l.Window, l.QueueLimit) = (10, TimeSpan.FromMinutes(1), 0));
             o.OnRejected = async (c, _) => await Results
-                .Problem(statusCode: StatusCodes.Status429TooManyRequests, title: "Trop d'essais. Attends une minute.").ExecuteAsync(c.HttpContext);
+                .Problem(statusCode: StatusCodes.Status429TooManyRequests, title: T("Trop d'essais. Attends une minute.", "Too many attempts. Wait a minute.")).ExecuteAsync(c.HttpContext);
         });
     }
 
     private sealed class CurrentUser(IHttpContextAccessor http) : ICurrentUser
     {
         public Guid Id => Guid.TryParse(http.HttpContext?.User.FindFirst("sub")?.Value, out var id)
-            ? id : throw new UnauthorizedException("Connecte-toi pour continuer.");
+            ? id : throw new UnauthorizedException(T("Connecte-toi pour continuer.", "Log in to continue."));
     }
 }

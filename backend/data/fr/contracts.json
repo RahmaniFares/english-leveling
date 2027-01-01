@@ -1,0 +1,16 @@
+[
+  {"id": "pairs-4", "name": "Complete 4 sets of pairs", "metric": "pairs", "target": 4, "chest": "common", "mode": "pairs"},
+  {"id": "letters-8", "name": "Rebuild 8 scrambled verbs", "metric": "letters", "target": 8, "chest": "common", "mode": "letters"},
+  {"id": "order-8", "name": "Put 8 sentences back in order", "metric": "order", "target": 8, "chest": "common", "mode": "order"},
+  {"id": "tense-8", "name": "Recognise the tense of 8 sentences", "metric": "tense", "target": 8, "chest": "common", "mode": "tense"},
+  {"id": "proof-8", "name": "Find 8 correct sentences", "metric": "proof", "target": 8, "chest": "common", "mode": "proof"},
+  {"id": "rush-12", "name": "Score 12 points in a race", "metric": "rush", "target": 12, "chest": "common", "mode": "rush"},
+  {"id": "rush-20", "name": "Score 20 points in a race", "metric": "rush", "target": 20, "chest": "rare", "mode": "rush"},
+  {"id": "tower-10", "name": "Reach floor 10 of the tower", "metric": "tower", "target": 10, "chest": "common", "mode": "tower"},
+  {"id": "tower-20", "name": "Reach floor 20 of the tower", "metric": "tower", "target": 20, "chest": "rare", "mode": "tower"},
+  {"id": "combo-10", "name": "Reach a combo of 10", "metric": "combo", "target": 10, "chest": "rare", "mode": "arcade"},
+  {"id": "perfect-1", "name": "Finish a gate without a mistake", "metric": "perfect", "target": 1, "chest": "rare", "mode": "mixed"},
+  {"id": "golden-2", "name": "Get 2 golden questions right", "metric": "golden", "target": 2, "chest": "common", "mode": "arcade"},
+  {"id": "due-10", "name": "Review 10 verbs on time", "metric": "due", "target": 10, "chest": "rare", "mode": "review"},
+  {"id": "correct-30", "name": "Give 30 right answers", "metric": "correct", "target": 30, "chest": "common", "mode": "arcade"}
+]

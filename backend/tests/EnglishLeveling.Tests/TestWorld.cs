@@ -1,4 +1,5 @@
 using EnglishLeveling.Application.Services;
+using EnglishLeveling.Domain;
 using EnglishLeveling.Infrastructure.Persistence;
 using EnglishLeveling.Infrastructure.Repositories;
 
@@ -30,10 +31,14 @@ public sealed class TestWorld : IDisposable
     public InMemoryTrainingSessionRepository Trainings { get; } = new();
     public CourseService Courses { get; }
 
-    public TestWorld(int seed = 1)
+    /// <param name="language">Langue apprise pendant tout le test.</param>
+    public TestWorld(int seed = 1, string language = Learning.English)
     {
-        foreach (var file in Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "data"), "*.json"))
-            File.Copy(file, Path.Combine(_dir, Path.GetFileName(file)));
+        Learning.Current = language;
+        Directory.CreateDirectory(Path.Combine(_dir, "fr"));
+        foreach (var folder in new[] { "", "fr" })
+            foreach (var file in Directory.GetFiles(Path.Combine(AppContext.BaseDirectory, "data", folder), "*.json"))
+                File.Copy(file, Path.Combine(_dir, folder, Path.GetFileName(file)));
         var store = new JsonStore(new JsonStoreOptions(_dir));
         var random = new Random(seed);
         Data = new JsonGameDataRepository(store);

@@ -5,6 +5,7 @@ using EnglishLeveling.Application.Interfaces.Repositories;
 using EnglishLeveling.Application.Quizzes;
 using EnglishLeveling.Application.Services;
 using EnglishLeveling.Domain.Entities;
+using static EnglishLeveling.Domain.Learning;
 
 namespace EnglishLeveling.Application.Mappings;
 
@@ -39,18 +40,18 @@ public static class PlayerMappings
     public static QuestionDto ToDto(this Question q, Player p) => new(
         q.Index, q.Type, q.Input, q.Prompt, q.Instruction,
         // Pour les autres exercices sur les temps, le nom du temps donnerait la réponse.
-        q.Type == QuizModes.Conjugation ? q.Tense?.Name : null, q.Type == QuizModes.Conjugation ? q.Tense?.NameFr : null, q.Form, q.Subject, q.Formula,
+        q.Type == QuizModes.Conjugation ? q.Tense?.Name : null, q.Type == QuizModes.Conjugation ? q.Tense?.LocalName : null, q.Form, q.Subject, q.Formula,
         q.Choices, q.Seconds, p.Mastery.GetValueOrDefault(q.Verb.Id)?.Score ?? 0, q.Speech,
-        q.Group.Select(v => v.Base).ToList(), q.Golden, q.Type == QuizModes.Mime ? q.Verb.Id : null);
+        q.Group.Select(v => v.Base).ToList(), q.Golden, q.Type == QuizModes.Mime ? q.Verb.Scene ?? q.Verb.Id : null);
 
     private static List<SkillDto> Skills(Player p, IReadOnlyList<Tense> tenses)
     {
         (string Id, string? TenseId, string Name)[] all =
         [
-            (QuizModes.EnFr, null, "Anglais → Français"), (QuizModes.FrEn, null, "Français → Anglais"),
-            (QuizModes.Irregular, null, "Verbes irréguliers"), (QuizModes.Dictation, null, "Dictée"),
-            (QuizModes.Listen, null, "Écoute éclair"), (QuizModes.Truth, null, "Vrai ou faux"), (QuizModes.Pairs, null, "Paires"),
-            (QuizModes.Letters, null, "Lettres mêlées"), (QuizModes.Mime, null, "Mime"), (QuizModes.Order, null, "Phrase en désordre"),
+            (QuizModes.EnFr, null, T("Anglais → Français", "French → English")), (QuizModes.FrEn, null, T("Français → Anglais", "English → French")),
+            (QuizModes.Irregular, null, T("Verbes irréguliers", "Irregular verbs")), (QuizModes.Dictation, null, T("Dictée", "Dictation")),
+            (QuizModes.Listen, null, T("Écoute éclair", "Quick listening")), (QuizModes.Truth, null, T("Vrai ou faux", "True or false")), (QuizModes.Pairs, null, T("Paires", "Pairs")),
+            (QuizModes.Letters, null, T("Lettres mêlées", "Scrambled letters")), (QuizModes.Mime, null, "Mime"), (QuizModes.Order, null, T("Phrase en désordre", "Scrambled sentence")),
             .. tenses.Select(t => (t.Id, (string?)t.Id, t.Name))
         ];
         return all.Select(s =>

@@ -1,3 +1,4 @@
+using EnglishLeveling.Domain;
 using EnglishLeveling.Domain.Entities;
 
 namespace EnglishLeveling.Application.Services;
@@ -9,14 +10,32 @@ public static class VerbForms
     public const string Interrogative = "interrogative";
 }
 
-/// <summary>Conjugue n'importe quel verbe à n'importe quel temps, personne et forme.</summary>
+/// <summary>Conjugue n'importe quel verbe de la langue apprise à n'importe quel temps, personne et forme.</summary>
 public static class Conjugator
 {
-    public static readonly string[] Subjects = ["I", "you", "he", "she", "we", "they"];
+    private static readonly string[] EnglishSubjects = ["I", "you", "he", "she", "we", "they"];
+
+    public static string[] Subjects => Learning.IsFrench ? FrenchConjugator.Subjects : EnglishSubjects;
+
+    /// <summary>Sujet des phrases dont l'acteur est une chose (« the sun », « le téléphone »).</summary>
+    public static string ActorSubject => Learning.IsFrench ? "il" : "it";
+
+    /// <summary>Le verbe tel qu'on le cite : « to go », « aller ».</summary>
+    public static string Citation(Verb verb) => Learning.IsFrench ? verb.Base : "to " + verb.Base;
+
+    public static bool Supports(string tenseId, string form) => !Learning.IsFrench || FrenchConjugator.Supports(tenseId, form);
+
+    /// <summary>Ajoute un groupe verbal à un début de phrase, en refaisant l'élision du français (« j' » / « je »).</summary>
+    public static string Attach(string start, string group) => Learning.IsFrench ? FrenchConjugator.Attach(start, group) : start + group;
+
+    /// <summary>Le groupe verbal d'une affirmation ou d'une négation, sans son sujet.</summary>
+    public static string WithoutSubject(string sentence, string subject) =>
+        Learning.IsFrench ? FrenchConjugator.WithoutSubject(sentence, subject) : sentence[(subject.Length + 1)..];
 
     /// <summary>Phrases correctes, forme principale d'abord, puis les variantes (got / gotten, learned / learnt...).</summary>
     public static List<string> Conjugate(Verb verb, string tenseId, string subject, string form)
     {
+        if (Learning.IsFrench) return FrenchConjugator.Conjugate(verb, tenseId, subject, form);
         var (auxiliary, rest) = Split(verb, tenseId, subject, form);
         return rest.Select(r => string.Join(' ', (form switch
         {
@@ -27,7 +46,7 @@ public static class Conjugator
     }
 
     public static string Display(string sentence, string form) =>
-        char.ToUpperInvariant(sentence[0]) + sentence[1..] + (form == VerbForms.Interrogative ? "?" : "");
+        char.ToUpperInvariant(sentence[0]) + sentence[1..] + (form != VerbForms.Interrogative ? "" : Learning.IsFrench ? " ?" : "?");
 
     private static (string Auxiliary, List<string> Verbs) Split(Verb verb, string tenseId, string subject, string form)
     {

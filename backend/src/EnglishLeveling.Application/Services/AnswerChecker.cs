@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
+using EnglishLeveling.Domain;
 using EnglishLeveling.Domain.Entities;
 
 namespace EnglishLeveling.Application.Services;
@@ -12,6 +13,83 @@ public static partial class AnswerChecker
 {
     private static readonly HashSet<string> NoApostrophe =
         ["dont", "doesnt", "didnt", "wont", "isnt", "arent", "wasnt", "werent", "hasnt", "havent", "hadnt", "wouldnt"];
+
+    /// <summary>Le sens d'un verbe, dans la langue du joueur.</summary>
+    public static CheckResult CheckMeaning(string given, IReadOnlyList<string> accepted, IEnumerable<string> allKnown) =>
+        Learning.IsFrench ? CheckEnglishMeaning(given, accepted, allKnown) : CheckFrench(given, accepted, allKnown);
+
+    /// <summary>Un verbe écrit dans la langue apprise.</summary>
+    /// <param name="others">Les autres verbes du jeu : « battre » ne vaut pas « se battre ».</param>
+    public static CheckResult CheckWord(string given, IReadOnlyList<string> accepted, IEnumerable<string> others) =>
+        Learning.IsFrench ? CheckFrenchVerb(given, accepted, others) : CheckEnglish(given, accepted);
+
+    /// <summary>Une forme conjuguée isolée (prétérit, participe, mot d'une dictée).</summary>
+    public static CheckResult CheckForm(string given, IReadOnlyList<string> accepted) =>
+        Learning.IsFrench ? CheckFrenchForm(given, accepted) : CheckEnglish(given, accepted);
+
+    /// <summary>Deux traductions de même clé veulent dire la même chose.</summary>
+    internal static string MeaningKey(string text) => Learning.IsFrench ? NormalizeEnglish(Precision().Replace(text, "")) : NormalizeFrench(text);
+
+    private static CheckResult CheckEnglishMeaning(string given, IReadOnlyList<string> accepted, IEnumerable<string> allKnown)
+    {
+        var parts = SplitAlternatives(given);
+        if (parts.Count == 0) return new CheckResult(false);
+        string? note = null;
+        foreach (var key in parts.Select(MeaningKey))
+        {
+            if (accepted.Any(a => MeaningKey(a) == key)) continue;
+            var close = key.Length >= 6 ? accepted.FirstOrDefault(a => Distance(MeaningKey(a), key) == 1) : null;
+            if (close is null || allKnown.Any(k => MeaningKey(k) == key)) return new CheckResult(false);
+            note = $"Small typo: {close}";
+        }
+        return new CheckResult(true, note);
+    }
+
+    private static CheckResult CheckFrenchVerb(string given, IReadOnlyList<string> accepted, IEnumerable<string> others)
+    {
+        var direct = CheckFrenchForm(given, accepted);
+        if (direct.Correct) return direct;
+        var key = FoldFrench(given);
+        var full = accepted.FirstOrDefault(a => ReflexivePronoun().IsMatch(a) && FoldFrench(ReflexivePronoun().Replace(a, "")) == key);
+        return full is null || others.Any(o => FoldFrench(o) == key) ? new CheckResult(false) : new CheckResult(true, $"The full verb is “{full}”.");
+    }
+
+    /// <summary>
+    /// Français : un accent oublié est pardonné et signalé, sauf le « é » final, qui change le temps (mange / mangé).
+    /// « je » ou le pronom réfléchi devant la forme sont acceptés.
+    /// </summary>
+    public static CheckResult CheckFrenchForm(string given, IReadOnlyList<string> accepted)
+    {
+        var bare = LeadingPronoun().Replace(Flatten(given), "");
+        foreach (var typed in new[] { Flatten(given), bare })
+            if (Match(typed, accepted) is { } found) return found;
+        return new CheckResult(false);
+    }
+
+    private static CheckResult CheckFrenchConjugation(string given, IReadOnlyList<string> accepted, string subject, string form)
+    {
+        // Le groupe verbal seul suffit, et « que » n'est pas exigé au subjonctif. Exception : « nous levons » n'est pas « nous nous levons ».
+        var targets = form == VerbForms.Interrogative ? accepted : accepted
+            .Concat(accepted.Select(s => s.StartsWith("que ") ? s[4..] : s.StartsWith("qu'") ? s[3..] : s))
+            .Concat(accepted.Select(s => FrenchConjugator.WithoutSubject(s, subject)).Where(s => !s.StartsWith(subject + " "))).ToList();
+        return Match(Flatten(given), targets) ?? new CheckResult(false);
+    }
+
+    private static CheckResult? Match(string typed, IReadOnlyList<string> accepted)
+    {
+        if (accepted.Any(a => Flatten(a) == typed)) return new CheckResult(true);
+        var key = FoldFrench(typed);
+        return accepted.FirstOrDefault(a => FoldFrench(a) == key) is { } exact ? new CheckResult(true, $"Mind the accents: {exact}") : null;
+    }
+
+    /// <summary>Minuscules, sans ponctuation : « Est-ce qu'il mange ? » donne « est ce qu il mange ».</summary>
+    private static string Flatten(string text) => Spaces().Replace(Clean(text).Replace('\'', ' ').Replace('-', ' ').Replace("œ", "oe"), " ").Trim();
+
+    internal static string FoldFrench(string text) =>
+        string.Join(' ', Flatten(text).Split(' ').Select(w => FinalE().Match(w) is { Success: true } end ? NoAccents(w[..end.Index]) + "é" + end.Groups[1] : NoAccents(w)));
+
+    private static string NoAccents(string text) =>
+        string.Concat(text.Normalize(NormalizationForm.FormD).Where(c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark));
 
     /// <summary>Traduction anglaise : l'orthographe doit être exacte, « to » est facultatif.</summary>
     public static CheckResult CheckEnglish(string given, IEnumerable<string> accepted)
@@ -44,8 +122,9 @@ public static partial class AnswerChecker
     }
 
     /// <summary>Conjugaison : phrase entière, ou groupe verbal seul (sauf à l'interrogatif, où l'ordre des mots compte).</summary>
-    public static CheckResult CheckConjugation(string given, IEnumerable<string> accepted, string subject, string form)
+    public static CheckResult CheckConjugation(string given, IReadOnlyList<string> accepted, string subject, string form)
     {
+        if (Learning.IsFrench) return CheckFrenchConjugation(given, accepted, subject, form);
         var targets = new HashSet<string>();
         foreach (var sentence in accepted.Select(Clean))
         {
@@ -56,7 +135,7 @@ public static partial class AnswerChecker
     }
 
     public static bool SharesTranslation(Verb a, Verb b) =>
-        a.French.Select(NormalizeFrench).Intersect(b.French.Select(NormalizeFrench)).Any();
+        a.Meanings.Select(MeaningKey).Intersect(b.Meanings.Select(MeaningKey)).Any();
 
     internal static List<string> SplitAlternatives(string text) =>
         text.Split([',', '/', ';'], StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToList();
@@ -72,11 +151,7 @@ public static partial class AnswerChecker
 
     private static string KeepAccents(string text) => ReflexivePronoun().Replace(Clean(text).Replace("œ", "oe"), "");
 
-    internal static string NormalizeFrench(string text)
-    {
-        var decomposed = KeepAccents(text).Normalize(NormalizationForm.FormD);
-        return string.Concat(decomposed.Where(c => CharUnicodeInfo.GetUnicodeCategory(c) != UnicodeCategory.NonSpacingMark));
-    }
+    internal static string NormalizeFrench(string text) => NoAccents(KeepAccents(text));
 
     internal static IEnumerable<string> ExpandContractions(string text)
     {
@@ -108,5 +183,9 @@ public static partial class AnswerChecker
 
     [GeneratedRegex(@"[.?!,;:""()\u2026]")] private static partial Regex Punctuation();
     [GeneratedRegex(@"\s+")] private static partial Regex Spaces();
+    /// <summary>Précision entre parenthèses : « to know (a person) ».</summary>
+    [GeneratedRegex(@"\s*\([^)]*\)")] private static partial Regex Precision();
+    [GeneratedRegex(@"^(je |j )?(me |m |se |s )?")] private static partial Regex LeadingPronoun();
+    [GeneratedRegex(@"[éèê](e?s?)$")] private static partial Regex FinalE();
     [GeneratedRegex(@"^(se |s')")] private static partial Regex ReflexivePronoun();
 }

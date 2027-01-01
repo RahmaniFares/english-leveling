@@ -8,6 +8,10 @@ namespace EnglishLeveling.Infrastructure.Repositories;
 public sealed class UserRepository(AppDbContext db) : IUserRepository
 {
     public Task<User?> FindAsync(Guid id, CancellationToken ct) => db.Users.SingleOrDefaultAsync(u => u.Id == id, ct);
+    public async Task<bool> TryAddAsync(User user, CancellationToken ct) => await db.Database.ExecuteSqlAsync($"""
+        INSERT INTO app.users (id, email, password_hash, created_at) VALUES ({user.Id}, {user.Email}, {user.PasswordHash}, {user.CreatedAt})
+        ON CONFLICT (email) DO NOTHING
+        """, ct) == 1;
     public Task<User?> FindByEmailAsync(string email, CancellationToken ct) => db.Users.SingleOrDefaultAsync(u => u.Email == email, ct);
 }
 

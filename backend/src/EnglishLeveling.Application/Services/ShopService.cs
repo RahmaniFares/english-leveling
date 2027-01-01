@@ -4,6 +4,7 @@ using EnglishLeveling.Application.Exceptions;
 using EnglishLeveling.Application.Interfaces.Repositories;
 using EnglishLeveling.Application.Interfaces.Services;
 using EnglishLeveling.Application.Mappings;
+using static EnglishLeveling.Domain.Learning;
 
 namespace EnglishLeveling.Application.Services;
 
@@ -17,8 +18,8 @@ public sealed class ShopService(
     public Task<PlayerDto> BuyAsync(string itemId, CancellationToken ct) => players.UpdateAsync(p =>
     {
         progression.RollDay(p);
-        var item = data.Items.FirstOrDefault(i => i.Id == itemId) ?? throw new NotFoundException("Objet inconnu.");
-        if (p.Gold < item.Price) throw new ConflictException("Pas assez d'or.");
+        var item = data.Items.FirstOrDefault(i => i.Id == itemId) ?? throw new NotFoundException(T("Objet inconnu.", "Unknown item."));
+        if (p.Gold < item.Price) throw new ConflictException(T("Pas assez d'or.", "Not enough gold."));
         p.Gold -= item.Price;
         p.Inventory[item.Id] = p.Inventory.GetValueOrDefault(item.Id) + 1;
         return p.ToDto(data, progression, questions);
@@ -27,9 +28,9 @@ public sealed class ShopService(
     public Task<PlayerDto> UseElixirAsync(CancellationToken ct) => players.UpdateAsync(p =>
     {
         progression.RollDay(p);
-        if (p.DoubleXpArmed) throw new ConflictException("Un élixir est déjà actif.");
+        if (p.DoubleXpArmed) throw new ConflictException(T("Un élixir est déjà actif.", "An elixir is already active."));
         var owned = p.Inventory.GetValueOrDefault("elixir");
-        if (owned == 0) throw new ConflictException("Tu n'as pas d'élixir.");
+        if (owned == 0) throw new ConflictException(T("Tu n'as pas d'élixir.", "You have no elixir."));
         p.Inventory["elixir"] = owned - 1;
         p.DoubleXpArmed = true;
         return p.ToDto(data, progression, questions);

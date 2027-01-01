@@ -56,14 +56,14 @@ def phrases():
         for voice in ("W", "M"): want(voice, v["example"])
         want("W", f'{v["base"]}, {v["past"][0]}, {v["participle"][0]}')
     for c in read("cards.json"):
-        want("W", c["english"])
-        want("W", f'{c["english"]}. {c["example"]}')
+        want("W", c["text"])
+        want("W", f'{c["text"]}. {c["example"]}')
     def walk(node):
         if isinstance(node, list):
             for x in node: walk(x)
         elif isinstance(node, dict):
-            if "example" in node and "en" in node: want("W", f'{node["en"]}. {node["example"]}')
-            elif "en" in node and "fr" in node: want("W", node["en"])
+            if "example" in node and "meaning" in node: want("W", f'{node["text"]}. {node["example"]}')
+            elif "meaning" in node and "text" in node: want("W", node["text"])
             for x in node.values(): walk(x)
     walk(read("courses.json"))
     return list(found)

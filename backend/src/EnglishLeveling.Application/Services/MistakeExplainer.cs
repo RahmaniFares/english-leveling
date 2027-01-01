@@ -1,11 +1,15 @@
 using EnglishLeveling.Application.Dtos.Quizzes;
 using EnglishLeveling.Application.Interfaces.Repositories;
 using EnglishLeveling.Application.Quizzes;
+using EnglishLeveling.Domain;
 using EnglishLeveling.Domain.Entities;
 
 namespace EnglishLeveling.Application.Services;
 
-/// <summary>Explique une mauvaise réponse : d'abord ce qui cloche dans ce qui a été écrit, puis la règle à retenir.</summary>
+/// <summary>
+/// Explique une mauvaise réponse : d'abord ce qui cloche dans ce qui a été écrit, puis la règle à retenir.
+/// Ici, les règles de l'anglais ; celles du français sont dans <see cref="FrenchMistakeExplainer"/>.
+/// </summary>
 public sealed class MistakeExplainer(IGameDataRepository data)
 {
     private const int MaxPeers = 3;
@@ -14,15 +18,16 @@ public sealed class MistakeExplainer(IGameDataRepository data)
     {
         // Temps écoulé ou champ vide : rien à analyser, on rappelle seulement la règle.
         var given = answers.Count == q.Accepted.Count && answers.All(a => !string.IsNullOrWhiteSpace(a)) ? answers : null;
+        if (Learning.IsFrench) return new FrenchMistakeExplainer(data).Explain(q, given);
         return q.Type switch
         {
             QuizModes.Irregular => new(given is null ? null : ThreeFormsMistake(q.Verb, given), ThreeFormsRules(q.Verb)),
             QuizModes.Conjugation => new(given is null ? null : ConjugationMistake(q, given[0]), ConjugationRules(q)),
             QuizModes.Dictation => new(given is null ? null : DictationMistake(q, given[0]), DictationRules(q)),
             QuizModes.Tense or QuizModes.Proof => new(null, [$"{q.Tense!.Name} : {q.Tense.Formula}.", q.Tense.Usage, q.Tense.Tip]),
-            QuizModes.Pairs => new(null, q.Group.Select((v, i) => (Verb: v, Given: given?[i])).Where(x => x.Given != x.Verb.French[0])
-                .Select(x => $"to {x.Verb.Base} = {x.Verb.French[0]}").ToList()),
-            QuizModes.Truth => new($"to {q.Verb.Base} veut dire « {q.Verb.French[0]} ».", []),
+            QuizModes.Pairs => new(null, q.Group.Select((v, i) => (Verb: v, Given: given?[i])).Where(x => x.Given != x.Verb.Meanings[0])
+                .Select(x => $"to {x.Verb.Base} = {x.Verb.Meanings[0]}").ToList()),
+            QuizModes.Truth => new($"to {q.Verb.Base} veut dire « {q.Verb.Meanings[0]} ».", []),
             QuizModes.Order => new("Ordre habituel : sujet, verbe, complément, puis le lieu et le moment.", []),
             QuizModes.Letters => new(null, []),
             QuizModes.EnFr or QuizModes.Listen => new(given is null ? null : FrenchMistake(q.Verb, given[0]), []),
@@ -139,7 +144,7 @@ public sealed class MistakeExplainer(IGameDataRepository data)
             return $"Le temps est bon, mais l'accord avec « {subject} » est faux : on dit « {expected} ».";
 
         if (data.Tenses.FirstOrDefault(t => t != tense && Matches(verb, t.Id, subject, form)) is { } otherTense)
-            return $"« {shown} » est du {otherTense.Name} ({otherTense.NameFr}), pas du {tense.Name}.";
+            return $"« {shown} » est du {otherTense.Name} ({otherTense.LocalName}), pas du {tense.Name}.";
 
         if (WrongVerbForm(verb, tense, auxiliary, v => Matches(v, tense.Id, subject, form)) is { } wrongForm) return wrongForm;
 
@@ -225,11 +230,11 @@ public sealed class MistakeExplainer(IGameDataRepository data)
 
     private string? FrenchMistake(Verb verb, string raw)
     {
-        var accepted = verb.French.Select(AnswerChecker.NormalizeFrench).ToHashSet();
+        var accepted = verb.Meanings.Select(AnswerChecker.NormalizeFrench).ToHashSet();
         var wrong = AnswerChecker.SplitAlternatives(raw).FirstOrDefault(p => !accepted.Contains(AnswerChecker.NormalizeFrench(p)));
         if (wrong is null) return null;
         var key = AnswerChecker.NormalizeFrench(wrong);
-        var owners = data.Verbs.Where(v => v.French.Any(f => AnswerChecker.NormalizeFrench(f) == key)).Take(MaxPeers).Select(v => "to " + v.Base).ToList();
+        var owners = data.Verbs.Where(v => v.Meanings.Any(f => AnswerChecker.NormalizeFrench(f) == key)).Take(MaxPeers).Select(v => "to " + v.Base).ToList();
         return owners.Count > 0
             ? $"« {wrong} » se dit plutôt {string.Join(" ou ", owners)}."
             : $"« {wrong} » ne fait pas partie des sens de to {verb.Base}.";
@@ -239,7 +244,7 @@ public sealed class MistakeExplainer(IGameDataRepository data)
     {
         var given = AnswerChecker.NormalizeEnglish(raw);
         if (data.Verbs.FirstOrDefault(v => v.Base == given) is { } other)
-            return $"« to {given} » veut dire {string.Join(", ", other.French)}.";
+            return $"« to {given} » veut dire {string.Join(", ", other.Meanings)}.";
         if (OwnForm(q.Verb, given) is { } own) return $"C'est le bon verbe, mais « {given} » est {own}. On te demande la base verbale : {q.Verb.Base}.";
         if (OtherVerb(q.Verb, given) is { } form) return form;
         var close = q.Accepted[0].FirstOrDefault(a => IsTypo(a, given));
@@ -271,7 +276,7 @@ public sealed class MistakeExplainer(IGameDataRepository data)
 
     private string? OtherVerb(Verb verb, string given) => data.Verbs
         .Where(v => v != verb).Select(v => (Verb: v, Form: OwnForm(v, given))).FirstOrDefault(x => x.Form is not null) is { Form: { } form } found
-        ? $"« {given} » est {form} d'un autre verbe : to {found.Verb.Base} ({found.Verb.French[0]})."
+        ? $"« {given} » est {form} d'un autre verbe : to {found.Verb.Base} ({found.Verb.Meanings[0]})."
         : null;
 
     private static bool IsRegularized(Verb v, string given) => v.Irregular && (given == Regularize(v.Base) || given == v.Base + "ed");

@@ -1,7 +1,7 @@
 namespace EnglishLeveling.Domain.Entities;
 
 /// <summary>Carte à collectionner : une expression anglaise utile.</summary>
-public sealed record Card(string Id, string Rarity, string English, string French, string Example);
+public sealed record Card(string Id, string Rarity, string Text, string Meaning, string Example);
 
 /// <param name="Rank">Rang dont le coffre prend l'apparence.</param>
 /// <param name="Odds">Chances de chaque rareté de carte, en pourcentage.</param>

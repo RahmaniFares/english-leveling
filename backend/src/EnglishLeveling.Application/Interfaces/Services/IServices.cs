@@ -10,6 +10,8 @@ namespace EnglishLeveling.Application.Interfaces.Services;
 public interface IPlayerService
 {
     Task<PlayerDto> GetAsync(CancellationToken ct);
+    /// <summary>Progression dans chaque langue, commencée ou non.</summary>
+    Task<IReadOnlyList<LanguageDto>> GetLanguagesAsync(CancellationToken ct);
     Task<PlayerDto> AwakenAsync(string name, CancellationToken ct);
     Task<PlayerDto> SpendStatPointsAsync(string stat, int count, CancellationToken ct);
     Task<PlayerDto> EquipTitleAsync(string title, CancellationToken ct);

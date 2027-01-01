@@ -7,6 +7,7 @@ using EnglishLeveling.Application.Dtos.Shop;
 using EnglishLeveling.Application.Quizzes;
 using EnglishLeveling.Domain.Entities;
 using FluentValidation;
+using static EnglishLeveling.Domain.Learning;
 
 namespace EnglishLeveling.Application.Validators;
 
@@ -19,7 +20,7 @@ public sealed class SpendStatRequestValidator : AbstractValidator<SpendStatReque
 {
     public SpendStatRequestValidator()
     {
-        RuleFor(r => r.Stat).Must(s => StatNames.All.Contains(s)).WithMessage("Statistique inconnue.");
+        RuleFor(r => r.Stat).Must(s => StatNames.All.Contains(s)).WithMessage(_ => T("Statistique inconnue.", "Unknown stat."));
         RuleFor(r => r.Count).InclusiveBetween(1, 100);
     }
 }
@@ -33,9 +34,9 @@ public sealed class StartQuizRequestValidator : AbstractValidator<StartQuizReque
 {
     public StartQuizRequestValidator()
     {
-        RuleFor(r => r.Mode).Must(m => QuizModes.All.Contains(m)).WithMessage("Mode inconnu.");
+        RuleFor(r => r.Mode).Must(m => QuizModes.All.Contains(m)).WithMessage(_ => T("Mode inconnu.", "Unknown mode."));
         RuleFor(r => r.Rank).NotEmpty();
-        RuleFor(r => r.TenseId).NotEmpty().When(r => r.Mode == QuizModes.Drill).WithMessage("Choisis un temps.");
+        RuleFor(r => r.TenseId).NotEmpty().When(r => r.Mode == QuizModes.Drill).WithMessage(_ => T("Choisis un temps.", "Choose a tense."));
     }
 }
 
@@ -44,7 +45,7 @@ public sealed class AnswerRequestValidator : AbstractValidator<AnswerRequest>
     public AnswerRequestValidator()
     {
         RuleFor(r => r.Index).GreaterThanOrEqualTo(0);
-        RuleFor(r => r.Answers).NotNull().Must(a => a is null || a.Count <= 4).WithMessage("Quatre réponses au maximum.");
+        RuleFor(r => r.Answers).NotNull().Must(a => a is null || a.Count <= 4).WithMessage(_ => T("Quatre réponses au maximum.", "Four answers at most."));
         RuleForEach(r => r.Answers).NotNull().MaximumLength(120);
     }
 }
@@ -86,6 +87,27 @@ public sealed class LoginRequestValidator : AbstractValidator<LoginRequest>
     }
 }
 
+public sealed class RegisterRequestValidator : AbstractValidator<RegisterRequest>
+{
+    public RegisterRequestValidator()
+    {
+        RuleFor(r => r.Email).Cascade(CascadeMode.Stop).NotEmpty().MaximumLength(200).Must(e => LooksLikeEmail(e.Trim()))
+            .WithMessage(_ => T("Cette adresse email n'est pas valable.", "This email address is not valid."));
+        RuleFor(r => r.Password).NewPassword();
+    }
+
+    private static bool LooksLikeEmail(string text) =>
+        System.Net.Mail.MailAddress.TryCreate(text, out var mail) && mail.Address == text && mail.Host.Contains('.') && !text.Any(char.IsWhiteSpace);
+}
+
+public static class PasswordRules
+{
+    public static void NewPassword<TRequest>(this IRuleBuilderInitial<TRequest, string> rule) => rule.Cascade(CascadeMode.Stop)
+        .NotNull().MinimumLength(8).WithMessage(_ => T("Le mot de passe doit avoir au moins 8 caractères.", "Your password needs at least 8 characters."))
+        // BCrypt ignore ce qui dépasse 72 octets.
+        .Must(p => System.Text.Encoding.UTF8.GetByteCount(p) <= 72).WithMessage(_ => T("Ce mot de passe est trop long.", "This password is too long."));
+}
+
 public sealed class RefreshRequestValidator : AbstractValidator<RefreshRequest>
 {
     public RefreshRequestValidator() => RuleFor(r => r.RefreshToken).NotEmpty().MaximumLength(200);
@@ -96,7 +118,6 @@ public sealed class ChangePasswordRequestValidator : AbstractValidator<ChangePas
     public ChangePasswordRequestValidator()
     {
         RuleFor(r => r.CurrentPassword).NotEmpty().MaximumLength(72);
-        // BCrypt ignore ce qui dépasse 72 octets.
-        RuleFor(r => r.NewPassword).NotNull().MinimumLength(8).MaximumLength(72);
+        RuleFor(r => r.NewPassword).NewPassword();
     }
 }

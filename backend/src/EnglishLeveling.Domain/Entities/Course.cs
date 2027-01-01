@@ -23,8 +23,8 @@ public sealed record CourseUnit(string Id, string Kind, string Title, string Int
 }
 
 public sealed record LessonPoint(string Title, string Text, List<Translated> Examples);
-public sealed record Translated(string En, string Fr);
-public sealed record Word(string En, string Fr, string Example);
+public sealed record Translated(string Text, string Meaning);
+public sealed record Word(string Text, string Meaning, string Example);
 
 /// <summary>Questions qui partagent un enregistrement ou un document.</summary>
 /// <param name="Part">Partie du TOEIC (2 à 7), ou 0 hors format.</param>

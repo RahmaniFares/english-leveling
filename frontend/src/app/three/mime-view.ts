@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, afterNextRender, effect, inject, input, signal, viewChild } from '@angular/core';
 import type { MimeStage } from './mime-stage';
+import { tr } from '../core/lang';
 
 /** Action animée en boucle. three.js n'est téléchargé qu'au premier affichage. */
 @Component({
   selector: 'app-mime',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<div #host class="host" role="img" aria-label="Action animée à reconnaître"></div>
+  template: `<div #host class="host" role="img" [attr.aria-label]="tr('Action animée à reconnaître', 'Animated action to recognise')"></div>
     @if (failed()) { <p class="note">L'animation ne peut pas s'afficher sur cet appareil. Utilise un indice.</p> }`,
   styles: `
     :host { position: relative; display: grid; place-items: center }
@@ -14,6 +15,7 @@ import type { MimeStage } from './mime-stage';
   `,
 })
 export class MimeView {
+  protected readonly tr = tr;
   readonly scene = input.required<string>();
   protected readonly failed = signal(false);
   private readonly host = viewChild.required<ElementRef<HTMLElement>>('host');

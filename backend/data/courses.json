@@ -63,19 +63,19 @@
             "title": "Le s de la 3e personne",
             "text": "Avec he, she, it ou un nom singulier, le verbe prend un s. Avec les autres sujets, il n'en prend pas.",
             "examples": [
-              {"en": "The manager works on Mondays.", "fr": "Le responsable travaille le lundi."},
-              {"en": "The managers work on Mondays.", "fr": "Les responsables travaillent le lundi."}
+              {"text": "The manager works on Mondays.", "meaning": "Le responsable travaille le lundi."},
+              {"text": "The managers work on Mondays.", "meaning": "Les responsables travaillent le lundi."}
             ]
           },
           {
             "title": "Négation et question",
             "text": "On utilise do ou does, puis la base verbale sans s.",
-            "examples": [{"en": "Does the office open at eight?", "fr": "Est-ce que le bureau ouvre à huit heures ?"}, {"en": "She does not work here.", "fr": "Elle ne travaille pas ici."}]
+            "examples": [{"text": "Does the office open at eight?", "meaning": "Est-ce que le bureau ouvre à huit heures ?"}, {"text": "She does not work here.", "meaning": "Elle ne travaille pas ici."}]
           },
           {
             "title": "Be et have",
             "text": "Be : am, is, are. Have devient has à la 3e personne.",
-            "examples": [{"en": "The meeting is in Room 4.", "fr": "La réunion est en salle 4."}]
+            "examples": [{"text": "The meeting is in Room 4.", "meaning": "La réunion est en salle 4."}]
           }
         ],
         "trap": "Le sujet n'est pas toujours le mot juste avant le verbe : « The list of clients is ready » (c'est la liste qui est prête).",
@@ -113,17 +113,17 @@
           {
             "title": "Pour le temps",
             "text": "At pour une heure, on pour un jour ou une date, in pour un mois, une année ou un moment de la journée.",
-            "examples": [{"en": "The meeting starts at 9 a.m. on Monday.", "fr": "La réunion commence à 9 h lundi."}, {"en": "We opened in May.", "fr": "Nous avons ouvert en mai."}]
+            "examples": [{"text": "The meeting starts at 9 a.m. on Monday.", "meaning": "La réunion commence à 9 h lundi."}, {"text": "We opened in May.", "meaning": "Nous avons ouvert en mai."}]
           },
           {
             "title": "Pour le lieu",
             "text": "At pour un point précis, on pour une surface ou un étage, in pour un espace fermé ou une ville.",
-            "examples": [{"en": "She is at the reception desk on the second floor.", "fr": "Elle est à l'accueil, au deuxième étage."}]
+            "examples": [{"text": "She is at the reception desk on the second floor.", "meaning": "Elle est à l'accueil, au deuxième étage."}]
           },
           {
             "title": "By et until",
             "text": "By = au plus tard. Until = jusqu'à, sans interruption.",
-            "examples": [{"en": "Send the form by Friday.", "fr": "Envoie le formulaire vendredi au plus tard."}]
+            "examples": [{"text": "Send the form by Friday.", "meaning": "Envoie le formulaire vendredi au plus tard."}]
           }
         ],
         "trap": "On dit in the morning, mais at night et on Monday morning.",
@@ -149,17 +149,17 @@
           {
             "title": "Sujet ou complément",
             "text": "Avant le verbe : I, he, she, we, they. Après le verbe ou une préposition : me, him, her, us, them.",
-            "examples": [{"en": "She called him yesterday.", "fr": "Elle l'a appelé hier."}]
+            "examples": [{"text": "She called him yesterday.", "meaning": "Elle l'a appelé hier."}]
           },
           {
             "title": "Le possessif",
             "text": "Devant un nom : my, your, his, her, its, our, their. Sans nom derrière : mine, yours, hers, ours, theirs.",
-            "examples": [{"en": "This is my desk and that one is yours.", "fr": "Voici mon bureau et celui-là est le tien."}]
+            "examples": [{"text": "This is my desk and that one is yours.", "meaning": "Voici mon bureau et celui-là est le tien."}]
           },
           {
             "title": "-self et -selves",
             "text": "Quand le sujet agit lui-même : myself, himself, themselves.",
-            "examples": [{"en": "He repaired the printer himself.", "fr": "Il a réparé l'imprimante lui-même."}]
+            "examples": [{"text": "He repaired the printer himself.", "meaning": "Il a réparé l'imprimante lui-même."}]
           }
         ],
         "trap": "Its (son, sa) n'a pas d'apostrophe. It's veut dire it is.",
@@ -190,20 +190,20 @@
         "title": "Le bureau et les collègues",
         "intro": "Les mots que tu entendras dans presque chaque conversation.",
         "words": [
-          {"en": "employee", "fr": "employé", "example": "The new employee starts on Monday."},
-          {"en": "manager", "fr": "responsable", "example": "Ask your manager for permission."},
-          {"en": "meeting", "fr": "réunion", "example": "The meeting is in Room 5."},
-          {"en": "schedule", "fr": "emploi du temps", "example": "Check the schedule for next week."},
-          {"en": "office supplies", "fr": "fournitures de bureau", "example": "We need to order office supplies."},
-          {"en": "printer", "fr": "imprimante", "example": "The printer is out of paper."},
-          {"en": "desk", "fr": "bureau (meuble)", "example": "The file is on my desk."},
-          {"en": "appointment", "fr": "rendez-vous", "example": "I have an appointment at three."},
-          {"en": "colleague", "fr": "collègue", "example": "My colleague will help you."},
-          {"en": "department", "fr": "service", "example": "She works in the sales department."},
-          {"en": "document", "fr": "document", "example": "Please sign this document."},
-          {"en": "to hire", "fr": "embaucher", "example": "They want to hire two engineers."},
-          {"en": "break", "fr": "pause", "example": "Let's take a short break."},
-          {"en": "staff", "fr": "personnel", "example": "All staff must wear a badge."}
+          {"text": "employee", "meaning": "employé", "example": "The new employee starts on Monday."},
+          {"text": "manager", "meaning": "responsable", "example": "Ask your manager for permission."},
+          {"text": "meeting", "meaning": "réunion", "example": "The meeting is in Room 5."},
+          {"text": "schedule", "meaning": "emploi du temps", "example": "Check the schedule for next week."},
+          {"text": "office supplies", "meaning": "fournitures de bureau", "example": "We need to order office supplies."},
+          {"text": "printer", "meaning": "imprimante", "example": "The printer is out of paper."},
+          {"text": "desk", "meaning": "bureau (meuble)", "example": "The file is on my desk."},
+          {"text": "appointment", "meaning": "rendez-vous", "example": "I have an appointment at three."},
+          {"text": "colleague", "meaning": "collègue", "example": "My colleague will help you."},
+          {"text": "department", "meaning": "service", "example": "She works in the sales department."},
+          {"text": "document", "meaning": "document", "example": "Please sign this document."},
+          {"text": "to hire", "meaning": "embaucher", "example": "They want to hire two engineers."},
+          {"text": "break", "meaning": "pause", "example": "Let's take a short break."},
+          {"text": "staff", "meaning": "personnel", "example": "All staff must wear a badge."}
         ]
       },
       {
@@ -212,20 +212,20 @@
         "title": "Voyages et déplacements",
         "intro": "Gares, aéroports et hôtels : des décors classiques du TOEIC.",
         "words": [
-          {"en": "luggage", "fr": "bagages", "example": "You can leave your luggage here."},
-          {"en": "flight", "fr": "vol", "example": "My flight leaves at noon."},
-          {"en": "boarding pass", "fr": "carte d'embarquement", "example": "Please show your boarding pass."},
-          {"en": "delay", "fr": "retard", "example": "There is a delay of one hour."},
-          {"en": "platform", "fr": "quai", "example": "The train leaves from platform 2."},
-          {"en": "ticket", "fr": "billet", "example": "I bought a return ticket."},
-          {"en": "to book", "fr": "réserver", "example": "I would like to book a room."},
-          {"en": "front desk", "fr": "réception", "example": "Leave your key at the front desk."},
-          {"en": "fare", "fr": "tarif (transport)", "example": "The bus fare is two dollars."},
-          {"en": "passenger", "fr": "passager", "example": "All passengers must sit down."},
-          {"en": "arrival", "fr": "arrivée", "example": "The arrival time is 6:15."},
-          {"en": "aisle", "fr": "couloir (avion)", "example": "I prefer an aisle seat."},
-          {"en": "customs", "fr": "douane", "example": "You must go through customs."},
-          {"en": "map", "fr": "plan", "example": "Here is a map of the city."}
+          {"text": "luggage", "meaning": "bagages", "example": "You can leave your luggage here."},
+          {"text": "flight", "meaning": "vol", "example": "My flight leaves at noon."},
+          {"text": "boarding pass", "meaning": "carte d'embarquement", "example": "Please show your boarding pass."},
+          {"text": "delay", "meaning": "retard", "example": "There is a delay of one hour."},
+          {"text": "platform", "meaning": "quai", "example": "The train leaves from platform 2."},
+          {"text": "ticket", "meaning": "billet", "example": "I bought a return ticket."},
+          {"text": "to book", "meaning": "réserver", "example": "I would like to book a room."},
+          {"text": "front desk", "meaning": "réception", "example": "Leave your key at the front desk."},
+          {"text": "fare", "meaning": "tarif (transport)", "example": "The bus fare is two dollars."},
+          {"text": "passenger", "meaning": "passager", "example": "All passengers must sit down."},
+          {"text": "arrival", "meaning": "arrivée", "example": "The arrival time is 6:15."},
+          {"text": "aisle", "meaning": "couloir (avion)", "example": "I prefer an aisle seat."},
+          {"text": "customs", "meaning": "douane", "example": "You must go through customs."},
+          {"text": "map", "meaning": "plan", "example": "Here is a map of the city."}
         ]
       },
       {
@@ -234,22 +234,22 @@
         "title": "Au restaurant et à l'hôtel",
         "intro": "Clients, serveurs et réceptionnistes sont partout dans les parties 2 et 3.",
         "words": [
-          {"en": "reservation", "fr": "réservation", "example": "I have a reservation for two nights."},
-          {"en": "menu", "fr": "carte (du restaurant)", "example": "Could we see the menu, please?"},
-          {"en": "bill", "fr": "addition", "example": "Can we have the bill, please?"},
-          {"en": "waiter", "fr": "serveur", "example": "The waiter brought our drinks."},
-          {"en": "guest", "fr": "client (d'un hôtel)", "example": "Guests can use the swimming pool."},
-          {"en": "lobby", "fr": "hall d'entrée", "example": "Let's meet in the hotel lobby."},
-          {"en": "meal", "fr": "repas", "example": "Breakfast is the best meal here."},
-          {"en": "to check in", "fr": "s'enregistrer à l'arrivée", "example": "You can check in after 3 p.m."},
-          {"en": "to check out", "fr": "régler sa chambre et partir", "example": "We have to check out before noon."},
-          {"en": "to order", "fr": "commander", "example": "Are you ready to order?"},
-          {"en": "to serve", "fr": "servir", "example": "Lunch is served until two."},
-          {"en": "available room", "fr": "chambre libre", "example": "We have no available room tonight."},
-          {"en": "floor", "fr": "étage", "example": "Your room is on the third floor."},
-          {"en": "elevator", "fr": "ascenseur", "example": "The elevator is out of order."},
-          {"en": "key card", "fr": "carte magnétique", "example": "Your key card opens the front door."},
-          {"en": "towel", "fr": "serviette (de bain)", "example": "There are clean towels in the bathroom."}
+          {"text": "reservation", "meaning": "réservation", "example": "I have a reservation for two nights."},
+          {"text": "menu", "meaning": "carte (du restaurant)", "example": "Could we see the menu, please?"},
+          {"text": "bill", "meaning": "addition", "example": "Can we have the bill, please?"},
+          {"text": "waiter", "meaning": "serveur", "example": "The waiter brought our drinks."},
+          {"text": "guest", "meaning": "client (d'un hôtel)", "example": "Guests can use the swimming pool."},
+          {"text": "lobby", "meaning": "hall d'entrée", "example": "Let's meet in the hotel lobby."},
+          {"text": "meal", "meaning": "repas", "example": "Breakfast is the best meal here."},
+          {"text": "to check in", "meaning": "s'enregistrer à l'arrivée", "example": "You can check in after 3 p.m."},
+          {"text": "to check out", "meaning": "régler sa chambre et partir", "example": "We have to check out before noon."},
+          {"text": "to order", "meaning": "commander", "example": "Are you ready to order?"},
+          {"text": "to serve", "meaning": "servir", "example": "Lunch is served until two."},
+          {"text": "available room", "meaning": "chambre libre", "example": "We have no available room tonight."},
+          {"text": "floor", "meaning": "étage", "example": "Your room is on the third floor."},
+          {"text": "elevator", "meaning": "ascenseur", "example": "The elevator is out of order."},
+          {"text": "key card", "meaning": "carte magnétique", "example": "Your key card opens the front door."},
+          {"text": "towel", "meaning": "serviette (de bain)", "example": "There are clean towels in the bathroom."}
         ]
       },
       {
@@ -258,22 +258,22 @@
         "title": "La ville et les services",
         "intro": "Les lieux et les objets des affiches, annonces et conversations simples.",
         "words": [
-          {"en": "building", "fr": "bâtiment", "example": "Our office is in the new building."},
-          {"en": "street", "fr": "rue", "example": "The bank is across the street."},
-          {"en": "parking lot", "fr": "parking", "example": "The parking lot is full."},
-          {"en": "entrance", "fr": "entrée", "example": "Please use the main entrance."},
-          {"en": "exit", "fr": "sortie", "example": "The exit is on your left."},
-          {"en": "sign", "fr": "panneau", "example": "Read the sign near the door."},
-          {"en": "store", "fr": "magasin", "example": "The store opens at nine."},
-          {"en": "post office", "fr": "bureau de poste", "example": "I'm going to the post office."},
-          {"en": "package", "fr": "colis", "example": "A package arrived this morning."},
-          {"en": "envelope", "fr": "enveloppe", "example": "Put the letter in the envelope."},
-          {"en": "form", "fr": "formulaire", "example": "Please fill out this form."},
-          {"en": "to park", "fr": "se garer", "example": "You can't park here."},
-          {"en": "to repair", "fr": "réparer", "example": "They are repairing the road."},
-          {"en": "to deliver", "fr": "livrer", "example": "We deliver seven days a week."},
-          {"en": "to turn off", "fr": "éteindre", "example": "Turn off the lights before you leave."},
-          {"en": "crowded", "fr": "bondé", "example": "The bus is crowded in the morning."}
+          {"text": "building", "meaning": "bâtiment", "example": "Our office is in the new building."},
+          {"text": "street", "meaning": "rue", "example": "The bank is across the street."},
+          {"text": "parking lot", "meaning": "parking", "example": "The parking lot is full."},
+          {"text": "entrance", "meaning": "entrée", "example": "Please use the main entrance."},
+          {"text": "exit", "meaning": "sortie", "example": "The exit is on your left."},
+          {"text": "sign", "meaning": "panneau", "example": "Read the sign near the door."},
+          {"text": "store", "meaning": "magasin", "example": "The store opens at nine."},
+          {"text": "post office", "meaning": "bureau de poste", "example": "I'm going to the post office."},
+          {"text": "package", "meaning": "colis", "example": "A package arrived this morning."},
+          {"text": "envelope", "meaning": "enveloppe", "example": "Put the letter in the envelope."},
+          {"text": "form", "meaning": "formulaire", "example": "Please fill out this form."},
+          {"text": "to park", "meaning": "se garer", "example": "You can't park here."},
+          {"text": "to repair", "meaning": "réparer", "example": "They are repairing the road."},
+          {"text": "to deliver", "meaning": "livrer", "example": "We deliver seven days a week."},
+          {"text": "to turn off", "meaning": "éteindre", "example": "Turn off the lights before you leave."},
+          {"text": "crowded", "meaning": "bondé", "example": "The bus is crowded in the morning."}
         ]
       },
       {
@@ -663,7 +663,7 @@
           {
             "title": "Accroche-toi au premier mot",
             "text": "Who, where, when, why, how : si tu l'as entendu, tu peux déjà éliminer une ou deux réponses.",
-            "examples": [{"en": "When is the deadline? – Next Tuesday.", "fr": "Quelle est la date limite ? – Mardi prochain."}]
+            "examples": [{"text": "When is the deadline? – Next Tuesday.", "meaning": "Quelle est la date limite ? – Mardi prochain."}]
           },
           {
             "title": "Méfie-toi des mots qui se ressemblent",
@@ -678,7 +678,7 @@
           {
             "title": "Les réponses indirectes",
             "text": "La bonne réponse ne répond pas toujours directement : « I'm not sure » ou « Ask Maria » sont souvent justes.",
-            "examples": [{"en": "Who is leading the project? – It hasn't been decided yet.", "fr": "Qui dirige le projet ? – Ce n'est pas encore décidé."}]
+            "examples": [{"text": "Who is leading the project? – It hasn't been decided yet.", "meaning": "Qui dirige le projet ? – Ce n'est pas encore décidé."}]
           }
         ],
         "trap": "Ne reste jamais bloqué sur une question manquée : la suivante arrive cinq secondes après.",
@@ -714,17 +714,17 @@
           {
             "title": "Le prétérit",
             "text": "Une action terminée à un moment précis : yesterday, last week, in 2020, two days ago.",
-            "examples": [{"en": "We signed the contract last month.", "fr": "Nous avons signé le contrat le mois dernier."}]
+            "examples": [{"text": "We signed the contract last month.", "meaning": "Nous avons signé le contrat le mois dernier."}]
           },
           {
             "title": "Le present perfect",
             "text": "Have ou has + participe passé, quand le passé a un lien avec le présent : already, yet, just, ever, never, so far.",
-            "examples": [{"en": "She has already sent the invoice.", "fr": "Elle a déjà envoyé la facture."}]
+            "examples": [{"text": "She has already sent the invoice.", "meaning": "Elle a déjà envoyé la facture."}]
           },
           {
             "title": "For et since",
             "text": "For + une durée, since + un point de départ, avec le present perfect si l'action continue.",
-            "examples": [{"en": "He has worked here since 2019.", "fr": "Il travaille ici depuis 2019."}]
+            "examples": [{"text": "He has worked here since 2019.", "meaning": "Il travaille ici depuis 2019."}]
           }
         ],
         "trap": "En français on dit « je travaille ici depuis 2019 » au présent. En anglais, il faut le present perfect.",
@@ -766,14 +766,14 @@
           {
             "title": "Le comparatif",
             "text": "Adjectif court + er, adjectif long avec more, puis than.",
-            "examples": [{"en": "This model is lighter and more reliable than the old one.", "fr": "Ce modèle est plus léger et plus fiable que l'ancien."}]
+            "examples": [{"text": "This model is lighter and more reliable than the old one.", "meaning": "Ce modèle est plus léger et plus fiable que l'ancien."}]
           },
           {
             "title": "Le superlatif",
             "text": "The + adjectif court + est, ou the most + adjectif long.",
-            "examples": [{"en": "It is the most popular restaurant in town.", "fr": "C'est le restaurant le plus populaire de la ville."}]
+            "examples": [{"text": "It is the most popular restaurant in town.", "meaning": "C'est le restaurant le plus populaire de la ville."}]
           },
-          {"title": "L'égalité", "text": "As + adjectif + as.", "examples": [{"en": "The train is as fast as the bus.", "fr": "Le train est aussi rapide que le bus."}]}
+          {"title": "L'égalité", "text": "As + adjectif + as.", "examples": [{"text": "The train is as fast as the bus.", "meaning": "Le train est aussi rapide que le bus."}]}
         ],
         "trap": "Formes irrégulières : good, better, the best – bad, worse, the worst – far, further, the furthest.",
         "groups": [
@@ -818,17 +818,17 @@
           {
             "title": "Toujours suivis de la base verbale",
             "text": "Can, could, must, should, may, will : jamais de to, jamais de s.",
-            "examples": [{"en": "Visitors must wear a badge.", "fr": "Les visiteurs doivent porter un badge."}]
+            "examples": [{"text": "Visitors must wear a badge.", "meaning": "Les visiteurs doivent porter un badge."}]
           },
           {
             "title": "Obligation et conseil",
             "text": "Must et have to = obligation. Should = conseil.",
-            "examples": [{"en": "You should arrive early.", "fr": "Tu devrais arriver tôt."}]
+            "examples": [{"text": "You should arrive early.", "meaning": "Tu devrais arriver tôt."}]
           },
           {
             "title": "Interdiction ou absence d'obligation",
             "text": "Must not = interdit. Do not have to = pas obligé.",
-            "examples": [{"en": "You don't have to pay today.", "fr": "Tu n'es pas obligé de payer aujourd'hui."}]
+            "examples": [{"text": "You don't have to pay today.", "meaning": "Tu n'es pas obligé de payer aujourd'hui."}]
           }
         ],
         "trap": "Pour une demande polie : « Could you… ? » ou « Would you mind + -ing ? ».",
@@ -859,20 +859,20 @@
         "title": "Achats et commandes",
         "intro": "Commander, livrer, rembourser : le cœur de nombreux documents.",
         "words": [
-          {"en": "order", "fr": "commande", "example": "Your order will arrive tomorrow."},
-          {"en": "delivery", "fr": "livraison", "example": "Delivery is free this week."},
-          {"en": "receipt", "fr": "ticket de caisse", "example": "Keep your receipt."},
-          {"en": "refund", "fr": "remboursement", "example": "I would like a refund."},
-          {"en": "discount", "fr": "remise", "example": "Members get a 10% discount."},
-          {"en": "invoice", "fr": "facture", "example": "Please pay the invoice by Friday."},
-          {"en": "customer", "fr": "client", "example": "The customer is waiting."},
-          {"en": "in stock", "fr": "en stock", "example": "This item is not in stock."},
-          {"en": "to ship", "fr": "expédier", "example": "We ship to forty countries."},
-          {"en": "warranty", "fr": "garantie", "example": "The laptop has a two-year warranty."},
-          {"en": "price tag", "fr": "étiquette de prix", "example": "There is no price tag on it."},
-          {"en": "to purchase", "fr": "acheter", "example": "You can purchase tickets online."},
-          {"en": "available", "fr": "disponible", "example": "The blue model is available now."},
-          {"en": "item", "fr": "article", "example": "Each item costs five dollars."}
+          {"text": "order", "meaning": "commande", "example": "Your order will arrive tomorrow."},
+          {"text": "delivery", "meaning": "livraison", "example": "Delivery is free this week."},
+          {"text": "receipt", "meaning": "ticket de caisse", "example": "Keep your receipt."},
+          {"text": "refund", "meaning": "remboursement", "example": "I would like a refund."},
+          {"text": "discount", "meaning": "remise", "example": "Members get a 10% discount."},
+          {"text": "invoice", "meaning": "facture", "example": "Please pay the invoice by Friday."},
+          {"text": "customer", "meaning": "client", "example": "The customer is waiting."},
+          {"text": "in stock", "meaning": "en stock", "example": "This item is not in stock."},
+          {"text": "to ship", "meaning": "expédier", "example": "We ship to forty countries."},
+          {"text": "warranty", "meaning": "garantie", "example": "The laptop has a two-year warranty."},
+          {"text": "price tag", "meaning": "étiquette de prix", "example": "There is no price tag on it."},
+          {"text": "to purchase", "meaning": "acheter", "example": "You can purchase tickets online."},
+          {"text": "available", "meaning": "disponible", "example": "The blue model is available now."},
+          {"text": "item", "meaning": "article", "example": "Each item costs five dollars."}
         ]
       },
       {
@@ -881,20 +881,20 @@
         "title": "Réunions et projets",
         "intro": "Pour suivre une discussion de travail.",
         "words": [
-          {"en": "agenda", "fr": "ordre du jour", "example": "The first point on the agenda is sales."},
-          {"en": "deadline", "fr": "date limite", "example": "The deadline is May 3."},
-          {"en": "to attend", "fr": "assister à", "example": "Fifty people will attend the event."},
-          {"en": "to postpone", "fr": "reporter", "example": "Let's postpone the meeting."},
-          {"en": "to cancel", "fr": "annuler", "example": "The flight was canceled."},
-          {"en": "report", "fr": "rapport", "example": "I finished the report last night."},
-          {"en": "presentation", "fr": "présentation", "example": "Her presentation was very clear."},
-          {"en": "to share", "fr": "partager", "example": "Could you share your screen?"},
-          {"en": "goal", "fr": "objectif", "example": "Our goal is to open ten stores."},
-          {"en": "budget", "fr": "budget", "example": "The budget is too small."},
-          {"en": "to confirm", "fr": "confirmer", "example": "Please confirm your address."},
-          {"en": "training", "fr": "formation", "example": "The training lasts two days."},
-          {"en": "team", "fr": "équipe", "example": "Our team has six members."},
-          {"en": "to reply", "fr": "répondre", "example": "Please reply to this message."}
+          {"text": "agenda", "meaning": "ordre du jour", "example": "The first point on the agenda is sales."},
+          {"text": "deadline", "meaning": "date limite", "example": "The deadline is May 3."},
+          {"text": "to attend", "meaning": "assister à", "example": "Fifty people will attend the event."},
+          {"text": "to postpone", "meaning": "reporter", "example": "Let's postpone the meeting."},
+          {"text": "to cancel", "meaning": "annuler", "example": "The flight was canceled."},
+          {"text": "report", "meaning": "rapport", "example": "I finished the report last night."},
+          {"text": "presentation", "meaning": "présentation", "example": "Her presentation was very clear."},
+          {"text": "to share", "meaning": "partager", "example": "Could you share your screen?"},
+          {"text": "goal", "meaning": "objectif", "example": "Our goal is to open ten stores."},
+          {"text": "budget", "meaning": "budget", "example": "The budget is too small."},
+          {"text": "to confirm", "meaning": "confirmer", "example": "Please confirm your address."},
+          {"text": "training", "meaning": "formation", "example": "The training lasts two days."},
+          {"text": "team", "meaning": "équipe", "example": "Our team has six members."},
+          {"text": "to reply", "meaning": "répondre", "example": "Please reply to this message."}
         ]
       },
       {
@@ -903,22 +903,22 @@
         "title": "Logement et travaux",
         "intro": "Agences, plombiers et propriétaires : un décor classique des parties 3 et 7.",
         "words": [
-          {"en": "apartment", "fr": "appartement", "example": "The apartment has two bedrooms."},
-          {"en": "rent", "fr": "loyer", "example": "The rent is due on the first."},
-          {"en": "to move", "fr": "déménager", "example": "We are moving to a bigger office."},
-          {"en": "neighborhood", "fr": "quartier", "example": "It's a quiet neighborhood."},
-          {"en": "furniture", "fr": "mobilier", "example": "The furniture is included."},
-          {"en": "plumber", "fr": "plombier", "example": "The plumber will come at ten."},
-          {"en": "leak", "fr": "fuite", "example": "There is a leak under the sink."},
-          {"en": "to fix", "fr": "remettre en état", "example": "Can you fix the heater today?"},
-          {"en": "maintenance", "fr": "entretien", "example": "Call the maintenance department."},
-          {"en": "light bulb", "fr": "ampoule", "example": "The light bulb needs changing."},
-          {"en": "to replace", "fr": "remplacer", "example": "We replaced the old windows."},
-          {"en": "electricity", "fr": "électricité", "example": "The electricity will be off until noon."},
-          {"en": "convenient", "fr": "pratique", "example": "The location is very convenient."},
-          {"en": "nearby", "fr": "à proximité", "example": "There is a supermarket nearby."},
-          {"en": "spacious", "fr": "spacieux", "example": "The kitchen is bright and spacious."},
-          {"en": "storage", "fr": "rangement, stockage", "example": "We need more storage space."}
+          {"text": "apartment", "meaning": "appartement", "example": "The apartment has two bedrooms."},
+          {"text": "rent", "meaning": "loyer", "example": "The rent is due on the first."},
+          {"text": "to move", "meaning": "déménager", "example": "We are moving to a bigger office."},
+          {"text": "neighborhood", "meaning": "quartier", "example": "It's a quiet neighborhood."},
+          {"text": "furniture", "meaning": "mobilier", "example": "The furniture is included."},
+          {"text": "plumber", "meaning": "plombier", "example": "The plumber will come at ten."},
+          {"text": "leak", "meaning": "fuite", "example": "There is a leak under the sink."},
+          {"text": "to fix", "meaning": "remettre en état", "example": "Can you fix the heater today?"},
+          {"text": "maintenance", "meaning": "entretien", "example": "Call the maintenance department."},
+          {"text": "light bulb", "meaning": "ampoule", "example": "The light bulb needs changing."},
+          {"text": "to replace", "meaning": "remplacer", "example": "We replaced the old windows."},
+          {"text": "electricity", "meaning": "électricité", "example": "The electricity will be off until noon."},
+          {"text": "convenient", "meaning": "pratique", "example": "The location is very convenient."},
+          {"text": "nearby", "meaning": "à proximité", "example": "There is a supermarket nearby."},
+          {"text": "spacious", "meaning": "spacieux", "example": "The kitchen is bright and spacious."},
+          {"text": "storage", "meaning": "rangement, stockage", "example": "We need more storage space."}
         ]
       },
       {
@@ -927,22 +927,22 @@
         "title": "Santé et rendez-vous",
         "intro": "Cabinets, pharmacies et assurances reviennent souvent dans les messages vocaux.",
         "words": [
-          {"en": "doctor's office", "fr": "cabinet médical", "example": "The doctor's office is closed on Sunday."},
-          {"en": "patient", "fr": "patient", "example": "The patient is in the waiting room."},
-          {"en": "prescription", "fr": "ordonnance", "example": "Take this prescription to the pharmacy."},
-          {"en": "pharmacy", "fr": "pharmacie", "example": "The pharmacy is next to the clinic."},
-          {"en": "medicine", "fr": "médicament", "example": "Take the medicine after meals."},
-          {"en": "pain", "fr": "douleur", "example": "Do you still have pain in your back?"},
-          {"en": "check-up", "fr": "bilan de santé", "example": "I have a check-up every year."},
-          {"en": "dentist", "fr": "dentiste", "example": "My dentist moved to a new clinic."},
-          {"en": "to reschedule", "fr": "reprogrammer", "example": "I need to reschedule my appointment."},
-          {"en": "to remind", "fr": "rappeler à quelqu'un", "example": "I'm calling to remind you of your visit."},
-          {"en": "to recover", "fr": "se rétablir", "example": "She recovered quickly."},
-          {"en": "insurance", "fr": "assurance", "example": "Please bring your insurance card."},
-          {"en": "on time", "fr": "à l'heure", "example": "Please arrive on time."},
-          {"en": "sick leave", "fr": "congé maladie", "example": "He is on sick leave this week."},
-          {"en": "healthy", "fr": "en bonne santé, sain", "example": "The cafeteria offers healthy meals."},
-          {"en": "to avoid", "fr": "éviter", "example": "Try to avoid heavy lifting."}
+          {"text": "doctor's office", "meaning": "cabinet médical", "example": "The doctor's office is closed on Sunday."},
+          {"text": "patient", "meaning": "patient", "example": "The patient is in the waiting room."},
+          {"text": "prescription", "meaning": "ordonnance", "example": "Take this prescription to the pharmacy."},
+          {"text": "pharmacy", "meaning": "pharmacie", "example": "The pharmacy is next to the clinic."},
+          {"text": "medicine", "meaning": "médicament", "example": "Take the medicine after meals."},
+          {"text": "pain", "meaning": "douleur", "example": "Do you still have pain in your back?"},
+          {"text": "check-up", "meaning": "bilan de santé", "example": "I have a check-up every year."},
+          {"text": "dentist", "meaning": "dentiste", "example": "My dentist moved to a new clinic."},
+          {"text": "to reschedule", "meaning": "reprogrammer", "example": "I need to reschedule my appointment."},
+          {"text": "to remind", "meaning": "rappeler à quelqu'un", "example": "I'm calling to remind you of your visit."},
+          {"text": "to recover", "meaning": "se rétablir", "example": "She recovered quickly."},
+          {"text": "insurance", "meaning": "assurance", "example": "Please bring your insurance card."},
+          {"text": "on time", "meaning": "à l'heure", "example": "Please arrive on time."},
+          {"text": "sick leave", "meaning": "congé maladie", "example": "He is on sick leave this week."},
+          {"text": "healthy", "meaning": "en bonne santé, sain", "example": "The cafeteria offers healthy meals."},
+          {"text": "to avoid", "meaning": "éviter", "example": "Try to avoid heavy lifting."}
         ]
       },
       {
@@ -1394,7 +1394,7 @@
           {
             "title": "Nature de mot : ne lis pas tout",
             "text": "Regarde juste avant et juste après le trou. Entre the et of, il faut un nom ; entre be et un adjectif, un adverbe.",
-            "examples": [{"en": "The decision of the board was highly unusual.", "fr": "La décision du conseil était très inhabituelle."}]
+            "examples": [{"text": "The decision of the board was highly unusual.", "meaning": "La décision du conseil était très inhabituelle."}]
           },
           {"title": "Vise 20 secondes par phrase", "text": "Si tu hésites encore après 30 secondes, choisis, note le numéro et avance.", "examples": []}
         ],
@@ -1431,17 +1431,17 @@
           {
             "title": "Reconnaître un nom",
             "text": "Terminaisons -tion, -ment, -ness, -ity, -ance, -er/-or. On le trouve après the, a, un possessif ou un adjectif.",
-            "examples": [{"en": "Their quick response impressed the client.", "fr": "Leur réponse rapide a impressionné le client."}]
+            "examples": [{"text": "Their quick response impressed the client.", "meaning": "Leur réponse rapide a impressionné le client."}]
           },
           {
             "title": "Reconnaître un adjectif",
             "text": "Terminaisons -ful, -ive, -able, -ous, -al, -ic. Il se place devant un nom ou après be, seem, become.",
-            "examples": [{"en": "The results are impressive.", "fr": "Les résultats sont impressionnants."}]
+            "examples": [{"text": "The results are impressive.", "meaning": "Les résultats sont impressionnants."}]
           },
           {
             "title": "Reconnaître un adverbe",
             "text": "Souvent en -ly. Il modifie un verbe, un adjectif ou toute la phrase.",
-            "examples": [{"en": "Sales increased rapidly.", "fr": "Les ventes ont augmenté rapidement."}]
+            "examples": [{"text": "Sales increased rapidly.", "meaning": "Les ventes ont augmenté rapidement."}]
           }
         ],
         "trap": "Pièges : friendly, costly et timely sont des adjectifs. Hard, fast et late sont aussi des adverbes ; hardly veut dire « à peine ».",
@@ -1488,11 +1488,11 @@
             "title": "Formation",
             "text": "Be (au temps voulu) + participe passé. Le complément d'agent est introduit par by.",
             "examples": [
-              {"en": "The windows are cleaned every week.", "fr": "Les fenêtres sont nettoyées chaque semaine."},
-              {"en": "The bridge was designed by a local firm.", "fr": "Le pont a été conçu par une entreprise locale."}
+              {"text": "The windows are cleaned every week.", "meaning": "Les fenêtres sont nettoyées chaque semaine."},
+              {"text": "The bridge was designed by a local firm.", "meaning": "Le pont a été conçu par une entreprise locale."}
             ]
           },
-          {"title": "Avec un modal", "text": "Modal + be + participe passé.", "examples": [{"en": "The form must be signed.", "fr": "Le formulaire doit être signé."}]},
+          {"title": "Avec un modal", "text": "Modal + be + participe passé.", "examples": [{"text": "The form must be signed.", "meaning": "Le formulaire doit être signé."}]},
           {
             "title": "Actif ou passif ?",
             "text": "Demande-toi si le sujet fait l'action ou la subit. S'il y a un complément juste après le trou, c'est en général l'actif.",
@@ -1542,17 +1542,17 @@
           {
             "title": "Type 1 : possible",
             "text": "If + présent, will + base verbale.",
-            "examples": [{"en": "If you order today, you will receive it on Friday.", "fr": "Si vous commandez aujourd'hui, vous le recevrez vendredi."}]
+            "examples": [{"text": "If you order today, you will receive it on Friday.", "meaning": "Si vous commandez aujourd'hui, vous le recevrez vendredi."}]
           },
           {
             "title": "Type 2 : imaginaire",
             "text": "If + prétérit, would + base verbale.",
-            "examples": [{"en": "If we had more staff, we would open on Sundays.", "fr": "Si nous avions plus de personnel, nous ouvririons le dimanche."}]
+            "examples": [{"text": "If we had more staff, we would open on Sundays.", "meaning": "Si nous avions plus de personnel, nous ouvririons le dimanche."}]
           },
           {
             "title": "Unless et as long as",
             "text": "Unless = sauf si. As long as = à condition que. Jamais de will juste après.",
-            "examples": [{"en": "The event will take place unless it rains.", "fr": "L'événement aura lieu, sauf s'il pleut."}]
+            "examples": [{"text": "The event will take place unless it rains.", "meaning": "L'événement aura lieu, sauf s'il pleut."}]
           }
         ],
         "trap": "Pas de will après if, when, as soon as, until : « when he arrives », et non « when he will arrive ».",
@@ -1595,20 +1595,20 @@
         "title": "Recrutement et carrière",
         "intro": "Offres d'emploi, entretiens et vie de l'entreprise.",
         "words": [
-          {"en": "applicant", "fr": "candidat", "example": "Each applicant must fill in this form."},
-          {"en": "to apply for", "fr": "postuler à", "example": "She applied for the job."},
-          {"en": "position", "fr": "poste", "example": "The position is full-time."},
-          {"en": "résumé", "fr": "CV", "example": "Attach your résumé to the e-mail."},
-          {"en": "salary", "fr": "salaire", "example": "The salary depends on experience."},
-          {"en": "promotion", "fr": "promotion", "example": "He got a promotion in May."},
-          {"en": "to retire", "fr": "partir à la retraite", "example": "Mr. Olsen will retire next year."},
-          {"en": "skill", "fr": "compétence", "example": "Computer skills are required."},
-          {"en": "qualified", "fr": "qualifié", "example": "We need qualified nurses."},
-          {"en": "to resign", "fr": "démissionner", "example": "The director resigned last week."},
-          {"en": "benefits", "fr": "avantages sociaux", "example": "The benefits include health insurance."},
-          {"en": "shift", "fr": "poste horaire (équipe)", "example": "I work the night shift."},
-          {"en": "reference", "fr": "recommandation", "example": "Please provide two references."},
-          {"en": "to interview", "fr": "faire passer un entretien", "example": "We interviewed five people."}
+          {"text": "applicant", "meaning": "candidat", "example": "Each applicant must fill in this form."},
+          {"text": "to apply for", "meaning": "postuler à", "example": "She applied for the job."},
+          {"text": "position", "meaning": "poste", "example": "The position is full-time."},
+          {"text": "résumé", "meaning": "CV", "example": "Attach your résumé to the e-mail."},
+          {"text": "salary", "meaning": "salaire", "example": "The salary depends on experience."},
+          {"text": "promotion", "meaning": "promotion", "example": "He got a promotion in May."},
+          {"text": "to retire", "meaning": "partir à la retraite", "example": "Mr. Olsen will retire next year."},
+          {"text": "skill", "meaning": "compétence", "example": "Computer skills are required."},
+          {"text": "qualified", "meaning": "qualifié", "example": "We need qualified nurses."},
+          {"text": "to resign", "meaning": "démissionner", "example": "The director resigned last week."},
+          {"text": "benefits", "meaning": "avantages sociaux", "example": "The benefits include health insurance."},
+          {"text": "shift", "meaning": "poste horaire (équipe)", "example": "I work the night shift."},
+          {"text": "reference", "meaning": "recommandation", "example": "Please provide two references."},
+          {"text": "to interview", "meaning": "faire passer un entretien", "example": "We interviewed five people."}
         ]
       },
       {
@@ -1617,20 +1617,20 @@
         "title": "Argent et banque",
         "intro": "Factures, comptes et résultats.",
         "words": [
-          {"en": "account", "fr": "compte", "example": "I opened a bank account."},
-          {"en": "loan", "fr": "prêt", "example": "They asked for a loan."},
-          {"en": "profit", "fr": "bénéfice", "example": "Profits rose by 5%."},
-          {"en": "expense", "fr": "dépense", "example": "Travel expenses are paid by the company."},
-          {"en": "fee", "fr": "frais", "example": "There is a small fee for this service."},
-          {"en": "to owe", "fr": "devoir (de l'argent)", "example": "He owes me fifty dollars."},
-          {"en": "to afford", "fr": "avoir les moyens de", "example": "We cannot afford a new truck."},
-          {"en": "income", "fr": "revenu", "example": "Their income has doubled."},
-          {"en": "tax", "fr": "impôt", "example": "The price includes tax."},
-          {"en": "estimate", "fr": "devis", "example": "Could you send us an estimate?"},
-          {"en": "to increase", "fr": "augmenter", "example": "The rent will increase in July."},
-          {"en": "savings", "fr": "économies", "example": "She used her savings to buy a car."},
-          {"en": "payment", "fr": "paiement", "example": "Payment is due on the 1st."},
-          {"en": "to deposit", "fr": "déposer (à la banque)", "example": "I deposited the check this morning."}
+          {"text": "account", "meaning": "compte", "example": "I opened a bank account."},
+          {"text": "loan", "meaning": "prêt", "example": "They asked for a loan."},
+          {"text": "profit", "meaning": "bénéfice", "example": "Profits rose by 5%."},
+          {"text": "expense", "meaning": "dépense", "example": "Travel expenses are paid by the company."},
+          {"text": "fee", "meaning": "frais", "example": "There is a small fee for this service."},
+          {"text": "to owe", "meaning": "devoir (de l'argent)", "example": "He owes me fifty dollars."},
+          {"text": "to afford", "meaning": "avoir les moyens de", "example": "We cannot afford a new truck."},
+          {"text": "income", "meaning": "revenu", "example": "Their income has doubled."},
+          {"text": "tax", "meaning": "impôt", "example": "The price includes tax."},
+          {"text": "estimate", "meaning": "devis", "example": "Could you send us an estimate?"},
+          {"text": "to increase", "meaning": "augmenter", "example": "The rent will increase in July."},
+          {"text": "savings", "meaning": "économies", "example": "She used her savings to buy a car."},
+          {"text": "payment", "meaning": "paiement", "example": "Payment is due on the 1st."},
+          {"text": "to deposit", "meaning": "déposer (à la banque)", "example": "I deposited the check this morning."}
         ]
       },
       {
@@ -1639,22 +1639,22 @@
         "title": "Événements et conférences",
         "intro": "Inscriptions, intervenants et programmes : un thème fréquent en partie 7.",
         "words": [
-          {"en": "conference", "fr": "congrès", "example": "The conference lasts three days."},
-          {"en": "venue", "fr": "lieu (d'un événement)", "example": "The venue holds 500 people."},
-          {"en": "speaker", "fr": "intervenant", "example": "Our first speaker is an engineer."},
-          {"en": "to register", "fr": "s'inscrire", "example": "Register online before May 1."},
-          {"en": "registration fee", "fr": "frais d'inscription", "example": "The registration fee includes lunch."},
-          {"en": "workshop", "fr": "atelier", "example": "The workshop starts at two."},
-          {"en": "booth", "fr": "stand", "example": "Visit our booth in Hall B."},
-          {"en": "attendee", "fr": "participant", "example": "Attendees will receive a badge."},
-          {"en": "to host", "fr": "accueillir, organiser", "example": "Our company will host the event."},
-          {"en": "catering", "fr": "restauration (traiteur)", "example": "Who is in charge of catering?"},
-          {"en": "brochure", "fr": "brochure", "example": "Take a brochure at the entrance."},
-          {"en": "keynote speech", "fr": "discours d'ouverture", "example": "The keynote speech was inspiring."},
-          {"en": "in advance", "fr": "à l'avance", "example": "Book your seat in advance."},
-          {"en": "to run late", "fr": "avoir du retard", "example": "The meeting is running late."},
-          {"en": "award", "fr": "prix, récompense", "example": "She won an award for her design."},
-          {"en": "to celebrate", "fr": "fêter", "example": "We will celebrate the opening on Friday."}
+          {"text": "conference", "meaning": "congrès", "example": "The conference lasts three days."},
+          {"text": "venue", "meaning": "lieu (d'un événement)", "example": "The venue holds 500 people."},
+          {"text": "speaker", "meaning": "intervenant", "example": "Our first speaker is an engineer."},
+          {"text": "to register", "meaning": "s'inscrire", "example": "Register online before May 1."},
+          {"text": "registration fee", "meaning": "frais d'inscription", "example": "The registration fee includes lunch."},
+          {"text": "workshop", "meaning": "atelier", "example": "The workshop starts at two."},
+          {"text": "booth", "meaning": "stand", "example": "Visit our booth in Hall B."},
+          {"text": "attendee", "meaning": "participant", "example": "Attendees will receive a badge."},
+          {"text": "to host", "meaning": "accueillir, organiser", "example": "Our company will host the event."},
+          {"text": "catering", "meaning": "restauration (traiteur)", "example": "Who is in charge of catering?"},
+          {"text": "brochure", "meaning": "brochure", "example": "Take a brochure at the entrance."},
+          {"text": "keynote speech", "meaning": "discours d'ouverture", "example": "The keynote speech was inspiring."},
+          {"text": "in advance", "meaning": "à l'avance", "example": "Book your seat in advance."},
+          {"text": "to run late", "meaning": "avoir du retard", "example": "The meeting is running late."},
+          {"text": "award", "meaning": "prix, récompense", "example": "She won an award for her design."},
+          {"text": "to celebrate", "meaning": "fêter", "example": "We will celebrate the opening on Friday."}
         ]
       },
       {
@@ -1663,22 +1663,22 @@
         "title": "Informatique et télécoms",
         "intro": "Pannes, mots de passe et mises à jour : le quotidien des bureaux de l'examen.",
         "words": [
-          {"en": "password", "fr": "mot de passe", "example": "Change your password every three months."},
-          {"en": "software", "fr": "logiciel", "example": "The new software is easy to use."},
-          {"en": "device", "fr": "appareil", "example": "Turn off all electronic devices."},
-          {"en": "screen", "fr": "écran", "example": "My screen is frozen."},
-          {"en": "to install", "fr": "installer", "example": "A technician will install the program."},
-          {"en": "to update", "fr": "mettre à jour", "example": "Please update your contact details."},
-          {"en": "to upgrade", "fr": "passer à une version supérieure", "example": "We upgraded our computers last year."},
-          {"en": "backup", "fr": "copie de sauvegarde", "example": "Make a backup of your files."},
-          {"en": "to restart", "fr": "redémarrer", "example": "Try to restart your computer."},
-          {"en": "technical support", "fr": "assistance technique", "example": "Call technical support for help."},
-          {"en": "user guide", "fr": "mode d'emploi", "example": "The user guide is in the box."},
-          {"en": "battery", "fr": "batterie", "example": "The battery lasts ten hours."},
-          {"en": "wireless", "fr": "sans fil", "example": "Wireless access is free for guests."},
-          {"en": "to attach", "fr": "joindre (un fichier)", "example": "I attached the report to my e-mail."},
-          {"en": "to troubleshoot", "fr": "dépanner, chercher la panne", "example": "He is troubleshooting the server."},
-          {"en": "malfunction", "fr": "dysfonctionnement", "example": "The delay was caused by a malfunction."}
+          {"text": "password", "meaning": "mot de passe", "example": "Change your password every three months."},
+          {"text": "software", "meaning": "logiciel", "example": "The new software is easy to use."},
+          {"text": "device", "meaning": "appareil", "example": "Turn off all electronic devices."},
+          {"text": "screen", "meaning": "écran", "example": "My screen is frozen."},
+          {"text": "to install", "meaning": "installer", "example": "A technician will install the program."},
+          {"text": "to update", "meaning": "mettre à jour", "example": "Please update your contact details."},
+          {"text": "to upgrade", "meaning": "passer à une version supérieure", "example": "We upgraded our computers last year."},
+          {"text": "backup", "meaning": "copie de sauvegarde", "example": "Make a backup of your files."},
+          {"text": "to restart", "meaning": "redémarrer", "example": "Try to restart your computer."},
+          {"text": "technical support", "meaning": "assistance technique", "example": "Call technical support for help."},
+          {"text": "user guide", "meaning": "mode d'emploi", "example": "The user guide is in the box."},
+          {"text": "battery", "meaning": "batterie", "example": "The battery lasts ten hours."},
+          {"text": "wireless", "meaning": "sans fil", "example": "Wireless access is free for guests."},
+          {"text": "to attach", "meaning": "joindre (un fichier)", "example": "I attached the report to my e-mail."},
+          {"text": "to troubleshoot", "meaning": "dépanner, chercher la panne", "example": "He is troubleshooting the server."},
+          {"text": "malfunction", "meaning": "dysfonctionnement", "example": "The delay was caused by a malfunction."}
         ]
       },
       {
@@ -2155,7 +2155,7 @@
           {
             "title": "Attention aux retournements",
             "text": "But, actually, unfortunately, instead : ce qui suit est souvent la réponse.",
-            "examples": [{"en": "I was going to drive, but actually the train is quicker.", "fr": "J'allais prendre la voiture, mais en fait le train est plus rapide."}]
+            "examples": [{"text": "I was going to drive, but actually the train is quicker.", "meaning": "J'allais prendre la voiture, mais en fait le train est plus rapide."}]
           }
         ],
         "trap": "Coche tout de suite et passe à la suite. Relire une question déjà jouée te fait manquer la suivante.",
@@ -2191,17 +2191,17 @@
           {
             "title": "Suivis de -ing",
             "text": "Avoid, consider, enjoy, finish, recommend, suggest, postpone, et toutes les prépositions.",
-            "examples": [{"en": "We are considering moving the office.", "fr": "Nous envisageons de déménager le bureau."}]
+            "examples": [{"text": "We are considering moving the office.", "meaning": "Nous envisageons de déménager le bureau."}]
           },
           {
             "title": "Suivis de to + base verbale",
             "text": "Agree, decide, plan, refuse, hope, manage, offer, afford, expect.",
-            "examples": [{"en": "They agreed to extend the deadline.", "fr": "Ils ont accepté de repousser la date limite."}]
+            "examples": [{"text": "They agreed to extend the deadline.", "meaning": "Ils ont accepté de repousser la date limite."}]
           },
           {
             "title": "Le piège : to préposition",
             "text": "Look forward to, be used to, be committed to, in addition to : ici, to est suivi de -ing.",
-            "examples": [{"en": "I look forward to meeting you.", "fr": "J'ai hâte de vous rencontrer."}]
+            "examples": [{"text": "I look forward to meeting you.", "meaning": "J'ai hâte de vous rencontrer."}]
           }
         ],
         "trap": "Stop smoking = arrêter de fumer. Stop to smoke = s'arrêter pour fumer.",
@@ -2235,19 +2235,19 @@
           {
             "title": "Who, which, that, whose",
             "text": "Who pour les personnes, which pour les choses, that pour les deux, whose pour la possession.",
-            "examples": [{"en": "The firm whose offer we accepted is based in Oslo.", "fr": "L'entreprise dont nous avons accepté l'offre est basée à Oslo."}]
+            "examples": [{"text": "The firm whose offer we accepted is based in Oslo.", "meaning": "L'entreprise dont nous avons accepté l'offre est basée à Oslo."}]
           },
           {
             "title": "Where et when",
             "text": "Where = dans lequel (lieu), when = où (moment). Ils sont suivis d'une phrase complète.",
-            "examples": [{"en": "This is the room where interviews are held.", "fr": "C'est la salle où ont lieu les entretiens."}]
+            "examples": [{"text": "This is the room where interviews are held.", "meaning": "C'est la salle où ont lieu les entretiens."}]
           },
           {
             "title": "La relative réduite",
             "text": "-ing pour un sens actif, participe passé pour un sens passif.",
             "examples": [
-              {"en": "Employees working at night receive a bonus.", "fr": "Les employés qui travaillent la nuit reçoivent une prime."},
-              {"en": "The documents attached to this e-mail are confidential.", "fr": "Les documents joints à cet e-mail sont confidentiels."}
+              {"text": "Employees working at night receive a bonus.", "meaning": "Les employés qui travaillent la nuit reçoivent une prime."},
+              {"text": "The documents attached to this e-mail are confidential.", "meaning": "Les documents joints à cet e-mail sont confidentiels."}
             ]
           }
         ],
@@ -2294,17 +2294,17 @@
           {
             "title": "Suivis d'une phrase",
             "text": "Although, even though, while, because, since, as long as, so that.",
-            "examples": [{"en": "Although sales fell, profits rose.", "fr": "Bien que les ventes aient baissé, les bénéfices ont augmenté."}]
+            "examples": [{"text": "Although sales fell, profits rose.", "meaning": "Bien que les ventes aient baissé, les bénéfices ont augmenté."}]
           },
           {
             "title": "Suivis d'un nom ou de -ing",
             "text": "Despite, in spite of, because of, due to, in addition to, instead of.",
-            "examples": [{"en": "Despite the rain, the event was a success.", "fr": "Malgré la pluie, l'événement a été un succès."}]
+            "examples": [{"text": "Despite the rain, the event was a success.", "meaning": "Malgré la pluie, l'événement a été un succès."}]
           },
           {
             "title": "Entre deux phrases, avec une virgule",
             "text": "However, therefore, moreover, nevertheless, otherwise.",
-            "examples": [{"en": "The offer is good. However, we need more time.", "fr": "L'offre est bonne. Cependant, il nous faut plus de temps."}]
+            "examples": [{"text": "The offer is good. However, we need more time.", "meaning": "L'offre est bonne. Cependant, il nous faut plus de temps."}]
           }
         ],
         "trap": "Méthode : regarde d'abord si une phrase ou un nom suit. Tu élimines souvent deux choix sans réfléchir au sens.",
@@ -2343,20 +2343,20 @@
         "title": "Contrats et négociation",
         "intro": "Le vocabulaire qui fait la différence en parties 6 et 7.",
         "words": [
-          {"en": "agreement", "fr": "accord", "example": "Both sides signed the agreement."},
-          {"en": "to negotiate", "fr": "négocier", "example": "We negotiated a better price."},
-          {"en": "clause", "fr": "clause", "example": "Read the last clause carefully."},
-          {"en": "to renew", "fr": "renouveler", "example": "The lease was renewed for a year."},
-          {"en": "supplier", "fr": "fournisseur", "example": "Our main supplier is in Turkey."},
-          {"en": "bid", "fr": "offre (appel d'offres)", "example": "Three firms submitted a bid."},
-          {"en": "to comply with", "fr": "se conformer à", "example": "All products comply with the law."},
-          {"en": "to expire", "fr": "expirer", "example": "The offer expires at midnight."},
-          {"en": "terms", "fr": "conditions", "example": "The terms of the contract are clear."},
-          {"en": "merger", "fr": "fusion", "example": "The merger created 200 jobs."},
-          {"en": "to settle", "fr": "régler (un litige)", "example": "They settled the dispute quickly."},
-          {"en": "binding", "fr": "contraignant", "example": "This document is legally binding."},
-          {"en": "shareholder", "fr": "actionnaire", "example": "Shareholders will vote in June."},
-          {"en": "to assess", "fr": "évaluer", "example": "An expert will assess the damage."}
+          {"text": "agreement", "meaning": "accord", "example": "Both sides signed the agreement."},
+          {"text": "to negotiate", "meaning": "négocier", "example": "We negotiated a better price."},
+          {"text": "clause", "meaning": "clause", "example": "Read the last clause carefully."},
+          {"text": "to renew", "meaning": "renouveler", "example": "The lease was renewed for a year."},
+          {"text": "supplier", "meaning": "fournisseur", "example": "Our main supplier is in Turkey."},
+          {"text": "bid", "meaning": "offre (appel d'offres)", "example": "Three firms submitted a bid."},
+          {"text": "to comply with", "meaning": "se conformer à", "example": "All products comply with the law."},
+          {"text": "to expire", "meaning": "expirer", "example": "The offer expires at midnight."},
+          {"text": "terms", "meaning": "conditions", "example": "The terms of the contract are clear."},
+          {"text": "merger", "meaning": "fusion", "example": "The merger created 200 jobs."},
+          {"text": "to settle", "meaning": "régler (un litige)", "example": "They settled the dispute quickly."},
+          {"text": "binding", "meaning": "contraignant", "example": "This document is legally binding."},
+          {"text": "shareholder", "meaning": "actionnaire", "example": "Shareholders will vote in June."},
+          {"text": "to assess", "meaning": "évaluer", "example": "An expert will assess the damage."}
         ]
       },
       {
@@ -2365,20 +2365,20 @@
         "title": "Marketing et production",
         "intro": "Lancements, usines et études de marché.",
         "words": [
-          {"en": "launch", "fr": "lancement", "example": "The launch is planned for March."},
-          {"en": "survey", "fr": "enquête", "example": "The survey shows high satisfaction."},
-          {"en": "brand", "fr": "marque", "example": "It is a well-known brand."},
-          {"en": "advertising", "fr": "publicité", "example": "They spend a lot on advertising."},
-          {"en": "to target", "fr": "cibler", "example": "The campaign targets students."},
-          {"en": "feature", "fr": "fonctionnalité", "example": "The new feature saves time."},
-          {"en": "assembly line", "fr": "chaîne de montage", "example": "The assembly line stopped for an hour."},
-          {"en": "output", "fr": "production (quantité)", "example": "Output rose by a third."},
-          {"en": "defective", "fr": "défectueux", "example": "Defective items will be replaced."},
-          {"en": "warehouse", "fr": "entrepôt", "example": "The goods are stored in a warehouse."},
-          {"en": "to implement", "fr": "mettre en œuvre", "example": "We will implement the plan in May."},
-          {"en": "market share", "fr": "part de marché", "example": "Their market share is growing."},
-          {"en": "competitor", "fr": "concurrent", "example": "Our competitor lowered its prices."},
-          {"en": "feedback", "fr": "retours (avis)", "example": "Thank you for your feedback."}
+          {"text": "launch", "meaning": "lancement", "example": "The launch is planned for March."},
+          {"text": "survey", "meaning": "enquête", "example": "The survey shows high satisfaction."},
+          {"text": "brand", "meaning": "marque", "example": "It is a well-known brand."},
+          {"text": "advertising", "meaning": "publicité", "example": "They spend a lot on advertising."},
+          {"text": "to target", "meaning": "cibler", "example": "The campaign targets students."},
+          {"text": "feature", "meaning": "fonctionnalité", "example": "The new feature saves time."},
+          {"text": "assembly line", "meaning": "chaîne de montage", "example": "The assembly line stopped for an hour."},
+          {"text": "output", "meaning": "production (quantité)", "example": "Output rose by a third."},
+          {"text": "defective", "meaning": "défectueux", "example": "Defective items will be replaced."},
+          {"text": "warehouse", "meaning": "entrepôt", "example": "The goods are stored in a warehouse."},
+          {"text": "to implement", "meaning": "mettre en œuvre", "example": "We will implement the plan in May."},
+          {"text": "market share", "meaning": "part de marché", "example": "Their market share is growing."},
+          {"text": "competitor", "meaning": "concurrent", "example": "Our competitor lowered its prices."},
+          {"text": "feedback", "meaning": "retours (avis)", "example": "Thank you for your feedback."}
         ]
       },
       {
@@ -2387,22 +2387,22 @@
         "title": "Logistique et transport",
         "intro": "Entrepôts, cargaisons et retards : le vocabulaire des parties 4 et 7.",
         "words": [
-          {"en": "shipment", "fr": "expédition, cargaison", "example": "The shipment left the port yesterday."},
-          {"en": "freight", "fr": "fret", "example": "Freight costs have doubled."},
-          {"en": "carrier", "fr": "transporteur", "example": "We use a different carrier for exports."},
-          {"en": "inventory", "fr": "stock, inventaire", "example": "We check our inventory every month."},
-          {"en": "to track", "fr": "suivre (un colis)", "example": "You can track your order online."},
-          {"en": "bulk order", "fr": "commande en gros", "example": "We offer discounts on bulk orders."},
-          {"en": "fragile", "fr": "fragile", "example": "Handle fragile items with care."},
-          {"en": "to load", "fr": "charger", "example": "They are loading the truck."},
-          {"en": "container", "fr": "conteneur", "example": "Each container is sealed."},
-          {"en": "shortage", "fr": "pénurie", "example": "There is a shortage of parts."},
-          {"en": "to run out of", "fr": "être à court de", "example": "We ran out of paper."},
-          {"en": "lead time", "fr": "délai d'approvisionnement", "example": "The lead time is six weeks."},
-          {"en": "vendor", "fr": "fournisseur, vendeur", "example": "We compared three vendors."},
-          {"en": "to dispatch", "fr": "expédier", "example": "Your parcel was dispatched today."},
-          {"en": "on behalf of", "fr": "au nom de", "example": "I'm calling on behalf of Mr. Lee."},
-          {"en": "backorder", "fr": "commande en attente", "example": "The item is on backorder."}
+          {"text": "shipment", "meaning": "expédition, cargaison", "example": "The shipment left the port yesterday."},
+          {"text": "freight", "meaning": "fret", "example": "Freight costs have doubled."},
+          {"text": "carrier", "meaning": "transporteur", "example": "We use a different carrier for exports."},
+          {"text": "inventory", "meaning": "stock, inventaire", "example": "We check our inventory every month."},
+          {"text": "to track", "meaning": "suivre (un colis)", "example": "You can track your order online."},
+          {"text": "bulk order", "meaning": "commande en gros", "example": "We offer discounts on bulk orders."},
+          {"text": "fragile", "meaning": "fragile", "example": "Handle fragile items with care."},
+          {"text": "to load", "meaning": "charger", "example": "They are loading the truck."},
+          {"text": "container", "meaning": "conteneur", "example": "Each container is sealed."},
+          {"text": "shortage", "meaning": "pénurie", "example": "There is a shortage of parts."},
+          {"text": "to run out of", "meaning": "être à court de", "example": "We ran out of paper."},
+          {"text": "lead time", "meaning": "délai d'approvisionnement", "example": "The lead time is six weeks."},
+          {"text": "vendor", "meaning": "fournisseur, vendeur", "example": "We compared three vendors."},
+          {"text": "to dispatch", "meaning": "expédier", "example": "Your parcel was dispatched today."},
+          {"text": "on behalf of", "meaning": "au nom de", "example": "I'm calling on behalf of Mr. Lee."},
+          {"text": "backorder", "meaning": "commande en attente", "example": "The item is on backorder."}
         ]
       },
       {
@@ -2411,22 +2411,22 @@
         "title": "Gestion d'équipe",
         "intro": "Évaluer, déléguer, former : le langage des managers.",
         "words": [
-          {"en": "supervisor", "fr": "supérieur hiérarchique", "example": "Report the problem to your supervisor."},
-          {"en": "to supervise", "fr": "superviser", "example": "She supervises twelve people."},
-          {"en": "performance review", "fr": "entretien d'évaluation", "example": "My performance review is in June."},
-          {"en": "to delegate", "fr": "déléguer", "example": "Good managers delegate tasks."},
-          {"en": "workload", "fr": "charge de travail", "example": "Our workload has increased."},
-          {"en": "staffing", "fr": "effectifs", "example": "We are discussing staffing needs."},
-          {"en": "to assign", "fr": "attribuer, affecter", "example": "He was assigned to a new project."},
-          {"en": "policy", "fr": "règlement, politique interne", "example": "The policy applies to everyone."},
-          {"en": "guideline", "fr": "consigne, ligne directrice", "example": "Follow the safety guidelines."},
-          {"en": "to praise", "fr": "féliciter, faire l'éloge de", "example": "The director praised the team."},
-          {"en": "to motivate", "fr": "motiver", "example": "Bonuses motivate the sales team."},
-          {"en": "productivity", "fr": "productivité", "example": "Productivity rose by ten percent."},
-          {"en": "to meet a deadline", "fr": "respecter une échéance", "example": "We worked late to meet the deadline."},
-          {"en": "to take over", "fr": "prendre la relève", "example": "Anna will take over in March."},
-          {"en": "understaffed", "fr": "en sous-effectif", "example": "The warehouse is understaffed."},
-          {"en": "turnover rate", "fr": "taux de rotation du personnel", "example": "The turnover rate is very low."}
+          {"text": "supervisor", "meaning": "supérieur hiérarchique", "example": "Report the problem to your supervisor."},
+          {"text": "to supervise", "meaning": "superviser", "example": "She supervises twelve people."},
+          {"text": "performance review", "meaning": "entretien d'évaluation", "example": "My performance review is in June."},
+          {"text": "to delegate", "meaning": "déléguer", "example": "Good managers delegate tasks."},
+          {"text": "workload", "meaning": "charge de travail", "example": "Our workload has increased."},
+          {"text": "staffing", "meaning": "effectifs", "example": "We are discussing staffing needs."},
+          {"text": "to assign", "meaning": "attribuer, affecter", "example": "He was assigned to a new project."},
+          {"text": "policy", "meaning": "règlement, politique interne", "example": "The policy applies to everyone."},
+          {"text": "guideline", "meaning": "consigne, ligne directrice", "example": "Follow the safety guidelines."},
+          {"text": "to praise", "meaning": "féliciter, faire l'éloge de", "example": "The director praised the team."},
+          {"text": "to motivate", "meaning": "motiver", "example": "Bonuses motivate the sales team."},
+          {"text": "productivity", "meaning": "productivité", "example": "Productivity rose by ten percent."},
+          {"text": "to meet a deadline", "meaning": "respecter une échéance", "example": "We worked late to meet the deadline."},
+          {"text": "to take over", "meaning": "prendre la relève", "example": "Anna will take over in March."},
+          {"text": "understaffed", "meaning": "en sous-effectif", "example": "The warehouse is understaffed."},
+          {"text": "turnover rate", "meaning": "taux de rotation du personnel", "example": "The turnover rate is very low."}
         ]
       },
       {
@@ -2932,17 +2932,17 @@
           {
             "title": "Adverbe négatif en tête",
             "text": "Never, rarely, seldom, hardly, not only, under no circumstances : on inverse comme dans une question.",
-            "examples": [{"en": "Rarely have we seen such strong results.", "fr": "Nous avons rarement vu de si bons résultats."}]
+            "examples": [{"text": "Rarely have we seen such strong results.", "meaning": "Nous avons rarement vu de si bons résultats."}]
           },
           {
             "title": "Should en tête",
             "text": "Should you need… = If you need…, très fréquent dans les courriers.",
-            "examples": [{"en": "Should you require assistance, please contact us.", "fr": "Si vous avez besoin d'aide, contactez-nous."}]
+            "examples": [{"text": "Should you require assistance, please contact us.", "meaning": "Si vous avez besoin d'aide, contactez-nous."}]
           },
           {
             "title": "Le subjonctif",
             "text": "Après recommend, request, require, suggest, insist that ou it is essential that : base verbale à toutes les personnes.",
-            "examples": [{"en": "We request that every visitor sign the register.", "fr": "Nous demandons que chaque visiteur signe le registre."}]
+            "examples": [{"text": "We request that every visitor sign the register.", "meaning": "Nous demandons que chaque visiteur signe le registre."}]
           }
         ],
         "trap": "« We suggest that he arrive early » : pas de s à arrive, et ce n'est pas une faute.",
@@ -2984,17 +2984,17 @@
           {
             "title": "Type 3 : le passé irréel",
             "text": "If + past perfect, would have + participe passé.",
-            "examples": [{"en": "If we had known, we would have waited.", "fr": "Si nous avions su, nous aurions attendu."}]
+            "examples": [{"text": "If we had known, we would have waited.", "meaning": "Si nous avions su, nous aurions attendu."}]
           },
           {
             "title": "Sans if",
             "text": "Had we known = If we had known.",
-            "examples": [{"en": "Had the flight been on time, we would have made the connection.", "fr": "Si le vol avait été à l'heure, nous aurions eu la correspondance."}]
+            "examples": [{"text": "Had the flight been on time, we would have made the connection.", "meaning": "Si le vol avait été à l'heure, nous aurions eu la correspondance."}]
           },
           {
             "title": "Le futur antérieur",
             "text": "Will have + participe passé, souvent avec by ou by the time.",
-            "examples": [{"en": "By June, she will have worked here for ten years.", "fr": "En juin, elle aura travaillé ici dix ans."}]
+            "examples": [{"text": "By June, she will have worked here for ten years.", "meaning": "En juin, elle aura travaillé ici dix ans."}]
           }
         ],
         "trap": "By the time est suivi du présent pour parler du futur : « by the time you arrive, we will have left ».",
@@ -3040,17 +3040,17 @@
           {
             "title": "Each, every, either, neither",
             "text": "Ils sont suivis d'un verbe au singulier.",
-            "examples": [{"en": "Each of the rooms has a balcony.", "fr": "Chacune des chambres a un balcon."}]
+            "examples": [{"text": "Each of the rooms has a balcony.", "meaning": "Chacune des chambres a un balcon."}]
           },
           {
             "title": "The number of, a number of",
             "text": "The number of + singulier. A number of + pluriel.",
-            "examples": [{"en": "The number of visitors is rising. A number of visitors are waiting.", "fr": "Le nombre de visiteurs augmente. Plusieurs visiteurs attendent."}]
+            "examples": [{"text": "The number of visitors is rising. A number of visitors are waiting.", "meaning": "Le nombre de visiteurs augmente. Plusieurs visiteurs attendent."}]
           },
           {
             "title": "Indénombrables",
             "text": "Information, equipment, advice, furniture, luggage, research : jamais de s, verbe au singulier.",
-            "examples": [{"en": "The equipment was expensive.", "fr": "L'équipement était cher."}]
+            "examples": [{"text": "The equipment was expensive.", "meaning": "L'équipement était cher."}]
           },
           {"title": "Little, few, a few", "text": "Little + indénombrable, few + pluriel. Avec a, le sens devient positif.", "examples": []}
         ],
@@ -3086,20 +3086,20 @@
         "title": "Direction et stratégie",
         "intro": "Rapports annuels, conseils d'administration et réorganisations.",
         "words": [
-          {"en": "board of directors", "fr": "conseil d'administration", "example": "The board of directors meets in May."},
-          {"en": "acquisition", "fr": "rachat", "example": "The acquisition will be completed in June."},
-          {"en": "subsidiary", "fr": "filiale", "example": "They opened a subsidiary in Chile."},
-          {"en": "turnover", "fr": "taux de rotation du personnel", "example": "High staff turnover is costly."},
-          {"en": "revenue", "fr": "chiffre d'affaires", "example": "Revenue grew by 12% last year."},
-          {"en": "to allocate", "fr": "attribuer", "example": "We allocated more funds to research."},
-          {"en": "to streamline", "fr": "simplifier", "example": "We need to streamline the process."},
-          {"en": "downturn", "fr": "ralentissement économique", "example": "The downturn affected every sector."},
-          {"en": "incentive", "fr": "mesure d'incitation", "example": "Staff receive incentives to cycle to work."},
-          {"en": "audit", "fr": "contrôle des comptes", "example": "The audit found no errors."},
-          {"en": "to appoint", "fr": "nommer", "example": "She was appointed director."},
-          {"en": "to oversee", "fr": "superviser", "example": "He oversees three departments."},
-          {"en": "forthcoming", "fr": "à venir", "example": "See our forthcoming events."},
-          {"en": "to undertake", "fr": "entreprendre", "example": "They undertook a major renovation."}
+          {"text": "board of directors", "meaning": "conseil d'administration", "example": "The board of directors meets in May."},
+          {"text": "acquisition", "meaning": "rachat", "example": "The acquisition will be completed in June."},
+          {"text": "subsidiary", "meaning": "filiale", "example": "They opened a subsidiary in Chile."},
+          {"text": "turnover", "meaning": "taux de rotation du personnel", "example": "High staff turnover is costly."},
+          {"text": "revenue", "meaning": "chiffre d'affaires", "example": "Revenue grew by 12% last year."},
+          {"text": "to allocate", "meaning": "attribuer", "example": "We allocated more funds to research."},
+          {"text": "to streamline", "meaning": "simplifier", "example": "We need to streamline the process."},
+          {"text": "downturn", "meaning": "ralentissement économique", "example": "The downturn affected every sector."},
+          {"text": "incentive", "meaning": "mesure d'incitation", "example": "Staff receive incentives to cycle to work."},
+          {"text": "audit", "meaning": "contrôle des comptes", "example": "The audit found no errors."},
+          {"text": "to appoint", "meaning": "nommer", "example": "She was appointed director."},
+          {"text": "to oversee", "meaning": "superviser", "example": "He oversees three departments."},
+          {"text": "forthcoming", "meaning": "à venir", "example": "See our forthcoming events."},
+          {"text": "to undertake", "meaning": "entreprendre", "example": "They undertook a major renovation."}
         ]
       },
       {
@@ -3108,20 +3108,20 @@
         "title": "Verbes et adjectifs précis",
         "intro": "Ces mots reviennent dans les choix de la partie 5.",
         "words": [
-          {"en": "reluctant", "fr": "réticent", "example": "She was reluctant to sign."},
-          {"en": "thorough", "fr": "approfondi", "example": "We made a thorough check."},
-          {"en": "preliminary", "fr": "préliminaire", "example": "These are preliminary results."},
-          {"en": "to anticipate", "fr": "prévoir", "example": "We anticipate a busy summer."},
-          {"en": "to exceed", "fr": "dépasser", "example": "Sales exceeded our forecast."},
-          {"en": "to waive", "fr": "renoncer à (des frais)", "example": "The bank waived the fee."},
-          {"en": "obsolete", "fr": "obsolète", "example": "This software is obsolete."},
-          {"en": "consistent", "fr": "constant", "example": "We need consistent quality."},
-          {"en": "prompt", "fr": "rapide", "example": "Thank you for your prompt reply."},
-          {"en": "to inquire", "fr": "se renseigner", "example": "He called to inquire about prices."},
-          {"en": "subject to", "fr": "soumis à", "example": "Prices are subject to change."},
-          {"en": "eligible", "fr": "admissible", "example": "You are eligible for a discount."},
-          {"en": "to compile", "fr": "rassembler (des données)", "example": "She compiled a list of clients."},
-          {"en": "vacant", "fr": "vacant", "example": "The position is still vacant."}
+          {"text": "reluctant", "meaning": "réticent", "example": "She was reluctant to sign."},
+          {"text": "thorough", "meaning": "approfondi", "example": "We made a thorough check."},
+          {"text": "preliminary", "meaning": "préliminaire", "example": "These are preliminary results."},
+          {"text": "to anticipate", "meaning": "prévoir", "example": "We anticipate a busy summer."},
+          {"text": "to exceed", "meaning": "dépasser", "example": "Sales exceeded our forecast."},
+          {"text": "to waive", "meaning": "renoncer à (des frais)", "example": "The bank waived the fee."},
+          {"text": "obsolete", "meaning": "obsolète", "example": "This software is obsolete."},
+          {"text": "consistent", "meaning": "constant", "example": "We need consistent quality."},
+          {"text": "prompt", "meaning": "rapide", "example": "Thank you for your prompt reply."},
+          {"text": "to inquire", "meaning": "se renseigner", "example": "He called to inquire about prices."},
+          {"text": "subject to", "meaning": "soumis à", "example": "Prices are subject to change."},
+          {"text": "eligible", "meaning": "admissible", "example": "You are eligible for a discount."},
+          {"text": "to compile", "meaning": "rassembler (des données)", "example": "She compiled a list of clients."},
+          {"text": "vacant", "meaning": "vacant", "example": "The position is still vacant."}
         ]
       },
       {
@@ -3130,22 +3130,22 @@
         "title": "Finance d'entreprise",
         "intro": "Les articles économiques de la partie 7 en sont pleins.",
         "words": [
-          {"en": "asset", "fr": "actif, atout", "example": "The building is our main asset."},
-          {"en": "debt", "fr": "dette", "example": "The company reduced its debt."},
-          {"en": "quarter", "fr": "trimestre", "example": "Sales fell in the second quarter."},
-          {"en": "fiscal year", "fr": "exercice comptable", "example": "The fiscal year ends in March."},
-          {"en": "stock exchange", "fr": "Bourse", "example": "The firm is listed on the stock exchange."},
-          {"en": "dividend", "fr": "dividende", "example": "Shareholders will receive a dividend."},
-          {"en": "forecast", "fr": "prévision", "example": "The forecast is better than expected."},
-          {"en": "to invest", "fr": "investir", "example": "They plan to invest in robotics."},
-          {"en": "interest rate", "fr": "taux d'intérêt", "example": "The interest rate has gone up."},
-          {"en": "bankruptcy", "fr": "faillite", "example": "The airline avoided bankruptcy."},
-          {"en": "to reimburse", "fr": "rembourser (des frais)", "example": "Travel costs will be reimbursed."},
-          {"en": "expenditure", "fr": "dépenses", "example": "Expenditure must be approved."},
-          {"en": "sharply", "fr": "nettement, fortement", "example": "Prices rose sharply."},
-          {"en": "steadily", "fr": "régulièrement", "example": "Demand is growing steadily."},
-          {"en": "to offset", "fr": "compenser", "example": "Savings offset the higher rent."},
-          {"en": "overhead costs", "fr": "frais généraux", "example": "We must cut overhead costs."}
+          {"text": "asset", "meaning": "actif, atout", "example": "The building is our main asset."},
+          {"text": "debt", "meaning": "dette", "example": "The company reduced its debt."},
+          {"text": "quarter", "meaning": "trimestre", "example": "Sales fell in the second quarter."},
+          {"text": "fiscal year", "meaning": "exercice comptable", "example": "The fiscal year ends in March."},
+          {"text": "stock exchange", "meaning": "Bourse", "example": "The firm is listed on the stock exchange."},
+          {"text": "dividend", "meaning": "dividende", "example": "Shareholders will receive a dividend."},
+          {"text": "forecast", "meaning": "prévision", "example": "The forecast is better than expected."},
+          {"text": "to invest", "meaning": "investir", "example": "They plan to invest in robotics."},
+          {"text": "interest rate", "meaning": "taux d'intérêt", "example": "The interest rate has gone up."},
+          {"text": "bankruptcy", "meaning": "faillite", "example": "The airline avoided bankruptcy."},
+          {"text": "to reimburse", "meaning": "rembourser (des frais)", "example": "Travel costs will be reimbursed."},
+          {"text": "expenditure", "meaning": "dépenses", "example": "Expenditure must be approved."},
+          {"text": "sharply", "meaning": "nettement, fortement", "example": "Prices rose sharply."},
+          {"text": "steadily", "meaning": "régulièrement", "example": "Demand is growing steadily."},
+          {"text": "to offset", "meaning": "compenser", "example": "Savings offset the higher rent."},
+          {"text": "overhead costs", "meaning": "frais généraux", "example": "We must cut overhead costs."}
         ]
       },
       {
@@ -3154,22 +3154,22 @@
         "title": "Qualité et production",
         "intro": "Normes, contrôles et rappels de produits.",
         "words": [
-          {"en": "to comply", "fr": "se conformer", "example": "All sites must comply by July."},
-          {"en": "standard", "fr": "norme", "example": "The product meets safety standards."},
-          {"en": "flaw", "fr": "défaut", "example": "Inspectors found a flaw in the design."},
-          {"en": "to recall", "fr": "rappeler (un produit)", "example": "The firm recalled 2,000 heaters."},
-          {"en": "inspection", "fr": "contrôle, inspection", "example": "The inspection takes one day."},
-          {"en": "hazardous", "fr": "dangereux", "example": "Store hazardous materials separately."},
-          {"en": "efficient", "fr": "efficace, performant", "example": "The new engine is more efficient."},
-          {"en": "durable", "fr": "solide, résistant", "example": "These tiles are durable."},
-          {"en": "prototype", "fr": "prototype", "example": "The prototype is being tested."},
-          {"en": "patent", "fr": "brevet", "example": "They applied for a patent."},
-          {"en": "raw materials", "fr": "matières premières", "example": "Raw materials are more expensive."},
-          {"en": "to assemble", "fr": "assembler", "example": "The desks are easy to assemble."},
-          {"en": "to discontinue", "fr": "arrêter (la production)", "example": "This model was discontinued."},
-          {"en": "to ensure", "fr": "garantir, s'assurer", "example": "Please ensure the door is locked."},
-          {"en": "breakthrough", "fr": "percée, avancée majeure", "example": "It is a breakthrough in medicine."},
-          {"en": "state-of-the-art", "fr": "à la pointe de la technologie", "example": "It is a state-of-the-art laboratory."}
+          {"text": "to comply", "meaning": "se conformer", "example": "All sites must comply by July."},
+          {"text": "standard", "meaning": "norme", "example": "The product meets safety standards."},
+          {"text": "flaw", "meaning": "défaut", "example": "Inspectors found a flaw in the design."},
+          {"text": "to recall", "meaning": "rappeler (un produit)", "example": "The firm recalled 2,000 heaters."},
+          {"text": "inspection", "meaning": "contrôle, inspection", "example": "The inspection takes one day."},
+          {"text": "hazardous", "meaning": "dangereux", "example": "Store hazardous materials separately."},
+          {"text": "efficient", "meaning": "efficace, performant", "example": "The new engine is more efficient."},
+          {"text": "durable", "meaning": "solide, résistant", "example": "These tiles are durable."},
+          {"text": "prototype", "meaning": "prototype", "example": "The prototype is being tested."},
+          {"text": "patent", "meaning": "brevet", "example": "They applied for a patent."},
+          {"text": "raw materials", "meaning": "matières premières", "example": "Raw materials are more expensive."},
+          {"text": "to assemble", "meaning": "assembler", "example": "The desks are easy to assemble."},
+          {"text": "to discontinue", "meaning": "arrêter (la production)", "example": "This model was discontinued."},
+          {"text": "to ensure", "meaning": "garantir, s'assurer", "example": "Please ensure the door is locked."},
+          {"text": "breakthrough", "meaning": "percée, avancée majeure", "example": "It is a breakthrough in medicine."},
+          {"text": "state-of-the-art", "meaning": "à la pointe de la technologie", "example": "It is a state-of-the-art laboratory."}
         ]
       },
       {
@@ -3684,17 +3684,17 @@
           {
             "title": "Verbes à deux constructions",
             "text": "Remember to do = penser à faire. Remember doing = se souvenir d'avoir fait. Même logique avec forget et regret.",
-            "examples": [{"en": "I remember locking the door.", "fr": "Je me souviens d'avoir fermé la porte."}]
+            "examples": [{"text": "I remember locking the door.", "meaning": "Je me souviens d'avoir fermé la porte."}]
           },
           {
             "title": "Have, get, make, let",
             "text": "Have something done = faire faire. Have, make et let + quelqu'un + base verbale. Get + quelqu'un + to.",
-            "examples": [{"en": "We had the roof repaired.", "fr": "Nous avons fait réparer le toit."}, {"en": "She got him to change his mind.", "fr": "Elle l'a fait changer d'avis."}]
+            "examples": [{"text": "We had the roof repaired.", "meaning": "Nous avons fait réparer le toit."}, {"text": "She got him to change his mind.", "meaning": "Elle l'a fait changer d'avis."}]
           },
           {
             "title": "Le parallélisme",
             "text": "Les éléments reliés par and, or, but ou than ont la même forme.",
-            "examples": [{"en": "The job involves writing reports and answering calls.", "fr": "Le poste consiste à rédiger des rapports et à répondre aux appels."}]
+            "examples": [{"text": "The job involves writing reports and answering calls.", "meaning": "Le poste consiste à rédiger des rapports et à répondre aux appels."}]
           },
           {"title": "-ed ou -ing pour un adjectif", "text": "-ing décrit ce qui provoque, -ed décrit ce qu'on ressent.", "examples": []}
         ],
@@ -3733,22 +3733,22 @@
           {
             "title": "Whoever, whatever, whichever, however",
             "text": "Quiconque, quoi que, quel que soit, si… que.",
-            "examples": [{"en": "Whoever arrives first should open the room.", "fr": "Le premier arrivé doit ouvrir la salle."}]
+            "examples": [{"text": "Whoever arrives first should open the room.", "meaning": "Le premier arrivé doit ouvrir la salle."}]
           },
           {
             "title": "Provided that, given that, in case, lest",
             "text": "À condition que, étant donné que, au cas où, de peur que.",
-            "examples": [{"en": "Take a copy in case the file is lost.", "fr": "Prends une copie au cas où le fichier serait perdu."}]
+            "examples": [{"text": "Take a copy in case the file is lost.", "meaning": "Prends une copie au cas où le fichier serait perdu."}]
           },
           {
             "title": "Such et so",
             "text": "Such + (a) + adjectif + nom. So + adjectif ou adverbe.",
-            "examples": [{"en": "It was such a complex case that it took a year.", "fr": "C'était une affaire si complexe qu'elle a pris un an."}]
+            "examples": [{"text": "It was such a complex case that it took a year.", "meaning": "C'était une affaire si complexe qu'elle a pris un an."}]
           },
           {
             "title": "That et those de reprise",
             "text": "Ils évitent de répéter un nom dans une comparaison.",
-            "examples": [{"en": "Our results are better than those of our rivals.", "fr": "Nos résultats sont meilleurs que ceux de nos rivaux."}]
+            "examples": [{"text": "Our results are better than those of our rivals.", "meaning": "Nos résultats sont meilleurs que ceux de nos rivaux."}]
           }
         ],
         "trap": "However + adjectif = « aussi… que » : « However small, every error matters ».",
@@ -3790,17 +3790,17 @@
           {
             "title": "Verbe + nom",
             "text": "Meet a deadline, raise a question, reach an agreement, take measures, place an order, make a decision, conduct a survey.",
-            "examples": [{"en": "The two sides reached an agreement.", "fr": "Les deux parties sont parvenues à un accord."}]
+            "examples": [{"text": "The two sides reached an agreement.", "meaning": "Les deux parties sont parvenues à un accord."}]
           },
           {
             "title": "Adverbe + adjectif",
             "text": "Highly recommended, fully booked, widely available, conveniently located, strictly confidential.",
-            "examples": [{"en": "The report is strictly confidential.", "fr": "Le rapport est strictement confidentiel."}]
+            "examples": [{"text": "The report is strictly confidential.", "meaning": "Le rapport est strictement confidentiel."}]
           },
           {
             "title": "Verbe ou adjectif + préposition",
             "text": "Consist of, result in, account for, benefit from, familiar with, capable of, eligible for.",
-            "examples": [{"en": "Exports account for half of our sales.", "fr": "Les exportations représentent la moitié de nos ventes."}]
+            "examples": [{"text": "Exports account for half of our sales.", "meaning": "Les exportations représentent la moitié de nos ventes."}]
           }
         ],
         "trap": "Result in = entraîner. Result from = résulter de. Le sens s'inverse !",
@@ -3823,20 +3823,20 @@
         "title": "Droit, assurance et immobilier",
         "intro": "Les textes les plus denses de la partie 7.",
         "words": [
-          {"en": "lease", "fr": "bail", "example": "The lease ends in December."},
-          {"en": "tenant", "fr": "locataire", "example": "The tenant pays the electricity."},
-          {"en": "landlord", "fr": "propriétaire (bailleur)", "example": "The landlord repaired the heating."},
-          {"en": "liability", "fr": "responsabilité (juridique)", "example": "The company denies any liability."},
-          {"en": "premium", "fr": "prime d'assurance", "example": "The premium went up by 3%."},
-          {"en": "lawsuit", "fr": "procès", "example": "The lawsuit lasted two years."},
-          {"en": "claim", "fr": "demande d'indemnisation", "example": "She filed an insurance claim."},
-          {"en": "to breach", "fr": "enfreindre (un contrat)", "example": "They breached the contract."},
-          {"en": "premises", "fr": "locaux", "example": "Smoking is forbidden on the premises."},
-          {"en": "to disclose", "fr": "divulguer", "example": "We cannot disclose this information."},
-          {"en": "mortgage", "fr": "prêt immobilier", "example": "They paid off their mortgage."},
-          {"en": "confidentiality", "fr": "confidentialité", "example": "He signed a confidentiality agreement."},
-          {"en": "retroactive", "fr": "rétroactif", "example": "The pay rise is retroactive to January."},
-          {"en": "to enforce", "fr": "faire respecter", "example": "The rule is strictly enforced."}
+          {"text": "lease", "meaning": "bail", "example": "The lease ends in December."},
+          {"text": "tenant", "meaning": "locataire", "example": "The tenant pays the electricity."},
+          {"text": "landlord", "meaning": "propriétaire (bailleur)", "example": "The landlord repaired the heating."},
+          {"text": "liability", "meaning": "responsabilité (juridique)", "example": "The company denies any liability."},
+          {"text": "premium", "meaning": "prime d'assurance", "example": "The premium went up by 3%."},
+          {"text": "lawsuit", "meaning": "procès", "example": "The lawsuit lasted two years."},
+          {"text": "claim", "meaning": "demande d'indemnisation", "example": "She filed an insurance claim."},
+          {"text": "to breach", "meaning": "enfreindre (un contrat)", "example": "They breached the contract."},
+          {"text": "premises", "meaning": "locaux", "example": "Smoking is forbidden on the premises."},
+          {"text": "to disclose", "meaning": "divulguer", "example": "We cannot disclose this information."},
+          {"text": "mortgage", "meaning": "prêt immobilier", "example": "They paid off their mortgage."},
+          {"text": "confidentiality", "meaning": "confidentialité", "example": "He signed a confidentiality agreement."},
+          {"text": "retroactive", "meaning": "rétroactif", "example": "The pay rise is retroactive to January."},
+          {"text": "to enforce", "meaning": "faire respecter", "example": "The rule is strictly enforced."}
         ]
       },
       {
@@ -3845,20 +3845,20 @@
         "title": "Mots rares et faux amis",
         "intro": "Ceux qui trompent les francophones.",
         "words": [
-          {"en": "eventually", "fr": "finalement", "example": "They eventually found a solution."},
-          {"en": "actually", "fr": "en réalité", "example": "It was actually quite easy."},
-          {"en": "currently", "fr": "actuellement", "example": "He is currently on leave."},
-          {"en": "sensible", "fr": "raisonnable", "example": "That is a sensible choice."},
-          {"en": "comprehensive", "fr": "complet", "example": "We offer comprehensive insurance."},
-          {"en": "to resume", "fr": "reprendre", "example": "Work will resume on Monday."},
-          {"en": "to supply", "fr": "fournir", "example": "They supply schools with paper."},
-          {"en": "to assist", "fr": "aider", "example": "Our staff will assist you."},
-          {"en": "library", "fr": "bibliothèque", "example": "The library lends books for free."},
-          {"en": "lecture", "fr": "conférence", "example": "The lecture was about design."},
-          {"en": "tentative", "fr": "provisoire", "example": "We set a tentative date."},
-          {"en": "to allege", "fr": "prétendre", "example": "They allege that he lied."},
-          {"en": "to curtail", "fr": "réduire", "example": "We must curtail our spending."},
-          {"en": "outstanding", "fr": "impayé (facture)", "example": "There is an outstanding balance of $90."}
+          {"text": "eventually", "meaning": "finalement", "example": "They eventually found a solution."},
+          {"text": "actually", "meaning": "en réalité", "example": "It was actually quite easy."},
+          {"text": "currently", "meaning": "actuellement", "example": "He is currently on leave."},
+          {"text": "sensible", "meaning": "raisonnable", "example": "That is a sensible choice."},
+          {"text": "comprehensive", "meaning": "complet", "example": "We offer comprehensive insurance."},
+          {"text": "to resume", "meaning": "reprendre", "example": "Work will resume on Monday."},
+          {"text": "to supply", "meaning": "fournir", "example": "They supply schools with paper."},
+          {"text": "to assist", "meaning": "aider", "example": "Our staff will assist you."},
+          {"text": "library", "meaning": "bibliothèque", "example": "The library lends books for free."},
+          {"text": "lecture", "meaning": "conférence", "example": "The lecture was about design."},
+          {"text": "tentative", "meaning": "provisoire", "example": "We set a tentative date."},
+          {"text": "to allege", "meaning": "prétendre", "example": "They allege that he lied."},
+          {"text": "to curtail", "meaning": "réduire", "example": "We must curtail our spending."},
+          {"text": "outstanding", "meaning": "impayé (facture)", "example": "There is an outstanding balance of $90."}
         ]
       },
       {
@@ -3867,22 +3867,22 @@
         "title": "Négociation et nuances",
         "intro": "Les formulations prudentes des échanges de haut niveau.",
         "words": [
-          {"en": "leverage", "fr": "moyen de pression, levier", "example": "A second offer gives us leverage."},
-          {"en": "concession", "fr": "concession", "example": "Both sides made concessions."},
-          {"en": "stalemate", "fr": "impasse", "example": "The talks ended in a stalemate."},
-          {"en": "to concede", "fr": "concéder", "example": "He conceded that the price was high."},
-          {"en": "to reconcile", "fr": "concilier", "example": "It is hard to reconcile both aims."},
-          {"en": "contingent on", "fr": "subordonné à", "example": "The offer is contingent on funding."},
-          {"en": "to stipulate", "fr": "stipuler", "example": "The contract stipulates a penalty."},
-          {"en": "unanimous", "fr": "unanime", "example": "The vote was unanimous."},
-          {"en": "feasible", "fr": "réalisable", "example": "The plan is technically feasible."},
-          {"en": "to jeopardize", "fr": "compromettre", "example": "Delays could jeopardize the deal."},
-          {"en": "to expedite", "fr": "accélérer", "example": "We will expedite your request."},
-          {"en": "viable", "fr": "viable", "example": "It is not a viable option."},
-          {"en": "to defer", "fr": "différer", "example": "Payment may be deferred."},
-          {"en": "pending", "fr": "en attente (de)", "example": "The decision is pending approval."},
-          {"en": "adverse", "fr": "défavorable", "example": "Adverse weather delayed the work."},
-          {"en": "amendment", "fr": "avenant, modification", "example": "Both parties signed the amendment."}
+          {"text": "leverage", "meaning": "moyen de pression, levier", "example": "A second offer gives us leverage."},
+          {"text": "concession", "meaning": "concession", "example": "Both sides made concessions."},
+          {"text": "stalemate", "meaning": "impasse", "example": "The talks ended in a stalemate."},
+          {"text": "to concede", "meaning": "concéder", "example": "He conceded that the price was high."},
+          {"text": "to reconcile", "meaning": "concilier", "example": "It is hard to reconcile both aims."},
+          {"text": "contingent on", "meaning": "subordonné à", "example": "The offer is contingent on funding."},
+          {"text": "to stipulate", "meaning": "stipuler", "example": "The contract stipulates a penalty."},
+          {"text": "unanimous", "meaning": "unanime", "example": "The vote was unanimous."},
+          {"text": "feasible", "meaning": "réalisable", "example": "The plan is technically feasible."},
+          {"text": "to jeopardize", "meaning": "compromettre", "example": "Delays could jeopardize the deal."},
+          {"text": "to expedite", "meaning": "accélérer", "example": "We will expedite your request."},
+          {"text": "viable", "meaning": "viable", "example": "It is not a viable option."},
+          {"text": "to defer", "meaning": "différer", "example": "Payment may be deferred."},
+          {"text": "pending", "meaning": "en attente (de)", "example": "The decision is pending approval."},
+          {"text": "adverse", "meaning": "défavorable", "example": "Adverse weather delayed the work."},
+          {"text": "amendment", "meaning": "avenant, modification", "example": "Both parties signed the amendment."}
         ]
       },
       {
@@ -3891,22 +3891,22 @@
         "title": "Tournures de l'examen",
         "intro": "Des expressions toutes faites que les bons candidats reconnaissent d'emblée.",
         "words": [
-          {"en": "in light of", "fr": "compte tenu de", "example": "In light of the results, we will expand."},
-          {"en": "as of", "fr": "à compter de", "example": "As of June 1, the fee is $20."},
-          {"en": "in lieu of", "fr": "à la place de", "example": "He took a day off in lieu of payment."},
-          {"en": "regardless of", "fr": "quel que soit, sans tenir compte de", "example": "Everyone is paid, regardless of age."},
-          {"en": "to account for", "fr": "représenter, expliquer", "example": "Exports account for half of our sales."},
-          {"en": "to be accustomed to", "fr": "être habitué à", "example": "She is accustomed to working at night."},
-          {"en": "to phase out", "fr": "supprimer progressivement", "example": "We will phase out paper forms."},
-          {"en": "to draw up", "fr": "rédiger, établir", "example": "The lawyer drew up a contract."},
-          {"en": "to look into", "fr": "examiner (un problème)", "example": "We are looking into the matter."},
-          {"en": "to call off", "fr": "annuler (une réunion)", "example": "The strike was called off."},
-          {"en": "to turn down", "fr": "décliner, rejeter", "example": "She turned down the job."},
-          {"en": "to carry out", "fr": "mener à bien, effectuer", "example": "They carried out a survey."},
-          {"en": "to fall through", "fr": "échouer, tomber à l'eau", "example": "The sale fell through."},
-          {"en": "to put forward", "fr": "avancer, proposer", "example": "He put forward a new idea."},
-          {"en": "ahead of schedule", "fr": "en avance sur le calendrier", "example": "We finished ahead of schedule."},
-          {"en": "on short notice", "fr": "au dernier moment", "example": "Thank you for coming on short notice."}
+          {"text": "in light of", "meaning": "compte tenu de", "example": "In light of the results, we will expand."},
+          {"text": "as of", "meaning": "à compter de", "example": "As of June 1, the fee is $20."},
+          {"text": "in lieu of", "meaning": "à la place de", "example": "He took a day off in lieu of payment."},
+          {"text": "regardless of", "meaning": "quel que soit, sans tenir compte de", "example": "Everyone is paid, regardless of age."},
+          {"text": "to account for", "meaning": "représenter, expliquer", "example": "Exports account for half of our sales."},
+          {"text": "to be accustomed to", "meaning": "être habitué à", "example": "She is accustomed to working at night."},
+          {"text": "to phase out", "meaning": "supprimer progressivement", "example": "We will phase out paper forms."},
+          {"text": "to draw up", "meaning": "rédiger, établir", "example": "The lawyer drew up a contract."},
+          {"text": "to look into", "meaning": "examiner (un problème)", "example": "We are looking into the matter."},
+          {"text": "to call off", "meaning": "annuler (une réunion)", "example": "The strike was called off."},
+          {"text": "to turn down", "meaning": "décliner, rejeter", "example": "She turned down the job."},
+          {"text": "to carry out", "meaning": "mener à bien, effectuer", "example": "They carried out a survey."},
+          {"text": "to fall through", "meaning": "échouer, tomber à l'eau", "example": "The sale fell through."},
+          {"text": "to put forward", "meaning": "avancer, proposer", "example": "He put forward a new idea."},
+          {"text": "ahead of schedule", "meaning": "en avance sur le calendrier", "example": "We finished ahead of schedule."},
+          {"text": "on short notice", "meaning": "au dernier moment", "example": "Thank you for coming on short notice."}
         ]
       },
       {

@@ -2,6 +2,7 @@ using System.Globalization;
 using EnglishLeveling.Application.Dtos.Quizzes;
 using EnglishLeveling.Application.Interfaces.Repositories;
 using EnglishLeveling.Domain.Entities;
+using static EnglishLeveling.Domain.Learning;
 
 namespace EnglishLeveling.Application.Services;
 
@@ -39,10 +40,10 @@ public sealed class Progression(IGameDataRepository data, TimeProvider clock, Ra
         {
             p.Inventory["shield"] = shields - missed;
             p.LastQuestDay = today.AddDays(-1);
-            p.Notice = $"Ta quête quotidienne n'a pas été terminée. Un Sceau de série a protégé tes {p.Streak} jours.";
+            p.Notice = T($"Ta quête quotidienne n'a pas été terminée. Un Sceau de série a protégé tes {p.Streak} jours.", $"Your daily quest was not finished. A Streak Seal protected your {p.Streak} days.");
             return;
         }
-        p.Notice = $"Tu n'as pas terminé ta quête quotidienne. Pénalité : ta série de {p.Streak} jour(s) retombe à zéro.";
+        p.Notice = T($"Tu n'as pas terminé ta quête quotidienne. Pénalité : ta série de {p.Streak} jour(s) retombe à zéro.", $"You did not finish your daily quest. Penalty: your {p.Streak}-day streak drops to zero.");
         p.Streak = 0;
     }
 
@@ -58,7 +59,7 @@ public sealed class Progression(IGameDataRepository data, TimeProvider clock, Ra
             p.Level++;
             p.StatPoints += StatPointsPerLevel;
             GiveChest(p, Chests.Common);
-            events.Add(new GameEventDto("level-up", $"Niveau {p.Level}", $"+{StatPointsPerLevel} points de statistiques, +1 coffre", p.Rank, p.Level));
+            events.Add(new GameEventDto("level-up", T($"Niveau {p.Level}", $"Level {p.Level}"), T($"+{StatPointsPerLevel} points de statistiques, +1 coffre", $"+{StatPointsPerLevel} stat points, +1 chest"), p.Rank, p.Level));
         }
     }
 
@@ -76,8 +77,9 @@ public sealed class Progression(IGameDataRepository data, TimeProvider clock, Ra
         p.StatPoints += quest.Reward.StatPoints;
         GiveChest(p, Chests.Rare);
         var loot = quest.Reward.RandomItem ? DropItem(p) : null;
-        events.Add(new GameEventDto("quest", "Quête quotidienne accomplie",
-            $"+{quest.Reward.Xp} XP, +{quest.Reward.Gold} or, +{quest.Reward.StatPoints} points, +1 coffre de mana" + (loot is null ? "" : $", {loot.Name}"),
+        events.Add(new GameEventDto("quest", T("Quête quotidienne accomplie", "Daily quest complete"),
+            T($"+{quest.Reward.Xp} XP, +{quest.Reward.Gold} or, +{quest.Reward.StatPoints} points, +1 coffre de mana",
+                $"+{quest.Reward.Xp} XP, +{quest.Reward.Gold} gold, +{quest.Reward.StatPoints} points, +1 mana chest") + (loot is null ? "" : $", {loot.Name}"),
             null, p.Streak));
         AddXp(p, quest.Reward.Xp, events);
     }
@@ -131,7 +133,7 @@ public sealed class Progression(IGameDataRepository data, TimeProvider clock, Ra
             p.Achievements[a.Id] = Today;
             p.Gold += a.Gold;
             if (p.Title.Length == 0) p.Title = a.Title;
-            events.Add(new GameEventDto("achievement", a.Name, $"Titre « {a.Title} », +{a.Gold} or"));
+            events.Add(new GameEventDto("achievement", a.Name, T($"Titre « {a.Title} », +{a.Gold} or", $"Title “{a.Title}”, +{a.Gold} gold")));
         }
     }
 }
